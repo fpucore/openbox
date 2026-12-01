@@ -1,0 +1,12 @@
+/usr/bin/bb-slit
+/usr/bin/bb-slitconf
+/etc/xdg/bb-slit/bb-slitrc
+/usr/share/applications/bb-slit.desktop
+/usr/share/applications/bb-slitconf.desktop
+/usr/share/man/man1/bb-slit.1
+/usr/share/doc/bb-slit/*
+/usr/share/icons/hicolor/scalable/apps/bb-slit.svg
+/usr/share/icons/hicolor/scalable/apps/bb-slitconf.svg
+/usr/share/locale/*
+/usr/share/bb-slit/*
+/usr/share/mime/packages/*

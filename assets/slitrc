@@ -1,0 +1,112 @@
+[bb-slit]
+
+# Blackbox-hwm Slit [bb-slit] Configuration, Version 5.0 (Copyright (c) 2026 Chris-McGimpsey-Jones — MIT License)
+
+#-------------------------------------
+# Backgrounds
+#-------------------------------------
+
+# Background 1: Panel
+rounded = 0
+border_width = 1
+border_sides = TBLR
+background_color = #000000 0
+border_color = #ff0000 100
+background_color_hover = #000000 0
+border_color_hover = #000000 30
+background_color_pressed = #000000 60
+border_color_pressed = #000000 30
+
+# Background 2: Buttons / Tasks
+rounded = 0
+border_width = 1
+border_sides = TBLR
+background_color = #777777 0
+border_color = #7f0000 100
+background_color_hover = #7f0000 100
+border_color_hover = #7f0000 100
+background_color_pressed = #7f0000 50
+border_color_pressed = #7f0000 100
+
+#-------------------------------------
+# Panel
+#-------------------------------------
+panel_items = E E E T E
+panel_size = 80% 18
+panel_margin = 0 0
+panel_padding = 2 2 2
+panel_background_id = 1
+panel_position = bottom center horizontal
+panel_layer = top
+panel_monitor = 2
+panel_shrink = 0
+disable_transparency = 0
+
+#-------------------------------------
+# Executor: Previous workspace (left one space)
+#-------------------------------------
+execp = new
+execp_command = echo "◀"
+execp_interval = 0
+execp_font = 'Source Code Pro' 8
+execp_font_color = #ffffff 100
+execp_padding = 2 2 2
+execp_background_id = 2
+execp_lclick_command = /tmp/1V/sys/ctrl/strgctrl0/strgpri0/vfunit0-drive_C/config/slit_leftw
+
+#-------------------------------------
+# Executor: Blackbox-hwm resync
+#-------------------------------------
+execp = new
+execp_command = echo "⬛"
+execp_interval = 0
+execp_font = 'Source Code Pro' 8
+execp_font_color = #ffffff 100
+execp_padding = 2 2 2
+execp_background_id = 2
+execp_lclick_command = /usr/bin/blackbox-hwm --resync
+
+#-------------------------------------
+# Executor: H Core system application menu
+#-------------------------------------
+execp = new
+execp_command = echo "        Blackbox-hwm        "
+execp_interval = 0
+execp_font = 'Source Code Pro' 8
+execp_font_color = #ffffff 100
+execp_padding = 2 2 2
+execp_background_id = 2
+execp_lclick_command = /tmp/1V/sys/ctrl/strgctrl0/strgpri0/vfunit0-drive_C/config/menu-prompt
+
+#-------------------------------------
+# Executor: Next workspace (right one space)
+#-------------------------------------
+execp = new
+execp_command = echo "▶"
+execp_interval = 0
+execp_font = 'Source Code Pro' 8
+execp_font_color = #ffffff 100
+execp_padding = 2 2 2
+execp_background_id = 2
+execp_lclick_command = /tmp/1V/sys/ctrl/strgctrl0/strgpri0/vfunit0-drive_C/config/slit_rightw
+
+#-------------------------------------
+# Tasklist
+#-------------------------------------
+task_font = "Source Code Pro" 8
+task_text = 1
+task_icon = 0
+task_centered = 1
+task_maximum_size = 150 35
+task_padding = 1 1 1
+task_font_color = #ffffff 100
+task_background_id = 2
+task_active_background_id = 2
+task_urgent_background_id = 2
+task_iconified_background_id = 2
+
+mouse_left = toggle_iconify
+mouse_middle = none
+mouse_right = none
+mouse_scroll_up = none
+mouse_scroll_down = none

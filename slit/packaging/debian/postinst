@@ -1,0 +1,2 @@
+pkill -SIGUSR2 bb-slit || true
+

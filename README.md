@@ -1,6 +1,6 @@
 ![Openbox 3 logo](assets/ob3-logo.png)
 
-# Openbox 3.8.2
+# Openbox 3.8.3
 
 A modernized, high-performance continuation of Openbox, re-engineered for strict memory safety, modern toolchains, native XLibre optimization, and a novel polyglot session management pipeline.
 
@@ -65,6 +65,12 @@ Unified session logging to `~/.cache/openbox/session-init.log`.
 
 * **Clean System Prefixing:** Targets `/usr/local` defaults for cleanly separating modernized system libraries (`libobt.so.2`, `libobrender.so.32`) from legacy or vendor packages.
 
+### 5. Dual-Process Slit (`bb-slit` 5.0 + `bb-slit-exec`)
+
+* **License-Separated Architecture:** Integrates the modern (`bb-slit` v5.0 + `bb-slit-send`) as the rendering/panel backend alongside `bb-slit-exec`, a standalone C++17 X11 reparenting and window-management wrapper derived from original Blackbox mechanics.
+* **XRandR & Strut Ownership:** `bb-slit-exec` embeds `bb-slit` inside a 32-bit ARGB `override_redirect` frame, managing multi-monitor targeting, `_NET_WM_STRUT_PARTIAL` reservations, and edge-sliding autohide independently of the child panel.
+* **Non-Destructive Deployment:** Automatically deploys the default `slitrc` configuration to `~/.config/bb-hwm/slitrc` on fresh installs while preserving existing user configurations untouched.
+
 ---
 
 ## Dependencies
@@ -77,6 +83,8 @@ Unified session logging to `~/.cache/openbox/session-init.log`.
 * **X11 (Xorg) / XLibre:** X Display server libraries and headers
 * **Pango:** Text rendering and font handling
 * **GNU Autotools:** `autoconf`, `automake`, `libtool` (for building from source)
+* **C++17 Toolchain & CMake:** `g++` (C++17) and `cmake` (for building `bb-slit` and `bb-slit-exec`)
+* **Xrandr & Graphics Libraries:** `libXrandr`, `Imlib2`, `Cairo`, and `librsvg` (for `bb-slit` rendering and multi-monitor detection)
 
 ### Optional, but **highly recommended** (Polyglot Session-Init)
 
@@ -128,11 +136,15 @@ The project employs a structured **VPATH build execution** matrix to separate bi
 Execute the fully automated build using the `omni-patch-build.sh` script:
 
 ```bash
-./omni-patch-build.sh
+> ./omni-patch-build.sh
 ```
 
 ---
 
 ## Licensing
 
-Distributed strictly under the terms of the **GNU General Public License, Version 3 (GPLv3)**. All original upstream copyrights are explicitly preserved, honored, and documented alongside the 2026 authorship extensions.
+This repository combines distinct components under compatible open-source licenses, with all original upstream copyrights explicitly preserved alongside 2026 authorship extensions:
+
+* **Openbox 3.8.3 & `omni-patch-build.sh`:** Distributed under the **GNU General Public License, Version 3 (GPLv3)** (upstream Openbox core licensed under GPLv2+).
+* **`slit` (`bb-slit` v5.0 & `bb-slit-send`):** Derived from `tint2` and distributed under the **GNU General Public License, Version 2 (GPLv2)** (see `slit/LICENSE`).
+* **`slit-exec` (`bb-slit-exec`):** Derived from Blackbox architecture and distributed under the **MIT License** (see `slit-exec/LICENSE`).

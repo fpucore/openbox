@@ -1,0 +1,1 @@
+g++ -O2 -Wall -Wextra -std=c++17 bb_slit_config.cc bb_slit.cc main.cc -o bb-slit-exec -lX11 -lXrandr

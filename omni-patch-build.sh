@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #  /------------------------------------------------------------------------------\
-#  | Openbox 3.8.2 "Omni-Patch" & Build Automator                                 |
+#  | Openbox 3.8.3 "Omni-Patch" & Build Automator                                 |
 #  | Patches and Compiles: Branding, Memory Safety, API Modernization,            |
 #  | Logic Fixes, and Rust-based session-init.                                    |
 #  |                                                                              |
@@ -28,9 +28,9 @@ echo "--- GNU Operating System / H-Linux: Starting Omni-Patch Sequence ---"
 # 1. VERSION & BRANDING BUMP
 # Sets the H-Linux standard version and adds your copyright
 echo "[1/8] Applying GNU Operating System / H-Linux Branding..."
-# Catches both the original upstream (3.6.1) and original fork (3.7.2)+3.8.0+3.8.1
-find . -name "version.h.in" -exec sed -i -E 's/3\.(6\.1|7\.2|8\.0|8\.1)/3.8.2/g' {} +
-sed -i -E 's/\[3\.(6\.1|7\.2|8\.0|8\.1)\]/\[3.8.2\]/g' configure.ac
+# Catches both the original upstream (3.6.1) and original fork (3.7.2)+3.8.0+3.8.1+3.8.2
+find . -name "version.h.in" -exec sed -i -E 's/3\.(6\.1|7\.2|8\.0|8\.1|8\.2)/3.8.3/g' {} +
+sed -i -E 's/\[3\.(6\.1|7\.2|8\.0|8\.1|8\.2)\]/\[3.8.3\]/g' configure.ac
 
 # Safety net: Only apply copyright patch if it hasn't been applied already
 if ! grep -q "Chris McGimpsey-Jones" openbox/openbox.c; then
@@ -167,8 +167,50 @@ sudo chmod +x "/usr/local/bin/$RUST_BIN_NAME"
 sudo cp "../session-init/transpile" "/usr/local/bin/transpile"
 sudo chmod +x "/usr/local/bin/transpile"
 
+# Return to root source tree
+cd ..
+
+# Install bb-slit
+rm -fr slit/build && mkdir -p slit/build
+cd slit/build
+
+cmake ..
+make -j$(nproc)
+elevate make install
+
+# Install bb-slit-exec
+cd ../../slit-exec
+
+g++ -O2 -Wall -Wextra -std=c++17 bb_slit_config.cc bb_slit.cc main.cc -o bb-slit-exec -lX11 -lXrandr
+mkdir -p ~/.hwm
+cp -f bb-slit-exec ~/.hwm/bb-slit-exec
+
+elevate ln -sf ~/.hwm/bb-slit-exec /usr/bin/bb-slit-exec
+
+# slit config placement
+# Resolve the home dir safely (even if invoked w/ root privs)
+TARGET_USER="${SUDO_USER:-$USER}"
+TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
+TARGET_HOME="${TARGET_HOME:-$HOME}"
+
+SLIT_CFG_DIR="$TARGET_HOME/.config/bb-hwm"
+SLIT_CFG_FILE="$SLIT_CFG_DIR/slitrc"
+
+mkdir -p "$SLIT_CFG_DIR"
+
+if [ -e "$SLIT_CFG_FILE" ]; then
+    echo " -> Existing $SLIT_CFG_FILE found; skipping default config placement."
+elif [ -f "assets/slitrc" ]; then
+    cp -n "assets/slitrc" "$SLIT_CFG_FILE"
+    # Ensure regular user ownership if script was invoked w/ root privs
+    [ -n "$SUDO_USER" ] && chown -R "$SUDO_USER:$SUDO_USER" "$SLIT_CFG_DIR"
+    echo " -> Installed default slitrc to $SLIT_CFG_FILE"
+else
+    echo " -> Warning: slitrc not found; skipping default config placement."
+fi
+
 # CONFIRM
-echo "--- Openbox 3.8.2 Compiled and Installed ---"
+echo "--- Openbox 3.8.3 Compiled and Installed ---"
 
 # VERIFY
 /usr/local/bin/openbox --version

@@ -1,0 +1,2494 @@
+# Bosnian translation for bb-slitconf.
+# Copyright (C) 2015 bb-slit's copyright holder
+# This file is distributed under the same license as the bb-slit package.
+# Dino Duratović <dinomol@mail.com>, 2015.
+msgid   ""
+msgstr  "Project-Id-Version: bb-slitconf 0.12\n"
+        "Report-Msgid-Bugs-To: \n"
+        "POT-Creation-Date: 2021-12-05 04:14+0000\n"
+        "PO-Revision-Date: 2015-06-14 13:32+0200\n"
+        "Last-Translator: Dino Duratović <dinomol@mail.com>\n"
+        "Language-Team: \n"
+        "Language: bs\n"
+        "MIME-Version: 1.0\n"
+        "Content-Type: text/plain; charset=UTF-8\n"
+        "Content-Transfer-Encoding: 8bit\n"
+        "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 "
+        "&& n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ../properties.c:228
+msgid   "Properties"
+msgstr  "Postavke"
+
+#: ../properties.c:269
+msgid   "Gradients"
+msgstr  ""
+
+#: ../properties.c:277
+msgid   "Backgrounds"
+msgstr  "Pozadine"
+
+#: ../properties.c:285 ../properties.c:642
+msgid   "Panel"
+msgstr  "Ploča"
+
+#: ../properties.c:293
+msgid   "Panel items"
+msgstr  "Stavke ploče"
+
+#: ../properties.c:301 ../properties.c:1109 ../properties.c:1326
+msgid   "Taskbar"
+msgstr  "Paleta poslova"
+
+#: ../properties.c:309
+msgid   "Task buttons"
+msgstr  "Dugmad poslova"
+
+#: ../properties.c:317 ../properties.c:1111 ../properties.c:1329
+#: ../properties.c:2291
+msgid   "Launcher"
+msgstr  "Pokretač"
+
+#: ../properties.c:325 ../properties.c:1105 ../properties.c:1320
+#: ../properties.c:3926
+msgid   "Clock"
+msgstr  "Sat"
+
+#: ../properties.c:333 ../properties.c:1107 ../properties.c:1323
+msgid   "System tray"
+msgstr  "Sistemska traka"
+
+#: ../properties.c:341 ../properties.c:1103 ../properties.c:1317
+#: ../properties.c:5704
+msgid   "Battery"
+msgstr  "Baterija"
+
+#: ../properties.c:349 ../properties.c:4663 ../properties.c:4762
+#: ../properties.c:5963
+msgid   "Tooltip"
+msgstr  "Opisi"
+
+#: ../properties.c:408
+msgid   "<b>Geometry</b>"
+msgstr  "<b>Geometrija</b>"
+
+#: ../properties.c:425 ../gradient_gui.c:176
+msgid   "Position"
+msgstr  "Pozicija"
+
+#: ../properties.c:446
+msgid   "Position on screen: top-left, horizontal panel"
+msgstr  "Pozicija na ekranu: gore-lijevo, horizontalna ploča"
+
+#: ../properties.c:448
+msgid   "Position on screen: top-center, horizontal panel"
+msgstr  "Pozicija na ekranu: gore-sredina, horizontalna ploča"
+
+#: ../properties.c:450
+msgid   "Position on screen: top-right, horizontal panel"
+msgstr  "Pozicija na ekranu: gore-desno, horizontalna ploča"
+
+#: ../properties.c:452
+msgid   "Position on screen: top-left, vertical panel"
+msgstr  "Pozicija na ekranu: gore-lijevo, vertikalna ploča"
+
+#: ../properties.c:454
+msgid   "Position on screen: center-left, vertical panel"
+msgstr  "Pozicija na ekranu: sredina-lijevo, vertikalna ploča"
+
+#: ../properties.c:456
+msgid   "Position on screen: bottom-left, vertical panel"
+msgstr  "Pozicija na ekranu: dole-lijevo, vertikalna ploča"
+
+#: ../properties.c:458
+msgid   "Position on screen: top-right, vertical panel"
+msgstr  "Pozicija na ekranu: gore-desno, vertikalna ploča"
+
+#: ../properties.c:460
+msgid   "Position on screen: center-right, vertical panel"
+msgstr  "Pozicija na ekranu: sredina-desno, vertikalna ploča"
+
+#: ../properties.c:462
+msgid   "Position on screen: bottom-right, vertical panel"
+msgstr  "Pozicija na ekranu: dole-desno, vertikalna ploča"
+
+#: ../properties.c:464
+msgid   "Position on screen: bottom-left, horizontal panel"
+msgstr  "Pozicija na ekranu: dole-lijevo, horizontalna ploča"
+
+#: ../properties.c:466
+msgid   "Position on screen: bottom-center, horizontal panel"
+msgstr  "Pozicija na ekranu: dole-sredina, horizontalna ploča"
+
+#: ../properties.c:468
+msgid   "Position on screen: bottom-right, horizontal panel"
+msgstr  "Pozicija na ekranu: dole-desno, horizontalna ploča"
+
+#: ../properties.c:473 ../properties.c:4395 ../properties.c:5232
+msgid   "Monitor"
+msgstr  "Monitor"
+
+#: ../properties.c:483 ../properties.c:4405
+msgid   "All"
+msgstr  "Svi"
+
+#: ../properties.c:484 ../properties.c:4406 ../properties.c:5242
+msgid   "Primary"
+msgstr  ""
+
+#: ../properties.c:485 ../properties.c:4407 ../properties.c:5243
+msgid   "1"
+msgstr  "1"
+
+#: ../properties.c:486 ../properties.c:4408 ../properties.c:5244
+msgid   "2"
+msgstr  "2"
+
+#: ../properties.c:487 ../properties.c:4409 ../properties.c:5245
+msgid   "3"
+msgstr  "3"
+
+#: ../properties.c:488 ../properties.c:4410 ../properties.c:5246
+msgid   "4"
+msgstr  "4"
+
+#: ../properties.c:489 ../properties.c:4411 ../properties.c:5247
+msgid   "5"
+msgstr  "5"
+
+#: ../properties.c:490 ../properties.c:4412 ../properties.c:5248
+msgid   "6"
+msgstr  "6"
+
+#: ../properties.c:492
+msgid   "The monitor on which the panel is placed"
+msgstr  "Monitor na kojem je ploča"
+
+#: ../properties.c:496
+msgid   "Length"
+msgstr  "Dužina"
+
+#: ../properties.c:507
+msgid   "The length of the panel (width for horizontal panels, height for "
+        "vertical panels)"
+msgstr  "Dužina ploče (širina za horizontalne, visina za vertikalne ploče)"
+
+#: ../properties.c:513 ../properties.c:552
+msgid   "Percent"
+msgstr  "Postotak"
+
+#: ../properties.c:514 ../properties.c:553
+msgid   "Pixels"
+msgstr  "Piksela"
+
+#: ../properties.c:517
+msgid   "The units used to specify the length of the panel: pixels or "
+        "percentage of the monitor size"
+msgstr  "Jedinica za određivanje dužine ploče: pikseli ili postotak veličine "
+        "monitora"
+
+#: ../properties.c:522
+msgid   "Compact"
+msgstr  ""
+
+#: ../properties.c:535 ../properties.c:4194
+msgid   "Size"
+msgstr  "Veličina"
+
+#: ../properties.c:546
+msgid   "The size of the panel (height for horizontal panels, width for "
+        "vertical panels)"
+msgstr  "Veličina ploče (visina za horizontalne, širina za vertikalne ploče"
+
+#: ../properties.c:556
+msgid   "The units used to specify the size of the panel: pixels or "
+        "percentage of the monitor size"
+msgstr  "Jedinica za određivanje veličine ploče: pikseli ili postotak "
+        "veličine minotora"
+
+#: ../properties.c:560
+msgid   "Horizontal margin"
+msgstr  "Horizontalna margina"
+
+#: ../properties.c:571
+msgid   "Creates a space between the panel and the edge of the monitor. For "
+        "left-aligned panels, the space is created on the right of the panel; "
+        "for right-aligned panels, it is created on the left; for centered "
+        "panels, it is evenly distributed on both sides of the panel."
+msgstr  "Pravi prostor između ploče i ivice monitora. Za ploče poravnate "
+        "prema lijevo prostor se pravi desno od ploče; za ploče poravnate "
+        "prema desno, prostor je lijevo; za centrirane ploče, jednako je "
+        "podijeljen sa obe strane."
+
+#: ../properties.c:578
+msgid   "Vertical margin"
+msgstr  "Vertikalna margina"
+
+#: ../properties.c:589
+msgid   "Creates a space between the panel and the edge of the monitor. For "
+        "top-aligned panels, the space is created on the bottom of the panel; "
+        "for bottom-aligned panels, it is created on the top; for centered "
+        "panels, it is evenly distributed on both sides of the panel."
+msgstr  "Pravi prostor između ploče i ivice monitora. Za ploče poravnate "
+        "prema gore prostor se pravi na dnu ploče; za ploče poravnate prema "
+        "dole, prostor je gore; za centrirane ploče, jednako je podijeljen sa "
+        "obe strane."
+
+#: ../properties.c:596
+msgid   "Scale relative to DPI"
+msgstr  ""
+
+#: ../properties.c:609
+msgid   "Scale relative to screen height"
+msgstr  ""
+
+#: ../properties.c:622 ../properties.c:2272 ../properties.c:2749
+#: ../properties.c:3240 ../properties.c:3907 ../properties.c:4136
+#: ../properties.c:4520 ../properties.c:4875 ../properties.c:5258
+#: ../properties.c:5685 ../properties.c:5944
+msgid   "<b>Appearance</b>"
+msgstr  "<b>Izgled</b>"
+
+#: ../properties.c:636 ../properties.c:2285 ../properties.c:3676
+#: ../properties.c:3920 ../properties.c:4149 ../properties.c:4533
+#: ../properties.c:4888 ../properties.c:5271 ../properties.c:5698
+#: ../properties.c:5957
+msgid   "Background"
+msgstr  "Pozadina"
+
+#: ../properties.c:647
+msgid   "Selects the background used to display the panel. Backgrounds can be "
+        "edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za ploču. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:652 ../properties.c:2319 ../properties.c:2763
+#: ../properties.c:2884 ../properties.c:3368 ../properties.c:3937
+#: ../properties.c:4207 ../properties.c:4550 ../properties.c:4905
+#: ../properties.c:5289 ../properties.c:5715 ../properties.c:5974
+msgid   "Horizontal padding"
+msgstr  "Horizontalna popuna"
+
+#: ../properties.c:663
+msgid   "Specifies the horizontal padding of the panel. This is the space "
+        "between the border of the panel and the elements inside."
+msgstr  "Određuje horizontalno popunjivanje ploče. To je prostor između ivice "
+        "ploče i unutrašnjih elemenata."
+
+#: ../properties.c:668 ../properties.c:2336 ../properties.c:2781
+#: ../properties.c:2902 ../properties.c:3385 ../properties.c:3954
+#: ../properties.c:4220 ../properties.c:4567 ../properties.c:4922
+#: ../properties.c:5307 ../properties.c:5732 ../properties.c:5991
+msgid   "Vertical padding"
+msgstr  "Vertikalna popuna"
+
+#: ../properties.c:679
+msgid   "Specifies the vertical padding of the panel. This is the space "
+        "between the border of the panel and the elements inside."
+msgstr  "Određuje verikalno popunjivanje ploče. To je prostor između ivice "
+        "ploče i unutrašnjih elemenata."
+
+#: ../properties.c:684 ../properties.c:2353 ../properties.c:2799
+#: ../properties.c:3402 ../properties.c:5325
+msgid   "Spacing"
+msgstr  "Razmak"
+
+#: ../properties.c:694
+msgid   "Specifies the spacing between elements inside the panel."
+msgstr  "Određuje razmak između elemenata unutar ploče."
+
+#: ../properties.c:698
+msgid   "Ignore compositor"
+msgstr  "Ignoriši kompozitor"
+
+#: ../properties.c:709
+msgid   "If enabled, the compositor will not be used to draw a transparent "
+        "panel. May fix display corruption problems on broken graphics stacks."
+msgstr  "Ako je uključeno, kompozitor se neće koristiti za prikazivanje "
+        "transparentne ploče. Može pomoći kod pokvarenih grafičkih sistema."
+
+#: ../properties.c:713
+msgid   "Font shadows"
+msgstr  "Sjena fonta"
+
+#: ../properties.c:724
+msgid   "If enabled, a shadow will be drawn behind text. This may improve "
+        "legibility on transparent panels."
+msgstr  "Ako je uključeno, svi tekstovi će imati sjenu. Ovo može poboljšati "
+        "čitljivost kod prozirnih ploča."
+
+#: ../properties.c:729
+#, fuzzy
+msgid   "Mouse effects"
+msgstr  "<b>Radnje miša</b>"
+
+#: ../properties.c:740
+msgid   "Clickable interface items change appearance when the mouse is moved "
+        "over them."
+msgstr  ""
+
+#: ../properties.c:744
+#, fuzzy
+msgid   "Icon opacity (hovered)"
+msgstr  "Prozirnost ikona"
+
+#: ../properties.c:756
+#, fuzzy
+msgid   "Specifies the opacity adjustment of the icons under the mouse, in "
+        "percent."
+msgstr  "Određuje zasićenost boja u ikonama pokretača, u postotcima."
+
+#: ../properties.c:760
+#, fuzzy
+msgid   "Icon saturation (hovered)"
+msgstr  "Zasićenost ikona"
+
+#: ../properties.c:772
+#, fuzzy
+msgid   "Specifies the saturation adjustment of the icons under the mouse, in "
+        "percent."
+msgstr  "Određuje zasićenost boja u ikonama pokretača, u postotcima."
+
+#: ../properties.c:776
+#, fuzzy
+msgid   "Icon brightness (hovered)"
+msgstr  "Svjetloća ikona"
+
+#: ../properties.c:788
+#, fuzzy
+msgid   "Specifies the brightness adjustment of the icons under the mouse, in "
+        "percent."
+msgstr  "Određuje svjetloću ikona u pokretaču, u postotcima."
+
+#: ../properties.c:792
+#, fuzzy
+msgid   "Icon opacity (pressed)"
+msgstr  "Prozirnost ikona"
+
+#: ../properties.c:805
+#, fuzzy
+msgid   "Specifies the opacity adjustment of the icons on mouse button press, "
+        "in percent."
+msgstr  "Određuje zasićenost boja ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:810
+#, fuzzy
+msgid   "Icon saturation (pressed)"
+msgstr  "Zasićenost ikona"
+
+#: ../properties.c:823
+#, fuzzy
+msgid   "Specifies the saturation adjustment of the icons on mouse button "
+        "press, in percent."
+msgstr  "Određuje zasićenost boja ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:828
+#, fuzzy
+msgid   "Icon brightness (pressed)"
+msgstr  "Svjetloća ikona"
+
+#: ../properties.c:841
+#, fuzzy
+msgid   "Specifies the brightness adjustment of the icons on mouse button "
+        "press, in percent."
+msgstr  "Određuje svjetlost ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:846
+msgid   "<b>Autohide</b>"
+msgstr  "<b>Automatsko skrivanje</b>"
+
+#: ../properties.c:860
+msgid   "Autohide"
+msgstr  "Automatsko skrivanje"
+
+#: ../properties.c:872
+msgid   "If enabled, the panel is hidden when the mouse cursor leaves the "
+        "panel."
+msgstr  "Ako je uključeno, ploča se skriva kada kursor miša napusti ploču."
+
+#: ../properties.c:877
+msgid   "Show panel after"
+msgstr  "Prikaži ploču nakon"
+
+#: ../properties.c:889
+msgid   "Specifies a delay after which the panel is shown when the mouse "
+        "cursor enters the panel."
+msgstr  "Određuje vrijeme nakon kojeg se ploča prikazuje kad kursor miša "
+        "pređe preko ploče."
+
+#: ../properties.c:892 ../properties.c:932 ../properties.c:5913
+#: ../properties.c:5936
+msgid   "seconds"
+msgstr  "sekunde"
+
+#: ../properties.c:900
+msgid   "Hidden size"
+msgstr  "Veličina skrivene"
+
+#: ../properties.c:912
+msgid   "Specifies the size of the panel when hidden, in pixels."
+msgstr  "Određuje veličinu ploče kad je skrivena, u pikselima"
+
+#: ../properties.c:917
+msgid   "Hide panel after"
+msgstr  "Sakrij ploču nakon"
+
+#: ../properties.c:929
+msgid   "Specifies a delay after which the panel is hidden when the mouse "
+        "cursor leaves the panel."
+msgstr  "Određuje vrijeme nakon kojeg se ploča skriva kad kursor miša napusti "
+        "ploču."
+
+#: ../properties.c:940
+msgid   "<b>Window manager interaction</b>"
+msgstr  "<b>Interakcija sa upravljačem prozora</b>"
+
+#: ../properties.c:954
+msgid   "Forward mouse events"
+msgstr  "Proslijedi radnje miša"
+
+#: ../properties.c:966
+msgid   "If enabled, mouse events not handled by panel elements are forwarded "
+        "to the desktop. Useful on desktop environments that show a start "
+        "menu when right clicking the desktop, or switch the desktop when "
+        "rotating the mouse wheel over the desktop."
+msgstr  "Ako je uključeno, radnje miša nisu rukovane od strane ploče, već se "
+        "proslijede radnoj površini. Korisno je kod radnih okruženja koja "
+        "prikazuju startni meni pri desnom kliku na površinu ili koji "
+        "mijenjaju površinu rotiranjem kolutića miša."
+
+#: ../properties.c:973
+msgid   "Place panel in dock"
+msgstr  "Usidri ploču"
+
+#: ../properties.c:985
+msgid   "If enabled, places the panel in the dock area of the window manager. "
+        "Windows placed in the dock are usually treated differently than "
+        "normal windows. The exact behavior depends on the window manager and "
+        "its configuration."
+msgstr  "Ako je uključeno, postavlja ploču u prostor za sidro (dock) "
+        "upravljača prozora. Prozori postavljeni u sidro (dock) su obično "
+        "posebno tretirani od strane upravljača prozora. Tačno ponašanje "
+        "zavisi od upravljača prozora."
+
+#: ../properties.c:992
+#, fuzzy
+msgid   "Pivot reserved space"
+msgstr  "Slobodni prostor"
+
+#: ../properties.c:1004
+msgid   "If enabled, the space reserved for the panel (if \"Maximised windows"
+        "\" is set to match the panel size or hidden panel size) will be "
+        "given to the window manager as if the panel were the opposite "
+        "orientation (horizontal vs vertical) than it actually is. On some "
+        "window managers this allows placing a panel in the middle of the "
+        "virtual screen, e.g. on the bottom edge of the top screen in a "
+        "vertical dual-monitor setup."
+msgstr  ""
+
+#: ../properties.c:1013
+msgid   "Panel layer"
+msgstr  "Sloj ploče"
+
+#: ../properties.c:1023 ../background_gui.c:351
+msgid   "Top"
+msgstr  "Vrh"
+
+#: ../properties.c:1024
+msgid   "Normal"
+msgstr  "Normalno"
+
+#: ../properties.c:1025 ../background_gui.c:356
+msgid   "Bottom"
+msgstr  "Ispod"
+
+#: ../properties.c:1029
+msgid   "Specifies the layer on which the panel window should be placed. \n"
+        "Top means the panel should always cover other windows. \n"
+        "Bottom means other windows should always cover the panel. \n"
+        "Normal means that other windows may or may not cover the panel, "
+        "depending on which has focus. \n"
+        "Note that some window managers prevent this option from working "
+        "correctly if the panel is placed in the dock."
+msgstr  "Određuje sloj za postavljanje ploče. \n"
+        "Vrh: ploča uvijek pokriva druge prozore. \n"
+        "Ispod: drugi prozori uvijek pokrivaju plоču. \n"
+        "Normalno: drugi prozori mogu pokriti ploču, zavisno od toga koji je "
+        "fokusiran. \n"
+        "Napomena: neki upravljači prozora spriječavaju da ovo radi pravilno "
+        "ako se ploča usidri (postavi u dock)."
+
+#: ../properties.c:1040
+msgid   "Maximized windows"
+msgstr  "Uvećani prozori"
+
+#: ../properties.c:1050
+msgid   "Match the panel size"
+msgstr  "Upari sa veličinom ploče"
+
+#: ../properties.c:1051
+msgid   "Match the hidden panel size"
+msgstr  "Upari sa veličinom skrivene ploče"
+
+#: ../properties.c:1052
+msgid   "Fill the screen"
+msgstr  "Popuni ekran"
+
+#: ../properties.c:1056
+msgid   "Specifies the size of maximized windows. \n"
+        "Match the panel size means that maximized windows should extend to "
+        "the edge of the panel. \n"
+        "Match the hidden panel size means that maximized windows should "
+        "extend to the edge of the panel when hidden; when visible, the panel "
+        "and the windows will overlap. \n"
+        "Fill the screen means that maximized windows will always have the "
+        "same size as the screen. \n"
+        "\n"
+        "Note: on multi-monitor (Xinerama) setups, the panel must be placed "
+        "at the edge (not in the middle) of the virtual screen for this to "
+        "work correctly."
+msgstr  "Određuje veličinu uvećanih prozora. \n"
+        "Upari sa veličinom ploče: uvećani prozori se protežu do ivice "
+        "ploče. \n"
+        "Upari sa veličinom srivene ploče: uvećani prozori se protežu do "
+        "ivice ploče dok je skrivena; ako je vidljiva prozori i ploča će se "
+        "preklapati. \n"
+        "Popuni ekran: uvećani prozori će uvijek prekrivati cijeli ekran. \n"
+        "Napomena: u slučaju višestrukih monitora (Xinerama), ploča se mora "
+        "postaviti uz ivicu (ne u sredinu) virtualnog ekrana da bi ovo radilo "
+        "ispravno."
+
+#: ../properties.c:1072
+msgid   "Window name"
+msgstr  "Ime prozora"
+
+#: ../properties.c:1086
+msgid   "Specifies the name of the panel window. This is useful if you want "
+        "to configure special treatment of bb-slit windows in your window "
+        "manager or compositor."
+msgstr  "Određuje ime prozora ploče. Ovo je korisno ako želite da bb-slit "
+        "prozori imaju poseban tretman kod upravljača prozora ili kompozitora."
+
+#: ../properties.c:1113 ../properties.c:1332
+msgid   "Free space"
+msgstr  "Slobodni prostor"
+
+#: ../properties.c:1115 ../properties.c:1336 ../properties.c:4118
+#: ../properties.c:4155 ../properties.c:5094 ../properties.c:5112
+msgid   "Separator"
+msgstr  ""
+
+#: ../properties.c:1117 ../properties.c:1342 ../properties.c:4243
+#: ../properties.c:4539 ../properties.c:5126 ../properties.c:5144
+msgid   "Executor"
+msgstr  ""
+
+#: ../properties.c:1119 ../properties.c:1348 ../properties.c:4705
+#: ../properties.c:4894 ../properties.c:5158 ../properties.c:5176
+msgid   "Button"
+msgstr  ""
+
+#: ../properties.c:1135
+msgid   "Specifies the elements that will appear in the panel and their "
+        "order. Elements can be added by selecting them in the list of "
+        "available elements, then clicking on the add left button."
+msgstr  "Određuje elemente i njihov redoslijed u ploči. Elementi se mogu "
+        "dodati odabirom iz liste dostupnih elemenata, a zatim klikom na "
+        "Dodaj dugme."
+
+#: ../properties.c:1155
+msgid   "Lists all the possible elements that can appear in the panel. "
+        "Elements can be added to the panel by selecting them, then clicking "
+        "on the add left button."
+msgstr  "Prikazuje sve moguće elemente ploče. Elementi se mogu dodati na "
+        "ploču odabirom, a zatim klikom na Dodaj dugme."
+
+#: ../properties.c:1166
+msgid   "<b>Elements selected</b>"
+msgstr  "<b>Odabrani elementi</b>"
+
+#: ../properties.c:1172
+msgid   "<b>Elements available</b>"
+msgstr  "<b>Dostupni elementi</b>"
+
+#: ../properties.c:1189
+msgid   "Moves up the current element in the list of selected elements."
+msgstr  "Pomijera trenutni element gore u listi odabranih elemenata."
+
+#: ../properties.c:1197
+msgid   "Moves down the current element in the list of selected elements."
+msgstr  "Pomijera trenutni element dole u listi odabranih elemenata."
+
+#: ../properties.c:1199 ../properties.c:2199
+msgid   " "
+msgstr  " "
+
+#: ../properties.c:1212
+msgid   "Copies the current element in the list of available elements to the "
+        "list of selected elements."
+msgstr  "Kopira trenutni element iz liste elemenata u listu odabranih "
+        "elemenata."
+
+#: ../properties.c:1222
+msgid   "Removes the current element from the list of selected elements."
+msgstr  "Uklanja trenutni element iz liste odabranih elemenata."
+
+#: ../properties.c:2119
+msgid   "Specifies the application launchers that will appear in the launcher "
+        "and their order. Launchers can be added by selecting an item in the "
+        "list of available applications, then clicking on the add left button."
+msgstr  "Određuje pokretače aplikacija koji će biti u pokretaču i njihov "
+        "redoslijed. Pokretači se mogu dodati odabirom iz liste dostupnih "
+        "aplikacija, pa klikom na Dodaj dugme."
+
+#: ../properties.c:2146
+msgid   "Lists all the applications detected on the system. Launchers can be "
+        "added to the launcher by selecting an application, then clicking on "
+        "the add left button."
+msgstr  "Prikazuje sve aplikacije pronađene u sistemu. Pokretači se mogu "
+        "dodati odabirom iz liste dostupnih aplikacija, pa klikom na Dodaj "
+        "dugme. "
+
+#: ../properties.c:2160
+msgid   "<b>Applications selected</b>"
+msgstr  "<b>Odabrane aplikacije</b>"
+
+#: ../properties.c:2166
+msgid   "<b>Applications available</b>"
+msgstr  "<b>Dostupne aplikacije</b>"
+
+#: ../properties.c:2185
+msgid   "Moves up the current launcher in the list of selected applications."
+msgstr  "Pomjera trenutni pokretač u listi odabranih aplikacija gore."
+
+#: ../properties.c:2196
+msgid   "Moves down the current launcher in the list of selected applications."
+msgstr  "Pomjera trenutni pokretač u listi odabranih aplikacija dole."
+
+#: ../properties.c:2212
+msgid   "Copies the current application in the list of available applications "
+        "to the list of selected applications."
+msgstr  "Kopira trenutnu aplikaciju iz liste dostupnih aplikacija u listu "
+        "odabranih aplikacija."
+
+#: ../properties.c:2224
+msgid   "Removes the current application from the list of selected "
+        "application."
+msgstr  "Uklanja trenutnu aplikaciju iz liste odabranih aplikacija."
+
+#: ../properties.c:2255
+msgid   "<b>Additional application directories</b>"
+msgstr  "<b>Dodatni direktorijumi za aplikacije</b>"
+
+#: ../properties.c:2266
+msgid   "Specifies a path to a directory from which the launcher is loading "
+        "all .desktop files (all subdirectories are explored recursively). "
+        "Can be used multiple times, in which case the paths must be "
+        "separated by commas. Leading ~ is expaned to the path of the user's "
+        "home directory."
+msgstr  "Određuje putanju do direktorijuma (fascikle, foldera) gdje se "
+        "nalaze .desktop fajlovi (zalazi rekurzivno u poddirektorijume). Može "
+        "se dodati više njih, a u tom slučaju se putanje trebaju odvojiti sa "
+        "zarezom. ~ prefiks se proširuje u putanju korinikovog Home "
+        "direktorija."
+
+#: ../properties.c:2297
+msgid   "Selects the background used to display the launcher. Backgrounds can "
+        "be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za pokretač. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:2302
+#, fuzzy
+msgid   "Icon background"
+msgstr  "Neaktivna pozadina"
+
+#: ../properties.c:2308
+#, fuzzy
+msgid   "Launcher icon"
+msgstr  "Pokretač"
+
+#: ../properties.c:2314
+#, fuzzy
+msgid   "Selects the background used to display the launcher icon. "
+        "Backgrounds can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za pokretač. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:2331
+msgid   "Specifies the horizontal padding of the launcher. This is the space "
+        "between the border and the elements inside."
+msgstr  "Određuje horizontalno popunjivanje pokretača. To je prostor između "
+        "ivice i unutrašnjih elemenata."
+
+#: ../properties.c:2348
+msgid   "Specifies the vertical padding of the launcher. This is the space "
+        "between the border and the elements inside."
+msgstr  "Određuje vertikalno popunjivanje pokretača. To je prostor između "
+        "ivice i unutrašnjih elemenata."
+
+#: ../properties.c:2365
+msgid   "Specifies the spacing between the elements inside the launcher."
+msgstr  "Određuje razmak između elemenata unutar pokretača."
+
+#: ../properties.c:2369 ../properties.c:5339
+msgid   "Icon size"
+msgstr  "Veličina ikone"
+
+#: ../properties.c:2379
+msgid   "Specifies the size of the launcher icons, in pixels."
+msgstr  "Određuje veličinu ikona u pokretaču, u pikselima."
+
+#: ../properties.c:2383 ../properties.c:3622 ../properties.c:5356
+msgid   "Icon opacity"
+msgstr  "Prozirnost ikona"
+
+#: ../properties.c:2396
+msgid   "Specifies the opacity of the launcher icons, in percent."
+msgstr  "Određuje prozirnost ikona u pokretaču, u postotcima."
+
+#: ../properties.c:2401 ../properties.c:3636 ../properties.c:5374
+msgid   "Icon saturation"
+msgstr  "Zasićenost ikona"
+
+#: ../properties.c:2414
+msgid   "Specifies the saturation adjustment of the launcher icons, in "
+        "percent."
+msgstr  "Određuje zasićenost boja u ikonama pokretača, u postotcima."
+
+#: ../properties.c:2419 ../properties.c:3650 ../properties.c:5392
+msgid   "Icon brightness"
+msgstr  "Svjetloća ikona"
+
+#: ../properties.c:2432
+msgid   "Specifies the brightness adjustment of the launcher icons, in "
+        "percent."
+msgstr  "Određuje svjetloću ikona u pokretaču, u postotcima."
+
+#: ../properties.c:2436
+msgid   "Icon theme"
+msgstr  "Tema ikona"
+
+#: ../properties.c:2452
+msgid   "The icon theme used to display launcher icons. If left blank, bb-slit "
+        "will detect and use the icon theme of your desktop as long as you "
+        "have an XSETTINGS manager running (most desktop environments do)."
+msgstr  "Tema ikona koja se koristi u pokretaču. Ako se ostavi prazno, bb-slit "
+        "će otrkiti i koristiti temu koju koristi okruženje ako postoji neki "
+        "XSETTINGS upravljač (ima u većini radnih okruženja)."
+
+#: ../properties.c:2457
+msgid   "Overrides XSETTINGS"
+msgstr  "Zanemari XSETTINGS"
+
+#: ../properties.c:2463
+msgid   "If enabled, the icon theme selected here will override the one "
+        "provided by XSETTINGS."
+msgstr  "Ako je uključeno, izabrana tema će zamjeniti onu iz XSETTINGSa."
+
+#: ../properties.c:2467
+msgid   "Startup notifications"
+msgstr  "Obavještenja o pokretanju"
+
+#: ../properties.c:2479
+msgid   "If enabled, startup notifications are shown when starting "
+        "applications from the launcher. The appearance may vary depending on "
+        "your desktop environment configuration; normally, a busy mouse "
+        "cursor is displayed until the application starts."
+msgstr  "Ako je uključeno, obavještenje o pokretanju aplikacije se prikazuje "
+        "tokom pokretanja. Izgled zavisi od radnog okruženja; obično se "
+        "koristi zauzeti kursor miša dok se aplikacija ne pokrene."
+
+#: ../properties.c:2485 ../properties.c:5581
+msgid   "Tooltips"
+msgstr  "Opisi"
+
+#: ../properties.c:2497
+msgid   "If enabled, shows a tooltip with the application name when the mouse "
+        "is moved over an application launcher."
+msgstr  "Ako je uključeno, prikazuje ime aplikacije ako se mišom pređe preko "
+        "pokretača aplikacije."
+
+#: ../properties.c:2559 ../properties.c:5192
+msgid   "<b>Options</b>"
+msgstr  "<b>Mogućnosti</b>"
+
+#: ../properties.c:2574
+msgid   "Show a taskbar for each desktop"
+msgstr  "Prikaži paletu za svaku radnu površinu"
+
+#: ../properties.c:2586
+msgid   "If enabled, the taskbar is split into multiple smaller taskbars, one "
+        "for each virtual desktop."
+msgstr  "Ako je uključeno, paleta poslova je podijeljena na dijelove, jedan "
+        "dio za svaku virtuelnu radnu površinu."
+
+#: ../properties.c:2592
+#, fuzzy
+msgid   "Hide taskbars for empty desktops"
+msgstr  "Prikaži paletu za svaku radnu površinu"
+
+#: ../properties.c:2605
+msgid   "Distribute size between taskbars"
+msgstr  "Raspodijeli prostor ravnomjerno"
+
+#: ../properties.c:2617
+msgid   "If enabled and 'Show a taskbar for each desktop' is also enabled, "
+        "the available size is distributed between taskbars proportionally to "
+        "the number of tasks."
+msgstr  "Ako je 'Prikaži paletu za svaku radnu površinu' i ovo uključeno, "
+        "prostor će biti raspodijeljen među trakama proporcionalno broju "
+        "njihovih zadataka."
+
+#: ../properties.c:2623
+msgid   "Hide inactive tasks"
+msgstr  "Sakrij neaktivne zadatke"
+
+#: ../properties.c:2635
+msgid   "If enabled, only the active task will be shown in the taskbar."
+msgstr  "Ako je uključeno, samo će aktivni zadatak biti prikazan na traci."
+
+#: ../properties.c:2640
+msgid   "Hide tasks from different monitors"
+msgstr  "Sakrij zadatke sa različitih monitora"
+
+#: ../properties.c:2652
+msgid   "If enabled, tasks that are not on the same monitor as the panel will "
+        "not be displayed. This behavior is enabled automatically if the "
+        "panel monitor is set to 'All'."
+msgstr  "Ako je uključeno, zadaci koji nisu na istom monitoru kao i ploča "
+        "neće biti prikazani. Ovo ponašanje je uključeno automatski ako je "
+        "monitor ploče postaljen na 'Svi'."
+
+#: ../properties.c:2658
+#, fuzzy
+msgid   "Hide tasks from different desktops"
+msgstr  "Sakrij zadatke sa različitih monitora"
+
+#: ../properties.c:2671
+msgid   "Always show all desktop tasks"
+msgstr  ""
+
+#: ../properties.c:2692
+msgid   "Has effect only if 'Show a taskbar for each desktop' is enabled. If "
+        "enabled, tasks that appear on all desktops are shown on all "
+        "taskbars. Otherwise, they are shown only on the taskbar of the "
+        "current desktop."
+msgstr  ""
+
+#: ../properties.c:2699
+msgid   "Task sorting"
+msgstr  "Sortiranje zadataka"
+
+#: ../properties.c:2709 ../properties.c:3054 ../properties.c:3093
+#: ../properties.c:3132 ../properties.c:3171 ../properties.c:3210
+#: ../gradient_gui.c:215
+msgid   "None"
+msgstr  "Ništa"
+
+#: ../properties.c:2710
+msgid   "By title"
+msgstr  "Po imenu"
+
+#: ../properties.c:2711
+msgid   "By application"
+msgstr  ""
+
+#: ../properties.c:2712
+msgid   "By center"
+msgstr  "Po sredini"
+
+#: ../properties.c:2713
+msgid   "Most recently used first"
+msgstr  ""
+
+#: ../properties.c:2714
+msgid   "Most recently used last"
+msgstr  ""
+
+#: ../properties.c:2718
+#, fuzzy
+msgid   "Specifies how tasks should be sorted on the taskbar. \n"
+        "'None' means that new tasks are added to the end, and the user can "
+        "also reorder task buttons by mouse dragging. \n"
+        "'By title' means that tasks are sorted by their window titles. \n"
+        "'By application' means that tasks are sorted by their application "
+        "names. \n"
+        "'By center' means that tasks are sorted geometrically by their "
+        "window centers."
+msgstr  "Određuje sortiranje zadataka u paleti. \n"
+        "Ništa: novi zadaci se dodaju na kraj, korisnik ih može poredati "
+        "klikom i pomjeranjem. \n"
+        "Po imenu: zadaci su poredani po imenu njihovih prozora. \n"
+        "Po sredini: zadaci su poredani geometrijski po središtima njihovih "
+        "prozora."
+
+#: ../properties.c:2728
+msgid   "Task alignment"
+msgstr  "Poravnanje zadataka"
+
+#: ../properties.c:2738 ../background_gui.c:361
+msgid   "Left"
+msgstr  "Lijevo"
+
+#: ../properties.c:2739
+msgid   "Center"
+msgstr  "Sredina"
+
+#: ../properties.c:2740 ../background_gui.c:366
+msgid   "Right"
+msgstr  "Desno"
+
+#: ../properties.c:2744
+msgid   "Specifies how tasks should be positioned on the taskbar."
+msgstr  "Određuje kako da se pozicioniraju zadaci u traci."
+
+#: ../properties.c:2775
+msgid   "Specifies the horizontal padding of the taskbar. This is the space "
+        "between the border and the elements inside."
+msgstr  "Određuje horizontalno popunjavanje trake. To je prostor između trake "
+        "i unutrašnjih elemenata."
+
+#: ../properties.c:2793
+msgid   "Specifies the vertical padding of the taskbar. This is the space "
+        "between the border and the elements inside."
+msgstr  "Određuje vertikalno popunjavanje trake. To je prostor između trake i "
+        "unutrašnjih elemenata."
+
+#: ../properties.c:2811
+msgid   "Specifies the spacing between the elements inside the taskbar."
+msgstr  "Određuje razmak između elemenata unutar trake zadataka."
+
+#: ../properties.c:2816 ../properties.c:2989
+msgid   "Active background"
+msgstr  "Aktivna pozadina"
+
+#: ../properties.c:2822
+#, fuzzy
+msgid   "Active taskbar"
+msgstr  "Aktivni zadatak"
+
+#: ../properties.c:2828
+msgid   "Selects the background used to display the taskbar of the current "
+        "desktop. Backgrounds can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za traku aktivne radne površine. Pozadine se mogu "
+        "uređivati u kartici za Pozadine."
+
+#: ../properties.c:2833 ../properties.c:3007
+msgid   "Inactive background"
+msgstr  "Neaktivna pozadina"
+
+#: ../properties.c:2839
+#, fuzzy
+msgid   "Inactive taskbar"
+msgstr  "Aktivni zadatak"
+
+#: ../properties.c:2845
+msgid   "Selects the background used to display taskbars of inactive "
+        "desktops. Backgrounds can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za traku neaktivne radne površine. Pozadine se mogu "
+        "uređivati u kartici za Pozadine."
+
+#: ../properties.c:2851
+msgid   "<b>Desktop name</b>"
+msgstr  "<b>Ime radne površine</b>"
+
+#: ../properties.c:2866
+msgid   "Show desktop name"
+msgstr  "Prikaži ime radne površine"
+
+#: ../properties.c:2878
+msgid   "If enabled, displays the name of the desktop at the top/left of the "
+        "taskbar. The name is set by your window manager; you might be able "
+        "to configure it there."
+msgstr  "Ako je uključeno, prikazuje ime radne površine u gornjem-lijevom "
+        "uglu trake. Ime određuje upravljač prozora; možda ga možete "
+        "promijeniti u postavkama."
+
+#: ../properties.c:2896
+msgid   "Specifies the horizontal padding of the desktop name. This is the "
+        "space between the border and the text inside."
+msgstr  "Određuje horizontalno popunjavanje imena radne površine. To je "
+        "prostor između ivice i unutrašnjeg teksta."
+
+#: ../properties.c:2914
+msgid   "Specifies the vertical padding of the desktop name. This is the "
+        "space between the border and the text inside."
+msgstr  "Određuje vertikalno popunjavanje imena radne površine. To je prostor "
+        "između ivice i unutrašnjeg teksta."
+
+#: ../properties.c:2920
+msgid   "Active font color"
+msgstr  "Boja aktivnog fonta"
+
+#: ../properties.c:2933
+msgid   "Specifies the font color used to display the name of the current "
+        "desktop."
+msgstr  "Određuje boju fonta koji se koristi za ime aktivne radne površine."
+
+#: ../properties.c:2938
+msgid   "Inactive font color"
+msgstr  "Boja neaktivnog fonta"
+
+#: ../properties.c:2951
+msgid   "Specifies the font color used to display the name of inactive "
+        "desktops."
+msgstr  "Određuje boju fonta koji se koristi za ime neaktivne radne površine."
+
+#: ../properties.c:2961 ../properties.c:3420 ../properties.c:3976
+#: ../properties.c:4012 ../properties.c:4589 ../properties.c:4944
+#: ../properties.c:5754 ../properties.c:5789 ../properties.c:6013
+msgid   "If not checked, the desktop theme font is used. If checked, the "
+        "custom font specified here is used."
+msgstr  ""
+
+#: ../properties.c:2966 ../properties.c:3425 ../properties.c:4594
+#: ../properties.c:4949 ../properties.c:6018
+msgid   "Font"
+msgstr  "Font"
+
+#: ../properties.c:2980
+msgid   "Specifies the font used to display the desktop name."
+msgstr  "Određuje font koji se koristi za prikaz imena radne površine."
+
+#: ../properties.c:2995
+#, fuzzy
+msgid   "Active desktop name"
+msgstr  "Prikaži ime radne površine"
+
+#: ../properties.c:3001
+msgid   "Selects the background used to display the name of the current "
+        "desktop. Backgrounds can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za prikaz imena trenutne radne površine. Pozadine se "
+        "mogu uređivati u kartici za Pozadine."
+
+#: ../properties.c:3013
+#, fuzzy
+msgid   "Inactive desktop name"
+msgstr  "Prikaži ime radne površine"
+
+#: ../properties.c:3019
+msgid   "Selects the background used to display the name of inactive "
+        "desktops. Backgrounds can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za prikaz imena neaktivne radne površine. Pozadine "
+        "se mogu uređivati u kartici za Pozadine."
+
+#: ../properties.c:3031 ../properties.c:3808 ../properties.c:4421
+#: ../properties.c:4776 ../properties.c:5568
+msgid   "<b>Mouse events</b>"
+msgstr  "<b>Radnje miša</b>"
+
+#: ../properties.c:3044
+msgid   "Left click"
+msgstr  "Lijevi klik"
+
+#: ../properties.c:3055 ../properties.c:3094 ../properties.c:3133
+#: ../properties.c:3172 ../properties.c:3211
+msgid   "Close"
+msgstr  "Zatvori"
+
+#: ../properties.c:3056 ../properties.c:3095 ../properties.c:3134
+#: ../properties.c:3173 ../properties.c:3212
+msgid   "Toggle"
+msgstr  "Prebaci"
+
+#: ../properties.c:3057 ../properties.c:3096 ../properties.c:3135
+#: ../properties.c:3174 ../properties.c:3213
+msgid   "Iconify"
+msgstr  "Umanji"
+
+#: ../properties.c:3058 ../properties.c:3097 ../properties.c:3136
+#: ../properties.c:3175 ../properties.c:3214
+msgid   "Shade"
+msgstr  "Zatamni"
+
+#: ../properties.c:3059 ../properties.c:3098 ../properties.c:3137
+#: ../properties.c:3176 ../properties.c:3215
+msgid   "Toggle or iconify"
+msgstr  "Prebaci ili  umanji"
+
+#: ../properties.c:3060 ../properties.c:3099 ../properties.c:3138
+#: ../properties.c:3177 ../properties.c:3216
+msgid   "Maximize or restore"
+msgstr  "Uvećaj ili povrati"
+
+#: ../properties.c:3061 ../properties.c:3100 ../properties.c:3139
+#: ../properties.c:3178 ../properties.c:3217
+msgid   "Desktop left"
+msgstr  "Lijeva radna površina"
+
+#: ../properties.c:3062 ../properties.c:3101 ../properties.c:3140
+#: ../properties.c:3179 ../properties.c:3218
+msgid   "Desktop right"
+msgstr  "Desna radna površina"
+
+#: ../properties.c:3063 ../properties.c:3102 ../properties.c:3141
+#: ../properties.c:3180 ../properties.c:3219
+msgid   "Next task"
+msgstr  "Sljedeći zadatak"
+
+#: ../properties.c:3064 ../properties.c:3103 ../properties.c:3142
+#: ../properties.c:3181 ../properties.c:3220
+msgid   "Previous task"
+msgstr  "Prethodni zadatak"
+
+#: ../properties.c:3068
+#, fuzzy
+msgid   "Specifies the action performed when task buttons receive a left "
+        "click event: \n"
+        "'None' means that no action is taken. \n"
+        "'Close' closes the task. \n"
+        "'Toggle' toggles the task. \n"
+        "'Iconify' iconifies (minimizes) the task. \n"
+        "'Shade' shades (collapses) the task. \n"
+        "'Toggle or iconify' toggles or iconifies the task. \n"
+        "'Maximize or restore' maximizes or minimizes the task. \n"
+        "'Desktop left' sends the task to the previous desktop. \n"
+        "'Desktop right' sends the task to the next desktop. \n"
+        "'Next task' sends the focus to the next task. \n"
+        "'Previous task' sends the focus to the previous task."
+msgstr  "Određuje akciju nakon lijevog klika na zadatak: \n"
+        "Ništa: ništa se ne poduzme. \n"
+        "Zatvori: zatvara zadatak. \n"
+        "Prebaci: prebaci zadatak. \n"
+        "Umanji: umanji (minimizira) zadatak. \n"
+        "Zatamni: zatamni (urola) zadatak. \n"
+        "Prebaci ili umanji: prebaci ili umanji zadatak. \n"
+        "Uvećaj ili povrati: uvećava ili umanjuje zadatak. \n"
+        "Lijeva radna površina: šalje zadatak na prethodnu površinu. \n"
+        "Desna radna površina: šalje zadatak na sljedeću površinu. \n"
+        "Sljedeći zadatak: fokusira sljedeći zadatak. \n"
+        "Prethodni zadatak: fokusira prethodni zadatak."
+
+#: ../properties.c:3083
+msgid   "Wheel scroll up"
+msgstr  "Kolutić miša gore"
+
+#: ../properties.c:3107
+msgid   "Specifies the action performed when task buttons receive a scroll up "
+        "event: \n"
+        "'None' means that no action is taken. \n"
+        "'Close' closes the task. \n"
+        "'Toggle' toggles the task. \n"
+        "'Iconify' iconifies (minimizes) the task. \n"
+        "'Shade' shades (collapses) the task. \n"
+        "'Toggle or iconify' toggles or iconifies the task. \n"
+        "'Maximize or restore' maximizes or minimizes the task. \n"
+        "'Desktop left' sends the task to the previous desktop. \n"
+        "'Desktop right' sends the task to the next desktop. \n"
+        "'Next task' sends the focus to the next task. \n"
+        "'Previous task' sends the focus to the previous task."
+msgstr  "Određuje akciju nakon pomijeranja kolutića miša gore na zadatku: \n"
+        "Ništa: ništa se ne poduzme. \n"
+        "Zatvori: zatvara zadatak. \n"
+        "Prebaci: prebaci zadatak. \n"
+        "Umanji: umanji (minimizira) zadatak. \n"
+        "Zatamni: zatamni (urola) zadatak. \n"
+        "Prebaci ili umanji: prebaci ili umanji zadatak. \n"
+        "Uvećaj ili povrati: uvećava ili umanjuje zadatak. \n"
+        "Lijeva radna površina: šalje zadatak na prethodnu površinu. \n"
+        "Desna radna površina: šalje zadatak na sljedeću površinu. \n"
+        "Sljedeći zadatak: fokusira sljedeći zadatak. \n"
+        "Prethodni zadatak: fokusira prethodni zadatak."
+
+#: ../properties.c:3122
+msgid   "Middle click"
+msgstr  "Srednji klik"
+
+#: ../properties.c:3146
+msgid   "Specifies the action performed when task buttons receive a middle "
+        "click event: \n"
+        "'None' means that no action is taken. \n"
+        "'Close' closes the task. \n"
+        "'Toggle' toggles the task. \n"
+        "'Iconify' iconifies (minimizes) the task. \n"
+        "'Shade' shades (collapses) the task. \n"
+        "'Toggle or iconify' toggles or iconifies the task. \n"
+        "'Maximize or restore' maximizes or minimizes the task. \n"
+        "'Desktop left' sends the task to the previous desktop. \n"
+        "'Desktop right' sends the task to the next desktop. \n"
+        "'Next task' sends the focus to the next task. \n"
+        "'Previous task' sends the focus to the previous task."
+msgstr  "Određuje akciju nakon srednjeg klika na zadatak: \n"
+        "Ništa: ništa se ne poduzme. \n"
+        "Zatvori: zatvara zadatak. \n"
+        "Prebaci: prebaci zadatak. \n"
+        "Umanji: umanji (minimizira) zadatak. \n"
+        "Zatamni: zatamni (urola) zadatak. \n"
+        "Prebaci ili umanji: prebaci ili umanji zadatak. \n"
+        "Uvećaj ili povrati: uvećava ili umanjuje zadatak. \n"
+        "Lijeva radna površina: šalje zadatak na prethodnu površinu. \n"
+        "Desna radna površina: šalje zadatak na sljedeću površinu. \n"
+        "Sljedeći zadatak: fokusira sljedeći zadatak. \n"
+        "Prethodni zadatak: fokusira prethodni zadatak."
+
+#: ../properties.c:3161
+msgid   "Wheel scroll down"
+msgstr  "Kolutić miša dole"
+
+#: ../properties.c:3185
+msgid   "Specifies the action performed when task buttons receive a scroll "
+        "down event: \n"
+        "'None' means that no action is taken. \n"
+        "'Close' closes the task. \n"
+        "'Toggle' toggles the task. \n"
+        "'Iconify' iconifies (minimizes) the task. \n"
+        "'Shade' shades (collapses) the task. \n"
+        "'Toggle or iconify' toggles or iconifies the task. \n"
+        "'Maximize or restore' maximizes or minimizes the task. \n"
+        "'Desktop left' sends the task to the previous desktop. \n"
+        "'Desktop right' sends the task to the next desktop. \n"
+        "'Next task' sends the focus to the next task. \n"
+        "'Previous task' sends the focus to the previous task."
+msgstr  "Određuje akciju nakon pomijeranja kolutića miša dole na zadatku: \n"
+        "Ništa: ništa se ne poduzme. \n"
+        "Zatvori: zatvara zadatak. \n"
+        "Prebaci: prebaci zadatak. \n"
+        "Umanji: umanji (minimizira) zadatak. \n"
+        "Zatamni: zatamni (urola) zadatak. \n"
+        "Prebaci ili umanji: prebaci ili umanji zadatak. \n"
+        "Uvećaj ili povrati: uvećava ili umanjuje zadatak. \n"
+        "Lijeva radna površina: šalje zadatak na prethodnu površinu. \n"
+        "Desna radna površina: šalje zadatak na sljedeću površinu. \n"
+        "Sljedeći zadatak: fokusira sljedeći zadatak. \n"
+        "Prethodni zadatak: fokusira prethodni zadatak."
+
+#: ../properties.c:3200
+msgid   "Right click"
+msgstr  "Desni klik"
+
+#: ../properties.c:3224
+msgid   "Specifies the action performed when task buttons receive a right "
+        "click event: \n"
+        "'None' means that no action is taken. \n"
+        "'Close' closes the task. \n"
+        "'Toggle' toggles the task. \n"
+        "'Iconify' iconifies (minimizes) the task. \n"
+        "'Shade' shades (collapses) the task. \n"
+        "'Toggle or iconify' toggles or iconifies the task. \n"
+        "'Maximize or restore' maximizes or minimizes the task. \n"
+        "'Desktop left' sends the task to the previous desktop. \n"
+        "'Desktop right' sends the task to the next desktop. \n"
+        "'Next task' sends the focus to the next task. \n"
+        "'Previous task' sends the focus to the previous task."
+msgstr  "Određuje akciju nakon desnog klika na zadatak: \n"
+        "Ništa: ništa se ne poduzme. \n"
+        "Zatvori: zatvara zadatak. \n"
+        "Prebaci: prebaci zadatak. \n"
+        "Umanji: umanji (minimizira) zadatak. \n"
+        "Zatamni: zatamni (urola) zadatak. \n"
+        "Prebaci ili umanji: prebaci ili umanji zadatak. \n"
+        "Uvećaj ili povrati: uvećava ili umanjuje zadatak. \n"
+        "Lijeva radna površina: šalje zadatak na prethodnu površinu. \n"
+        "Desna radna površina: šalje zadatak na sljedeću površinu. \n"
+        "Sljedeći zadatak: fokusira sljedeći zadatak. \n"
+        "Prethodni zadatak: fokusira prethodni zadatak."
+
+#: ../properties.c:3253 ../properties.c:4322
+msgid   "Show icon"
+msgstr  "Prikaži ikonu"
+
+#: ../properties.c:3263
+msgid   "If enabled, the window icon is shown on task buttons."
+msgstr  "Ako je uključeno, prikazuje ikonu prozora na dugmetu zadatka."
+
+#: ../properties.c:3266
+msgid   "Show text"
+msgstr  "Prikaži tekst"
+
+#: ../properties.c:3276
+msgid   "If enabled, the window title is shown on task buttons."
+msgstr  "Ako je uključeno, prikazuje ime prоzora na dugmetu zadatka."
+
+#: ../properties.c:3279
+msgid   "Center text"
+msgstr  "Centriraj tekst"
+
+#: ../properties.c:3291
+msgid   "If enabled, the text is centered on task buttons. Otherwise, it is "
+        "left-aligned."
+msgstr  "Ako je uključeno, tekst se centrira na dugmetu zadatka. U suprotnom "
+        "je poredano ulijevo."
+
+#: ../properties.c:3295
+msgid   "Show tooltips"
+msgstr  "Prikaži opise"
+
+#: ../properties.c:3307
+msgid   "If enabled, a tooltip showing the window title is displayed when the "
+        "mouse cursor moves over task buttons."
+msgstr  "Ako je uključeno, prikazuje ime prozora kad se mišom pređe preko "
+        "dugmeta zadatka."
+
+#: ../properties.c:3312
+msgid   "Thumbnails"
+msgstr  ""
+
+#: ../properties.c:3324
+#, fuzzy
+msgid   "If enabled, a tooltip showing the window thumbnail is displayed when "
+        "the mouse cursor moves over task buttons."
+msgstr  "Ako je uključeno, prikazuje ime prozora kad se mišom pređe preko "
+        "dugmeta zadatka."
+
+#: ../properties.c:3329
+msgid   "Thumbnail size"
+msgstr  ""
+
+#: ../properties.c:3342
+msgid   "Maximum width"
+msgstr  "Maksimalna širina"
+
+#: ../properties.c:3352
+msgid   "Specifies the maximum width of the task buttons."
+msgstr  "Određuje maksimalnu širinu dugmadi zadataka."
+
+#: ../properties.c:3355
+msgid   "Maximum height"
+msgstr  "Maksimalna visina"
+
+#: ../properties.c:3365
+msgid   "Specifies the maximum height of the task buttons."
+msgstr  "Određuje maksimalnu visinu dugmadi zadataka."
+
+#: ../properties.c:3380
+msgid   "Specifies the horizontal padding of the task buttons. This is the "
+        "space between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje dugmadi. To je prostor između "
+        "ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:3397
+msgid   "Specifies the vertical padding of the task buttons. This is the "
+        "space between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje dugmadi. To je prostor između ivice "
+        "i unutrašnjeg sadržaja."
+
+#: ../properties.c:3412
+msgid   "Specifies the spacing between the icon and the text."
+msgstr  "Određuje razmak između ikone i teksta."
+
+#: ../properties.c:3436
+msgid   "Specifies the font used to display the task button text."
+msgstr  "Određuje font za prikaz teksta na dugmetu zadatka."
+
+#: ../properties.c:3448
+msgid   "Default style"
+msgstr  "Standardni izgled"
+
+#: ../properties.c:3449
+#, fuzzy
+msgid   "Default task"
+msgstr  "Standardni izgled"
+
+#: ../properties.c:3459 ../properties.c:3460
+msgid   "Normal task"
+msgstr  "Normalni zadatak"
+
+#: ../properties.c:3470 ../properties.c:3471
+msgid   "Active task"
+msgstr  "Aktivni zadatak"
+
+#: ../properties.c:3481 ../properties.c:3482
+msgid   "Urgent task"
+msgstr  "Hitni zadatak"
+
+#: ../properties.c:3492 ../properties.c:3493
+msgid   "Iconified task"
+msgstr  "Umanjeni zadatak"
+
+#: ../properties.c:3593
+msgid   "If enabled, a custom font color is used to display the task text."
+msgstr  "Ako je uključeno, koristi izabranu boju fonta za prikaz teksta "
+        "zadatka."
+
+#: ../properties.c:3596 ../properties.c:4043 ../properties.c:4612
+#: ../properties.c:4967 ../properties.c:5819 ../properties.c:6034
+msgid   "Font color"
+msgstr  "Boja fonta"
+
+#: ../properties.c:3607
+msgid   "Specifies the font color used to display the task text."
+msgstr  "Određuje boju fonta koja se koristi za prikaz teksta zadatka."
+
+#: ../properties.c:3619
+msgid   "If enabled, a custom opacity/saturation/brightness is used to "
+        "display the task icon."
+msgstr  "Ako je uključeno, koriste se vrijednost izabrane od korisnika za "
+        "prozirnost/zasićenje/svjetlost ikone zadatka."
+
+#: ../properties.c:3633
+msgid   "Specifies the opacity (in %) used to display the task icon."
+msgstr  "Određuje prozirnost (u %) za prikaz ikone zadatka."
+
+#: ../properties.c:3647
+msgid   "Specifies the saturation adjustment (in %) used to display the task "
+        "icon."
+msgstr  "Određuje zasićenost boja (u %) za prikaz ikone zadatka"
+
+#: ../properties.c:3661
+msgid   "Specifies the brightness adjustment (in %) used to display the task "
+        "icon."
+msgstr  "Određuje svjetlost (u %) za prikaz ikone zadatka."
+
+#: ../properties.c:3673
+msgid   "If enabled, a custom background is used to display the task."
+msgstr  "Ako je uključeno, posebna pozadina se koristi pri prikazu zadatka."
+
+#: ../properties.c:3686
+msgid   "Selects the background used to display the task. Backgrounds can be "
+        "edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za zadatak. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:3691
+msgid   "Blinks"
+msgstr  "Treptanje"
+
+#: ../properties.c:3699
+msgid   "Specifies how many times urgent tasks blink."
+msgstr  "Određuje koliko će puta trepnuti hitni zadaci."
+
+#: ../properties.c:3720 ../properties.c:4261 ../properties.c:4723
+msgid   "<b>Format</b>"
+msgstr  "<b>Format</b>"
+
+#: ../properties.c:3733 ../properties.c:5836
+msgid   "First line format"
+msgstr  "Format prve linije"
+
+#: ../properties.c:3746
+msgid   "Specifies the format used to display the first line of the clock "
+        "text. See 'man date' for all the available options."
+msgstr  "Određuje format za prikaz prve linije sata. Pogledaj 'man date' za "
+        "sve dostupne mogućnosti."
+
+#: ../properties.c:3751 ../properties.c:5860
+msgid   "Second line format"
+msgstr  "Format druge linije"
+
+#: ../properties.c:3764
+msgid   "Specifies the format used to display the second line of the clock "
+        "text. See 'man date' for all the available options."
+msgstr  "Određuje format za prikaz druge linije sata. Pogledaj 'man date' za "
+        "sve dostupne mogućnosti."
+
+#: ../properties.c:3769
+msgid   "First line timezone"
+msgstr  "Vremenska zona prve linije"
+
+#: ../properties.c:3782
+msgid   "Specifies the timezone used to display the first line of the clock "
+        "text. If empty, the current timezone is used. Otherwise, it must be "
+        "set to a valid value of the TZ environment variable."
+msgstr  "Određuje vremensku zonu pri prikazu vremena prve linije. Ako je "
+        "prazno koristi se trenutna vremenska zona. U suprotnom, mora biti "
+        "unešena u obliku važeće TZ promjenljive okruženja (environment "
+        "variable)."
+
+#: ../properties.c:3788
+msgid   "Second line timezone"
+msgstr  "Vremenska zona druge linije"
+
+#: ../properties.c:3801
+msgid   "Specifies the timezone used to display the second line of the clock "
+        "text. If empty, the current timezone is used. Otherwise, it must be "
+        "set to a valid value of the TZ environment variable."
+msgstr  "Određuje vremensku zonu pri prikazu vremena druge linije. Ako je "
+        "prazno koristi se trenutna vremenska zona. U suprotnom, mora biti "
+        "unešena u obliku važeće TZ promjenljive okruženja (environment "
+        "variable)."
+
+#: ../properties.c:3821 ../properties.c:4434 ../properties.c:4789
+#: ../properties.c:5599
+msgid   "Left click command"
+msgstr  "Komanda lijevog klika"
+
+#: ../properties.c:3834
+msgid   "Specifies a command that will be executed when the clock receives a "
+        "left click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:3838 ../properties.c:4451 ../properties.c:4806
+#: ../properties.c:5616
+msgid   "Right click command"
+msgstr  "Komanda desnog klika"
+
+#: ../properties.c:3851
+msgid   "Specifies a command that will be executed when the clock receives a "
+        "right click."
+msgstr  "Određuje komandu koja će biti izvršena nakon desnog klika na sat."
+
+#: ../properties.c:3855 ../properties.c:4468 ../properties.c:4823
+#: ../properties.c:5633
+#, fuzzy
+msgid   "Middle click command"
+msgstr  "Komanda lijevog klika"
+
+#: ../properties.c:3868
+#, fuzzy
+msgid   "Specifies a command that will be executed when the clock receives a "
+        "middle click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:3872 ../properties.c:4485 ../properties.c:4840
+#: ../properties.c:5650
+#, fuzzy
+msgid   "Wheel scroll up command"
+msgstr  "Kolutić miša gore"
+
+#: ../properties.c:3885
+#, fuzzy
+msgid   "Specifies a command that will be executed when the clock receives a "
+        "mouse scroll up."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:3889 ../properties.c:4502 ../properties.c:4857
+#: ../properties.c:5667
+#, fuzzy
+msgid   "Wheel scroll down command"
+msgstr  "Kolutić miša dole"
+
+#: ../properties.c:3902
+#, fuzzy
+msgid   "Specifies a command that will be executed when the clock receives a "
+        "mouse scroll down."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:3932
+msgid   "Selects the background used to display the clock. Backgrounds can be "
+        "edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za sat. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:3949
+msgid   "Specifies the horizontal padding of the clock. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje oko sata. To je prostor između "
+        "ivica i unutrašnjeg sadržaja."
+
+#: ../properties.c:3966
+msgid   "Specifies the vertical padding of the clock. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje oko sata. To je prostor između "
+        "ivica i unutrašnjeg sadržaja."
+
+#: ../properties.c:3981 ../properties.c:5759
+msgid   "Font first line"
+msgstr  "Font prve linije"
+
+#: ../properties.c:3998
+msgid   "Specifies the font used to display the first line of the clock."
+msgstr  "Određuje font korišten za prikaz prve linije sata."
+
+#: ../properties.c:4017 ../properties.c:5794
+msgid   "Font second line"
+msgstr  "Font druge linije"
+
+#: ../properties.c:4034
+msgid   "Specifies the font used to display the second line of the clock."
+msgstr  "Određuje font korišten za prikaz druge linije sata."
+
+#: ../properties.c:4054
+msgid   "Specifies the font color used to display the clock."
+msgstr  "Određuje boju fonta korištenog za prikaz sata."
+
+#: ../properties.c:4058
+msgid   "<b>Tooltip</b>"
+msgstr  "<b>Opisi</b>"
+
+#: ../properties.c:4071
+msgid   "Format"
+msgstr  "Format"
+
+#: ../properties.c:4084
+#, fuzzy
+msgid   "Specifies the format used to display the clock tooltip. See 'man "
+        "date' for the available options."
+msgstr  "Određuje format korišten pri prikazivanju opisa sata. Pogledaj 'man "
+        "strftime' za sve mogućnosti."
+
+#: ../properties.c:4089
+msgid   "Timezone"
+msgstr  "Vremenska zona"
+
+#: ../properties.c:4102
+msgid   "Specifies the timezone used to display the clock tooltip. If empty, "
+        "the current timezone is used. Otherwise, it must be set to a valid "
+        "value of the TZ environment variable."
+msgstr  "Određuje vremensku zonu prikazanu u opisu sata. Ako je prazno, "
+        "trenutna vremenska zona se koristi. U suprotnom, mora biti unešena u "
+        "obliku važeće TZ promjenljive okruženja (environment variable)."
+
+#: ../properties.c:4161
+msgid   "Foreground color"
+msgstr  "Boja"
+
+#: ../properties.c:4178
+msgid   "Style"
+msgstr  ""
+
+#: ../properties.c:4188
+msgid   "Empty"
+msgstr  ""
+
+#: ../properties.c:4189
+msgid   "Line"
+msgstr  ""
+
+#: ../properties.c:4190
+msgid   "Dots"
+msgstr  ""
+
+#: ../properties.c:4274
+msgid   "Name"
+msgstr  ""
+
+#: ../properties.c:4287
+msgid   "Specifies a name that can be used with `bb-slit-send refresh-execp` to "
+        "re-execute the command."
+msgstr  ""
+
+#: ../properties.c:4291
+#, fuzzy
+msgid   "Command"
+msgstr  "Komanda upozorenja"
+
+#: ../properties.c:4302
+#, fuzzy
+msgid   "Specifies the command to execute."
+msgstr  "Određuje font koji se koristi za prikaz imena radne površine."
+
+#: ../properties.c:4305
+msgid   "Interval"
+msgstr  ""
+
+#: ../properties.c:4317
+msgid   "Specifies the interval at which the command is executed, in seconds. "
+        "If zero, the command is executed only once."
+msgstr  ""
+
+#: ../properties.c:4334
+msgid   "If enabled, the first line printed by the command is interpreted as "
+        "a path to an image file."
+msgstr  ""
+
+#: ../properties.c:4339
+#, fuzzy
+msgid   "Cache icon"
+msgstr  "Pokretač"
+
+#: ../properties.c:4352
+msgid   "If enabled, the image is not reloaded from disk every time the "
+        "command is executed if the path remains unchanged. Enabling this is "
+        "recommended."
+msgstr  ""
+
+#: ../properties.c:4357
+msgid   "Continuous output"
+msgstr  ""
+
+#: ../properties.c:4369
+msgid   "If non-zero, the last execp_continuous lines from the output of the "
+        "command are displayed, every execp_continuous lines; this is useful "
+        "for showing the output of commands that run indefinitely, such as "
+        "'ping 127.0.0.1'. If zero, the output of the command is displayed "
+        "after it finishes executing."
+msgstr  ""
+
+#: ../properties.c:4376
+msgid   "Display markup"
+msgstr  ""
+
+#: ../properties.c:4389
+msgid   "If enabled, the output of the command is treated as Pango markup, "
+        "which allows rich text formatting. Note that using this with "
+        "commands that print data downloaded from the Internet is a potential "
+        "security risk."
+msgstr  ""
+
+#: ../properties.c:4416
+#, fuzzy
+msgid   "Specifies the monitor on which to place the executor."
+msgstr  "Određuje boju fonta korištenog za prikaz sata."
+
+#: ../properties.c:4447
+#, fuzzy
+msgid   "Specifies a command that will be executed when the executor receives "
+        "a left click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4464
+#, fuzzy
+msgid   "Specifies a command that will be executed when the executor receives "
+        "a right click."
+msgstr  "Određuje komandu koja će biti izvršena nakon desnog klika na sat."
+
+#: ../properties.c:4481
+#, fuzzy
+msgid   "Specifies a command that will be executed when the executor receives "
+        "a middle click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4498
+#, fuzzy
+msgid   "Specifies a command that will be executed when the executor receives "
+        "a mouse scroll up."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4515
+#, fuzzy
+msgid   "Specifies a command that will be executed when the executor receives "
+        "a mouse scroll down."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4545
+#, fuzzy
+msgid   "Selects the background used to display the executor. Backgrounds can "
+        "be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za sat. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:4562
+#, fuzzy
+msgid   "Specifies the horizontal padding of the executor. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje oko sata. To je prostor između "
+        "ivica i unutrašnjeg sadržaja."
+
+#: ../properties.c:4579
+#, fuzzy
+msgid   "Specifies the vertical padding of the executor. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje oko sata. To je prostor između "
+        "ivica i unutrašnjeg sadržaja."
+
+#: ../properties.c:4625 ../properties.c:4980
+#, fuzzy
+msgid   "Centered"
+msgstr  "Sredina"
+
+#: ../properties.c:4637
+#, fuzzy
+msgid   "Icon width"
+msgstr  "Tema ikona"
+
+#: ../properties.c:4647
+msgid   "If non-zero, the image is resized to this width."
+msgstr  ""
+
+#: ../properties.c:4650
+#, fuzzy
+msgid   "Icon height"
+msgstr  "Svjetloća ikona"
+
+#: ../properties.c:4660
+msgid   "If non-zero, the image is resized to this height."
+msgstr  ""
+
+#: ../properties.c:4676
+#, fuzzy
+msgid   "Tooltip text"
+msgstr  "Opisi"
+
+#: ../properties.c:4689
+msgid   "The tooltip text to display. Leave this empty to display an "
+        "automatically generated tooltip with information about when the "
+        "command was last executed."
+msgstr  ""
+
+#: ../properties.c:4736
+#, fuzzy
+msgid   "Icon"
+msgstr  "Umanji"
+
+#: ../properties.c:4749
+msgid   "Text"
+msgstr  ""
+
+#: ../properties.c:4802
+#, fuzzy
+msgid   "Specifies a command that will be executed when the button receives a "
+        "left click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4819
+#, fuzzy
+msgid   "Specifies a command that will be executed when the button receives a "
+        "right click."
+msgstr  "Određuje komandu koja će biti izvršena nakon desnog klika na sat."
+
+#: ../properties.c:4836
+#, fuzzy
+msgid   "Specifies a command that will be executed when the button receives a "
+        "middle click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4853
+#, fuzzy
+msgid   "Specifies a command that will be executed when the button receives a "
+        "mouse scroll up."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4870
+#, fuzzy
+msgid   "Specifies a command that will be executed when the button receives a "
+        "mouse scroll down."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:4900
+#, fuzzy
+msgid   "Selects the background used to display the button. Backgrounds can "
+        "be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za prikaz nivoa baterije. Pozadine se mogu uređivati "
+        "u kartici za Pozadine. "
+
+#: ../properties.c:4917
+#, fuzzy
+msgid   "Specifies the horizontal padding of the button. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje dugmadi. To je prostor između "
+        "ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:4934
+#, fuzzy
+msgid   "Specifies the vertical padding of the button. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje dugmadi. To je prostor između ivice "
+        "i unutrašnjeg sadržaja."
+
+#: ../properties.c:4992
+#, fuzzy
+msgid   "Maximum icon size"
+msgstr  "Veličina ikone"
+
+#: ../properties.c:5206
+msgid   "Icon ordering"
+msgstr  "Redoslijed ikona"
+
+#: ../properties.c:5216
+msgid   "Ascending"
+msgstr  "Uzlazno"
+
+#: ../properties.c:5217
+msgid   "Descending"
+msgstr  "Silazno"
+
+#: ../properties.c:5218
+msgid   "Left to right"
+msgstr  "Lijevo prema desno"
+
+#: ../properties.c:5219
+msgid   "Right to left"
+msgstr  "Desno prema lijevo"
+
+#: ../properties.c:5223
+#, fuzzy
+msgid   "Specifies the order used to arrange the system tray icons. \n"
+        "'Ascending' means that icons are sorted in ascending order of their "
+        "window names. \n"
+        "'Descending' means that icons are sorted in descending order of "
+        "their window names. \n"
+        "'Left to right' means that icons are always added to the right. \n"
+        "'Right to left' means that icons are always added to the left."
+msgstr  "Određuje redoslijed kojim se aranžiraju ikone u alatnoj traci. \n"
+        "Uzlazno: poredane su uzlazno po imenu njihovog prozora. \n"
+        "Silazno: poredane su silazno po imenu njihovog prozora. \n"
+        "Lijevo prema desno: ikone se uvijek dodaju s lijeva nadesno. \n"
+        "Desno prema lijevo: ikone se uvijek dodaju s desna nalijevo."
+
+#: ../properties.c:5252
+msgid   "Specifies the monitor on which to place the system tray. Due to "
+        "technical limitations, the system tray cannot be displayed on "
+        "multiple monitors."
+msgstr  "Određuje mоnitor na kom da se prikaže sistemska traka. Zbog tehnički "
+        "ograničenja, traka ne može biti prikazana na više monitora."
+
+#: ../properties.c:5277
+#, fuzzy
+msgid   "Systray"
+msgstr  "Sistemska traka"
+
+#: ../properties.c:5283
+msgid   "Selects the background used to display the system tray. Backgrounds "
+        "can be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za sistemsku traku. Pozadine se mogu uređivati u "
+        "kartici za Pozadine."
+
+#: ../properties.c:5301
+msgid   "Specifies the horizontal padding of the system tray. This is the "
+        "space between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje sistemske trake. To je prostor "
+        "između ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:5319
+msgid   "Specifies the vertical padding of the system tray. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje sistemske trake. To je prostor "
+        "između ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:5335
+msgid   "Specifies the spacing between system tray icons."
+msgstr  "Određuje razmak između ikona u sistemskoj traci."
+
+#: ../properties.c:5351
+msgid   "Specifies the size of the system tray icons, in pixels."
+msgstr  "Određuje veličinu ikona u traci, u pikselima."
+
+#: ../properties.c:5369
+msgid   "Specifies the opacity of the system tray icons, in percent."
+msgstr  "Određuje prozirnost ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:5387
+msgid   "Specifies the saturation adjustment of the system tray icons, in "
+        "percent."
+msgstr  "Određuje zasićenost boja ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:5405
+msgid   "Specifies the brightness adjustment of the system tray icons, in "
+        "percent."
+msgstr  "Određuje svjetlost ikona u sistemskoj traci, u postotcima."
+
+#: ../properties.c:5409
+msgid   "Name filter"
+msgstr  ""
+
+#: ../properties.c:5434
+msgid   "<b>Thresholds</b>"
+msgstr  "<b>Prag</b>"
+
+#: ../properties.c:5447
+msgid   "Hide if charge higher than"
+msgstr  "Sakrij ako je punija od"
+
+#: ../properties.c:5459
+msgid   "Minimum battery level for which to hide the batter applet. Use 101 "
+        "to always show the batter applet."
+msgstr  "Najmanji nivo baterijе kod kojeg da se sakrije aplet (prikaz). "
+        "Koristi 101 da se uvijek prikazuje."
+
+#: ../properties.c:5463 ../properties.c:5482
+msgid   "%"
+msgstr  "%"
+
+#: ../properties.c:5470
+msgid   "Alert if charge lower than"
+msgstr  "Upozori ako spane ispod"
+
+#: ../properties.c:5480
+msgid   "Battery level for which to display an alert."
+msgstr  "Nivo baterije za prikaz upozorenja."
+
+#: ../properties.c:5489
+msgid   "Alert command"
+msgstr  "Komanda upozorenja"
+
+#: ../properties.c:5502
+msgid   "Command to be executed when the alert threshold is reached."
+msgstr  "Komanda koja se izvodi kad se dostigne prag."
+
+#: ../properties.c:5506
+#, fuzzy
+msgid   "Battery full command"
+msgstr  "Komanda upozorenja"
+
+#: ../properties.c:5520
+#, fuzzy
+msgid   "<b>AC connection events</b>"
+msgstr  "<b>Radnje miša</b>"
+
+#: ../properties.c:5533
+#, fuzzy
+msgid   "AC connected command"
+msgstr  "Komanda upozorenja"
+
+#: ../properties.c:5546
+#, fuzzy
+msgid   "Specifies a command that will be executed when AC is connected to "
+        "the system."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5550
+#, fuzzy
+msgid   "AC disconnected command"
+msgstr  "Komanda upozorenja"
+
+#: ../properties.c:5563
+#, fuzzy
+msgid   "Specifies a command that will be executed when AC is disconnected to "
+        "the system."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5594
+#, fuzzy
+msgid   "If enabled, shows a tooltip with detailed battery information when "
+        "the mouse is moved over the battery widget."
+msgstr  "Ako je uključeno, prikazuje ime aplikacije ako se mišom pređe preko "
+        "pokretača aplikacije."
+
+#: ../properties.c:5612
+#, fuzzy
+msgid   "Specifies a command that will be executed when the battery receives "
+        "a left click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5629
+#, fuzzy
+msgid   "Specifies a command that will be executed when the battery receives "
+        "a right click."
+msgstr  "Određuje komandu koja će biti izvršena nakon desnog klika na sat."
+
+#: ../properties.c:5646
+#, fuzzy
+msgid   "Specifies a command that will be executed when the battery receives "
+        "a middle click."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5663
+#, fuzzy
+msgid   "Specifies a command that will be executed when the battery receives "
+        "a mouse scroll up."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5680
+#, fuzzy
+msgid   "Specifies a command that will be executed when the battery receives "
+        "a mouse scroll down."
+msgstr  "Određuje komandu koja će biti izvršena nakon lijevog klika na sat."
+
+#: ../properties.c:5710
+msgid   "Selects the background used to display the battery. Backgrounds can "
+        "be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine za prikaz nivoa baterije. Pozadine se mogu uređivati "
+        "u kartici za Pozadine. "
+
+#: ../properties.c:5727
+msgid   "Specifies the horizontal padding of the battery. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje oko baterije. To je prostor "
+        "između ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:5744
+msgid   "Specifies the vertical padding of the battery. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje oko baterije. To je prostor između "
+        "ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:5775
+msgid   "Specifies the font used to display the first line of the battery "
+        "text."
+msgstr  "Određuje font za prikaz prve linije baterijskog teksta."
+
+#: ../properties.c:5810
+msgid   "Specifies the font used to display the second line of the battery "
+        "text."
+msgstr  "Određuje font za prikaz druge linije baterijskog teksta."
+
+#: ../properties.c:5832
+msgid   "Specifies the font clor used to display the battery text."
+msgstr  "Određuje boju fonta za prikaz baterijskog teksta."
+
+#: ../properties.c:5885
+#, fuzzy
+msgid   "<b>Timing</b>"
+msgstr  "<b>Tajming</b>"
+
+#: ../properties.c:5898
+msgid   "Show delay"
+msgstr  "Zakašnjenje prikazivanja"
+
+#: ../properties.c:5910
+msgid   "Specifies a delay after which to show the tooltip when moving the "
+        "mouse over an element."
+msgstr  "Određuje zakašnjenje nakon kojeg će se prikazati opis tokom "
+        "pomjeranja kursora preko elementa."
+
+#: ../properties.c:5920
+msgid   "Hide delay"
+msgstr  "Zakašnjenje skrivanja"
+
+#: ../properties.c:5931
+msgid   "Specifies a delay after which to hide the tooltip when moving the "
+        "mouse outside an element."
+msgstr  "Određuje zakašnjenje nakon kojeg da se sakrije opis nakon pomjeranja "
+        "kursora van nekog elementa."
+
+#: ../properties.c:5969
+msgid   "Selects the background used to display the tooltip. Backgrounds can "
+        "be edited in the Backgrounds tab."
+msgstr  "Odabir pozadine opisa. Pozadine se mogu uređivati u kartici za "
+        "Pozadine."
+
+#: ../properties.c:5986
+msgid   "Specifies the horizontal padding of the tooltip. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje horizontalno popunjavanje za opis. To je prostor između "
+        "ivice i unutrašnjeg sadržaja."
+
+#: ../properties.c:6003
+msgid   "Specifies the vertical padding of the tooltip. This is the space "
+        "between the border and the content inside."
+msgstr  "Određuje vertikalno popunjavanje za opis. To je prostor između ivice "
+        "i unutrašnjeg sadržaja."
+
+#: ../properties.c:6029
+msgid   "Specifies the font used to display the text of the tooltip."
+msgstr  "Određuje font za prikaz teksta unutar opisa."
+
+#: ../properties.c:6047
+msgid   "Specifies the font color used to display the text of the tooltip."
+msgstr  "Određuje boju fonta za prikaz teksta unutar opisa."
+
+#: ../properties.c:6064
+msgid   "Please wait..."
+msgstr  ""
+
+#: ../properties.c:6067
+msgid   "Loading..."
+msgstr  ""
+
+#: ../main.c:234
+msgid   "bb-slitconf"
+msgstr  "bb-slitconf"
+
+#: ../main.c:242
+msgid   "bb-slit panel themes"
+msgstr  "Izgled ploče"
+
+#: ../main.c:252
+msgid   "_Theme"
+msgstr  "_Tema"
+
+#: ../main.c:255
+msgid   "_Import theme..."
+msgstr  "_Importuj temu..."
+
+#: ../main.c:257
+#, fuzzy
+msgid   "Import theme(s) from file system"
+msgstr  "Importuj temu(e)"
+
+#: ../main.c:261
+msgid   "_Save as..."
+msgstr  "_Snimiti kao..."
+
+#: ../main.c:263
+#, fuzzy
+msgid   "Save the theme with a new name"
+msgstr  "Izaberi temu za snimanje."
+
+#: ../main.c:265
+msgid   "_Delete"
+msgstr  "Iz_briši"
+
+#: ../main.c:265
+#, fuzzy
+msgid   "Delete the selected theme"
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:268
+msgid   "_Reset"
+msgstr  ""
+
+#: ../main.c:270
+#, fuzzy
+msgid   "Reset the selected theme to default"
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:274
+msgid   "_Edit theme..."
+msgstr  "Ur_edi temu..."
+
+#: ../main.c:276
+#, fuzzy
+msgid   "Edit the selected theme"
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:280
+msgid   "_Make default"
+msgstr  ""
+
+#: ../main.c:282
+msgid   "Replace the default theme with the selected one"
+msgstr  ""
+
+#: ../main.c:286
+msgid   "Refresh"
+msgstr  "Osvježi"
+
+#: ../main.c:288
+#, fuzzy
+msgid   "Redraw the selected theme"
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:290
+msgid   "Refresh all"
+msgstr  "Osvježi sve"
+
+#: ../main.c:290
+msgid   "Redraw all themes"
+msgstr  ""
+
+#: ../main.c:291
+msgid   "_Quit"
+msgstr  "_Napusti"
+
+#: ../main.c:291
+msgid   "Quit"
+msgstr  "Napusti"
+
+#: ../main.c:292
+msgid   "_Help"
+msgstr  "_Pomoć"
+
+#: ../main.c:293
+msgid   "_About"
+msgstr  "_O programu"
+
+#: ../main.c:293
+msgid   "About"
+msgstr  "O programu"
+
+#: ../main.c:313
+msgid   "Command to run bb-slit: "
+msgstr  "Komanda za pokretanje bb-slit: "
+
+#: ../main.c:367
+msgid   "Theming tool for bb-slit panel"
+msgstr  "Alat za uređivanje bb-slit tema"
+
+#: ../main.c:371
+#, fuzzy
+msgid   "Copyright 2009-2017 bb-slit team\n"
+        "bb-slit License GNU GPL version 2\n"
+        "Tintwizard License GNU GPL version 3"
+msgstr  "Autorska prava 2009-2015 bb-slit tim\n"
+        "bb-slit licenca GNU GPL verzija 2\n"
+        "Tintwizard licenca GNU GPL verzija 3"
+
+#: ../main.c:380
+msgid   "translator-credits"
+msgstr  "Dino Duratović <dinomol@mail.com>"
+
+#: ../main.c:394
+msgid   "Import theme(s)"
+msgstr  "Importuj temu(e)"
+
+#: ../main.c:444
+#, fuzzy
+msgid   "Please select a theme."
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:461
+msgid   "Save theme as"
+msgstr  "Snimiti temu kao"
+
+#: ../main.c:491
+#, c-format
+msgid   "A file named \"%s\" already exists.  Do you want to replace it?"
+msgstr  ""
+
+#: ../main.c:520
+#, fuzzy
+msgid   "Do you really want to delete the selected theme?"
+msgstr  "Uredi odabranu temu"
+
+#: ../main.c:559
+msgid   "Do you really want to reset the selected theme to default?"
+msgstr  ""
+
+#: ../main.c:730
+msgid   "Do you really want to replace the default theme with the selected "
+        "theme?"
+msgstr  ""
+
+#: ../gradient_gui.c:51
+#, fuzzy
+msgid   "<b>Gradient</b>"
+msgstr  "<b>Format</b>"
+
+#: ../gradient_gui.c:82
+msgid   "Type"
+msgstr  ""
+
+#: ../gradient_gui.c:92
+#, fuzzy
+msgid   "Vertical"
+msgstr  "Vertikalna margina"
+
+#: ../gradient_gui.c:93
+#, fuzzy
+msgid   "Horizontal"
+msgstr  "Horizontalna margina"
+
+#: ../gradient_gui.c:94
+msgid   "Radial"
+msgstr  ""
+
+#: ../gradient_gui.c:98
+#, fuzzy
+msgid   "Start color"
+msgstr  "Boja fonta"
+
+#: ../gradient_gui.c:111
+#, fuzzy
+msgid   "End color"
+msgstr  "Boja fonta"
+
+#: ../gradient_gui.c:132
+#, fuzzy
+msgid   "<b>Color stop</b>"
+msgstr  "<b>Opisi</b>"
+
+#: ../gradient_gui.c:163
+msgid   "Color"
+msgstr  ""
+
+#: ../background_gui.c:132
+msgid   "<b>Background</b>"
+msgstr  "<b>Pozadina</b>"
+
+#: ../background_gui.c:143
+msgid   "Selects the background you would like to modify"
+msgstr  "Odabir pozadine koju želite izmjeniti"
+
+#: ../background_gui.c:150
+msgid   "Creates a copy of the current background"
+msgstr  "Pravi kopiju trenutne pozadine"
+
+#: ../background_gui.c:157
+msgid   "Deletes the current background"
+msgstr  "Briše trenutnu pozadinu"
+
+#: ../background_gui.c:166
+msgid   "Fill color"
+msgstr  "Boja"
+
+#: ../background_gui.c:177
+msgid   "The fill color of the current background"
+msgstr  "Boja trenutne pozadine"
+
+#: ../background_gui.c:180
+msgid   "Fill tint"
+msgstr  ""
+
+#: ../background_gui.c:190 ../background_gui.c:217
+msgid   "How much the border color should be tinted with the content color"
+msgstr  ""
+
+#: ../background_gui.c:193
+msgid   "Border color"
+msgstr  "Boja ivice"
+
+#: ../background_gui.c:204
+msgid   "The border color of the current background"
+msgstr  "Boja ivice trenutne pozadine"
+
+#: ../background_gui.c:207
+#, fuzzy
+msgid   "Border tint"
+msgstr  "Širina ivice"
+
+#: ../background_gui.c:220
+msgid   "Gradient"
+msgstr  ""
+
+#: ../background_gui.c:232
+#, fuzzy
+msgid   "Fill color (mouse over)"
+msgstr  "Boja"
+
+#: ../background_gui.c:244
+#, fuzzy
+msgid   "The fill color of the current background on mouse over"
+msgstr  "Boja trenutne pozadine"
+
+#: ../background_gui.c:247
+#, fuzzy
+msgid   "Border color (mouse over)"
+msgstr  "Boja ivice"
+
+#: ../background_gui.c:260
+#, fuzzy
+msgid   "The border color of the current background on mouse over"
+msgstr  "Boja ivice trenutne pozadine"
+
+#: ../background_gui.c:263
+#, fuzzy
+msgid   "Gradient (mouse over)"
+msgstr  "Boja ivice"
+
+#: ../background_gui.c:275
+#, fuzzy
+msgid   "Fill color (pressed)"
+msgstr  "Boja"
+
+#: ../background_gui.c:287
+#, fuzzy
+msgid   "The fill color of the current background on mouse button press"
+msgstr  "Boja trenutne pozadine"
+
+#: ../background_gui.c:290
+#, fuzzy
+msgid   "Border color (pressed)"
+msgstr  "Boja ivice"
+
+#: ../background_gui.c:302
+#, fuzzy
+msgid   "The border color of the current background on mouse button press"
+msgstr  "Boja ivice trenutne pozadine"
+
+#: ../background_gui.c:305
+#, fuzzy
+msgid   "Gradient (pressed)"
+msgstr  "Zasićenost ikona"
+
+#: ../background_gui.c:317
+msgid   "Border width"
+msgstr  "Širina ivice"
+
+#: ../background_gui.c:328
+msgid   "The width of the border of the current background, in pixels"
+msgstr  "Širina ivice trenutne pozadine, u pikselima"
+
+#: ../background_gui.c:331
+msgid   "Corner radius"
+msgstr  "Prečnik ugla"
+
+#: ../background_gui.c:341
+msgid   "The corner radius of the current background"
+msgstr  "Prečnik ugla trenutne pozadine"
+
+#: ../background_gui.c:345
+#, fuzzy
+msgid   "Border sides"
+msgstr  "Širina ivice"
+
+#, fuzzy
+#~ msgid        "Secondary fill color"
+#~ msgstr       "Boja"
+
+#, fuzzy
+#~ msgid        "Color to fade into when using gradient background."
+#~ msgstr       "Boja trenutne pozadine"
+
+#~ msgid        "Import theme"
+#~ msgstr       "Importuj temu"
+
+#~ msgid        "Delete theme"
+#~ msgstr       "Izbriši temu"
+
+#, fuzzy
+#~ msgid        "Reset theme"
+#~ msgstr       "Izbriši temu"
+
+#~ msgid        "_Import default theme..."
+#~ msgstr       "_Importuj standardnu temu..."
+
+#~ msgid        "Import default theme"
+#~ msgstr       "Importuj standardnu temu"
+
+#~ msgid        "Edit"
+#~ msgstr       "Uredi"
+
+#~ msgid        "Save default theme as"
+#~ msgstr       "Snimiti standardnu temu kao"

@@ -6,6 +6,7 @@ Chris McGimpsey-Jones (chrisjones.unixmen@gmail.com)
  - GLib 2.70+ API migration and const-correctness patches
  - XLibre display server optimization
  - Polyglot session-init (Rust/Perl 6 transpilation pipeline)
+ - Integration of bb-slit
  
 Mikael Magnusson (mikachu@icculus.org)
  - Developer
