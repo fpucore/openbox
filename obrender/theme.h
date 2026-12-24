@@ -117,7 +117,7 @@ struct _RrTheme {
     RrColor *menu_text_shadow_color;
 
     /* style settings - pics */
-    RrPixel32 *def_win_icon; /* RGBA */
+    BBPixel32 *def_win_icon; /* RGBA */
     gint       def_win_icon_w;
     gint       def_win_icon_h;
 

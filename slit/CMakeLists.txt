@@ -334,7 +334,7 @@ install( FILES bb_slit.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/sc
 install( FILES bb_slit.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications )
 install( FILES themes/bb_slitrc DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/bb-slit )
 install( FILES default_icon.png DESTINATION ${CMAKE_INSTALL_DATADIR}/bb-slit )
-install( FILES AUTHORS ChangeLog README.md doc/bb_slit.md DESTINATION ${docdir} )
+install( FILES AUTHORS ChangeLog doc/bb_slit.md DESTINATION ${docdir} )
 install( FILES doc/manual.html doc/readme.html DESTINATION ${htmldir} )
 install( DIRECTORY doc/images DESTINATION ${htmldir} )
 install( FILES doc/bb_slit.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1 )

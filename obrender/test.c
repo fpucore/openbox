@@ -79,7 +79,7 @@ gint main()
 
 #if BIGTEST
     int i;
-    look->surface.pixel_data = g_new(RrPixel32, w*h);
+    look->surface.pixel_data = g_new(BBPixel32, w*h);
     for (i = 0; i < 10000; ++i) {
         printf("\r%d", i);
         fflush(stdout);

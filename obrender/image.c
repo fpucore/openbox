@@ -1,21 +1,22 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+    image.c for Openbox
+    Copyright (c) 2026      Chris McGimpsey-Jones
+    Copyright (c) 2006      Mikael Magnusson
+    Copyright (c) 2003-2007 Dana Jansens
 
-   image.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
-
-   See the COPYING file for a copy of the GNU General Public License.
+    See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "geom.h"
 #include "image.h"
@@ -32,7 +33,7 @@
 #include <glib.h>
 
 #define FRACTION        12
-#define FLOOR(i)        ((i) & (~0UL << FRACTION))
+#define FLOOR(i)        ((i) & (G_MAXUINT64 << FRACTION))
 #define AVERAGE(a, b)   (((((a) ^ (b)) & 0xfefefefeL) >> 1) + ((a) & (b)))
 
 /************************************************************************
@@ -53,7 +54,7 @@
   up a temporary RrImagePic on the stack.  Such an object would then also
   not be freed with RrImagePicFree.
 */
-static void RrImagePicInit(RrImagePic *pic, gint w, gint h, RrPixel32 *data)
+static void RrImagePicInit(RrImagePic *pic, gint w, gint h, BBPixel32 *data)
 {
     gint i;
 
@@ -68,12 +69,12 @@ static void RrImagePicInit(RrImagePic *pic, gint w, gint h, RrPixel32 *data)
 /*! Create a new RrImagePic from some picture data.
   This makes a duplicate of the data.
 */
-static RrImagePic* RrImagePicNew(gint w, gint h, RrPixel32 *data)
+static RrImagePic* RrImagePicNew(gint w, gint h, BBPixel32 *data)
 {
     RrImagePic *pic;
 
     pic = g_slice_new(RrImagePic);
-    RrImagePicInit(pic, w, h, g_memdup2(data, w*h*sizeof(RrPixel32)));
+    RrImagePicInit(pic, w, h, g_memdup2(data, w*h*sizeof(BBPixel32)));
     return pic;
 }
 
@@ -201,7 +202,7 @@ static void RrImageSetAddPicture(RrImageSet *self, RrImagePic *pic,
     if (original) {
         /* remove the resized picture of the same size if one exists */
         for (i = 0; i < self->n_resized; ++i)
-            if (self->resized[i]->width == pic->width ||
+            if (self->resized[i]->width == pic->width &&
                 self->resized[i]->height == pic->height)
             {
                 RrImageSetRemovePictureAt(self, i, FALSE);
@@ -412,7 +413,7 @@ void RrImageSetDestroyFunc(RrImage *self, RrImageDestroyFunc func,
     self->destroy_data = data;
 }
 
-void RrImageAddFromData(RrImage *self, RrPixel32 *data, gint w, gint h)
+void RrImageAddFromData(RrImage *self, BBPixel32 *data, gint w, gint h)
 {
     RrImagePic pic, *ppic;
     RrImageSet *set;
@@ -431,7 +432,7 @@ void RrImageAddFromData(RrImage *self, RrPixel32 *data, gint w, gint h)
     }
 }
 
-RrImage* RrImageNewFromData(RrImageCache *cache, RrPixel32 *data,
+RrImage* RrImageNewFromData(RrImageCache *cache, BBPixel32 *data,
                             gint w, gint h)
 {
     RrImagePic pic, *ppic;
@@ -481,12 +482,17 @@ void DestroyImlibLoader(ImlibLoader *loader)
     if (!loader)
         return;
 
-    imlib_free_image();
+    if (loader->img) {
+        imlib_context_set_image(loader->img);
+        imlib_free_image();
+        loader->img = NULL;
+    }
+
     g_slice_free(ImlibLoader, loader);
 }
 
 ImlibLoader* LoadWithImlib(gchar *path,
-                           RrPixel32 **pixel_data,
+                           BBPixel32 **pixel_data,
                            gint *width,
                            gint *height)
 {
@@ -516,7 +522,7 @@ struct _RsvgLoader
 {
     RsvgHandle *handle;
     cairo_surface_t *surface;
-    RrPixel32 *pixel_data;
+    BBPixel32 *pixel_data;
 };
 
 void DestroyRsvgLoader(RsvgLoader *loader)
@@ -534,7 +540,7 @@ void DestroyRsvgLoader(RsvgLoader *loader)
 }
 
 RsvgLoader* LoadWithRsvg(gchar *path,
-                         RrPixel32 **pixel_data,
+                         BBPixel32 **pixel_data,
                          gint *width,
                          gint *height)
 {
@@ -570,12 +576,12 @@ RsvgLoader* LoadWithRsvg(gchar *path,
     loader->pixel_data = g_new(guint32, *width * *height);
 
     /*
-      Cairo has its data in ARGB with premultiplied alpha, but RrPixel32
-      non-premultipled, so convert that. Also, RrPixel32 doesn't allow
+      Cairo has its data in ARGB with premultiplied alpha, but BBPixel32
+      non-premultipled, so convert that. Also, BBPixel32 doesn't allow
       strides not equal to the width of the image.
     */
 
-    /* Verify that RrPixel32 has the same ordering as cairo. */
+    /* Verify that BBPixel32 has the same ordering as cairo. */
     g_assert(RrDefaultAlphaOffset == 24);
     g_assert(RrDefaultRedOffset == 16);
     g_assert(RrDefaultGreenOffset == 8);
@@ -616,7 +622,7 @@ RrImage* RrImageNewFromName(RrImageCache *cache, const gchar *name)
     RrImage *self;
     RrImageSet *set;
     gint w, h;
-    RrPixel32 *data;
+    BBPixel32 *data;
     gchar *path;
     gboolean loaded;
 
@@ -702,15 +708,16 @@ RrImage* RrImageNewFromName(RrImageCache *cache, const gchar *name)
   @return Returns a newly allocated RrImagePic object with a new version of the
     image in the requested size (keeping aspect ratio).
 */
-static RrImagePic* ResizeImage(RrPixel32 *src,
+static RrImagePic* ResizeImage(BBPixel32 *src,
                                gulong srcW, gulong srcH,
                                gulong dstW, gulong dstH)
 {
-    RrPixel32 *dst, *dststart;
+    BBPixel32 *dst, *dststart;
     RrImagePic *pic;
-    gulong dstX, dstY, srcX, srcY;
-    gulong srcX1, srcX2, srcY1, srcY2;
-    gulong ratioX, ratioY;
+    gulong dstX, dstY;
+    guint64 srcX, srcY;
+    guint64 srcX1, srcX2, srcY1, srcY2;
+    guint64 ratioX, ratioY;
     gulong aspectW, aspectH;
 
     g_assert(srcW > 0);
@@ -720,10 +727,10 @@ static RrImagePic* ResizeImage(RrPixel32 *src,
 
     /* keep the aspect ratio */
     aspectW = dstW;
-    aspectH = (gint)(dstW * ((gdouble)srcH / srcW));
+    aspectH = (gulong)(dstW * ((gdouble)srcH / srcW));
     if (aspectH > dstH) {
         aspectH = dstH;
-        aspectW = (gint)(dstH * ((gdouble)srcW / srcH));
+        aspectW = (gulong)(dstH * ((gdouble)srcW / srcH));
     }
     dstW = aspectW ? aspectW : 1;
     dstH = aspectH ? aspectH : 1;
@@ -731,50 +738,53 @@ static RrImagePic* ResizeImage(RrPixel32 *src,
     if (srcW == dstW && srcH == dstH)
         return NULL; /* no scaling needed! */
 
-    dststart = dst = g_new(RrPixel32, dstW * dstH);
+    dststart = dst = g_new(BBPixel32, dstW * dstH);
 
-    ratioX = (srcW << FRACTION) / dstW;
-    ratioY = (srcH << FRACTION) / dstH;
+    ratioX = ((guint64)srcW << FRACTION) / dstW;
+    ratioY = ((guint64)srcH << FRACTION) / dstH;
 
     srcY2 = 0;
     for (dstY = 0; dstY < dstH; dstY++) {
         srcY1 = srcY2;
         srcY2 += ratioY;
 
+        if (dstY + 1 == dstH)
+            srcY2 = (guint64)srcH << FRACTION;
+
         srcX2 = 0;
         for (dstX = 0; dstX < dstW; dstX++) {
-            gulong red = 0, green = 0, blue = 0, alpha = 0;
-            gulong portionX, portionY, portionXY, sumXY = 0;
-            RrPixel32 pixel;
+            guint64 red = 0, green = 0, blue = 0, alpha = 0;
+            guint64 portionX, portionY, portionXY, sumXY = 0;
+            BBPixel32 pixel;
 
             srcX1 = srcX2;
             srcX2 += ratioX;
 
-            for (srcY = srcY1; srcY < srcY2; srcY += (1UL << FRACTION)) {
+            for (srcY = srcY1; srcY < srcY2; srcY += (G_GUINT64_CONSTANT(1) << FRACTION)) {
                 if (srcY == srcY1) {
                     srcY = FLOOR(srcY);
-                    portionY = (1UL << FRACTION) - (srcY1 - srcY);
+                    portionY = (G_GUINT64_CONSTANT(1) << FRACTION) - (srcY1 - srcY);
                     if (portionY > srcY2 - srcY1)
                         portionY = srcY2 - srcY1;
                 }
                 else if (srcY == FLOOR(srcY2))
                     portionY = srcY2 - srcY;
                 else
-                    portionY = (1UL << FRACTION);
+                    portionY = (G_GUINT64_CONSTANT(1) << FRACTION);
 
-                for (srcX = srcX1; srcX < srcX2; srcX += (1UL << FRACTION)) {
+                for (srcX = srcX1; srcX < srcX2; srcX += (G_GUINT64_CONSTANT(1) << FRACTION)) {
                     if (srcX == srcX1) {
                         srcX = FLOOR(srcX);
-                        portionX = (1UL << FRACTION) - (srcX1 - srcX);
+                        portionX = (G_GUINT64_CONSTANT(1) << FRACTION) - (srcX1 - srcX);
                         if (portionX > srcX2 - srcX1)
                             portionX = srcX2 - srcX1;
                     }
                     else if (srcX == FLOOR(srcX2))
                         portionX = srcX2 - srcX;
                     else
-                        portionX = (1UL << FRACTION);
+                        portionX = (G_GUINT64_CONSTANT(1) << FRACTION);
 
-                    portionXY = (portionX * portionY) >> FRACTION;
+                    portionXY = portionX * portionY;
                     sumXY += portionXY;
 
                     pixel = *(src + (srcY >> FRACTION) * srcW
@@ -812,11 +822,11 @@ static RrImagePic* ResizeImage(RrPixel32 *src,
 /*! This draws an RGBA picture into the target, within the rectangle specified
   by the area parameter.  If the area's size differs from the source's then it
   will be centered within the rectangle */
-void DrawRGBA(RrPixel32 *target, gint target_w, gint target_h,
-              RrPixel32 *source, gint source_w, gint source_h,
+void DrawRGBA(BBPixel32 *target, gint target_w, gint target_h,
+              BBPixel32 *source, gint source_w, gint source_h,
               gint alpha, RrRect *area)
 {
-    RrPixel32 *dest;
+    BBPixel32 *dest;
     gint col, num_pixels;
     gint dw, dh;
 
@@ -871,7 +881,7 @@ void DrawRGBA(RrPixel32 *target, gint target_w, gint target_h,
 }
 
 /*! Draw an RGBA texture into a target pixel buffer. */
-void RrImageDrawRGBA(RrPixel32 *target, RrTextureRGBA *rgba,
+void RrImageDrawRGBA(BBPixel32 *target, RrTextureRGBA *rgba,
                      gint target_w, gint target_h,
                      RrRect *area)
 {
@@ -901,11 +911,12 @@ void RrImageDrawRGBA(RrPixel32 *target, RrTextureRGBA *rgba,
   pictures will be resized and used (and stored in the RrImage as a "resized"
   picture).
  */
-void RrImageDrawImage(RrPixel32 *target, RrTextureImage *img,
+void RrImageDrawImage(BBPixel32 *target, RrTextureImage *img,
                       gint target_w, gint target_h,
                       RrRect *area)
 {
-    gint i, min_diff, min_i, min_aspect_diff, min_aspect_i;
+    gint i, min_i, min_aspect_i;
+    gdouble min_diff, min_aspect_diff;
     RrImage *self;
     RrImageSet *set;
     RrImagePic *pic;
@@ -957,12 +968,13 @@ void RrImageDrawImage(RrPixel32 *target, RrTextureImage *img,
         RrImageSet *cache_set;
 
         /* find an original with a close size */
-        min_diff = min_aspect_diff = -1;
-        min_i = min_aspect_i = 0;
+        min_diff = min_aspect_diff = -1.0;
+        min_i = 0;
+        min_aspect_i = -1;
         aspect = ((gdouble)area->width) / area->height;
         for (i = 0; i < set->n_original; ++i) {
-            gint diff;
-            gint wdiff, hdiff;
+            gdouble diff;
+            gdouble wdiff, hdiff;
             gdouble myasp;
 
             /* our size difference metric.. */

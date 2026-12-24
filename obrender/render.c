@@ -78,7 +78,7 @@ Pixmap RrPaintPixmap(RrAppearance *a, gint w, gint h)
 
     if (resized) {
         g_free(a->surface.pixel_data);
-        a->surface.pixel_data = g_new(RrPixel32, w * h);
+        a->surface.pixel_data = g_new(BBPixel32, w * h);
     }
 
     RrRender(a, w, h);
@@ -345,7 +345,7 @@ void RrAppearanceFree(RrAppearance *a)
 static void pixel_data_to_pixmap(RrAppearance *l,
                                  gint x, gint y, gint w, gint h)
 {
-    RrPixel32 *in, *scratch;
+    BBPixel32 *in, *scratch;
     Pixmap out;
     XImage *im = NULL;
     im = XCreateImage(RrDisplay(l->inst), RrVisual(l->inst), RrDepth(l->inst),
@@ -358,7 +358,7 @@ static void pixel_data_to_pixmap(RrAppearance *l,
 /* this malloc is a complete waste of time on normal 32bpp
    as reduce_depth just sets im->data = data and returns
 */
-    scratch = g_new(RrPixel32, im->width * im->height);
+    scratch = g_new(BBPixel32, im->width * im->height);
     im->data = (gchar*) scratch;
     RrReduceDepth(l->inst, in, im);
     XPutImage(RrDisplay(l->inst), out,
@@ -511,7 +511,7 @@ static void reverse_bits(gchar *c, gint n)
 
 gboolean RrPixmapToRGBA(const RrInstance *inst,
                         Pixmap pmap, Pixmap mask,
-                        gint *w, gint *h, RrPixel32 **data)
+                        gint *w, gint *h, BBPixel32 **data)
 {
     Window xr;
     gint xx, xy;
@@ -549,7 +549,7 @@ gboolean RrPixmapToRGBA(const RrInstance *inst,
     if ((xi->bits_per_pixel == 1) && (xi->bitmap_bit_order != LSBFirst))
         reverse_bits(xi->data, xi->bytes_per_line * xi->height);
 
-    *data = g_new(RrPixel32, pw * ph);
+    *data = g_new(BBPixel32, pw * ph);
     RrIncreaseDepth(inst, *data, xi);
 
     if (mask) {

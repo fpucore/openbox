@@ -1,22 +1,23 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+    gradient.c for Openbox
+    Copyright (c) 2026      Chris McGimpsey-Jones
+    Copyright (c) 2006      Mikael Magnusson
+    Copyright (c) 2003-2008 Dana Jansens
+    Copyright (c) 2003      Derek Foreman
 
-   gradient.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2008   Dana Jansens
-   Copyright (c) 2003        Derek Foreman
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
-
-   See the COPYING file for a copy of the GNU General Public License.
+    See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "render.h"
 #include "gradient.h"
@@ -24,7 +25,7 @@
 #include <glib.h>
 #include <string.h>
 
-static void highlight(RrSurface *s, RrPixel32 *x, RrPixel32 *y,
+static void highlight(RrSurface *s, BBPixel32 *x, BBPixel32 *y,
                       gboolean raised);
 static void gradient_parentrelative(RrAppearance *a, gint w, gint h);
 static void gradient_solid(RrAppearance *l, gint w, gint h);
@@ -35,11 +36,14 @@ static void gradient_mirrorhorizontal(RrSurface *sf, gint w, gint h);
 static void gradient_diagonal(RrSurface *sf, gint w, gint h);
 static void gradient_crossdiagonal(RrSurface *sf, gint w, gint h);
 static void gradient_pyramid(RrSurface *sf, gint inw, gint inh);
+static void gradient_rectangle(RrSurface *sf, gint w, gint h);
+static void gradient_elliptic(RrSurface *sf, gint w, gint h);
+static void gradient_pipe_cross(RrSurface *sf, gint w, gint h);
 
 void RrRender(RrAppearance *a, gint w, gint h)
 {
-    RrPixel32 *data = a->surface.pixel_data;
-    RrPixel32 current;
+    BBPixel32 *data = a->surface.pixel_data;
+    BBPixel32 current;
     guint r,g,b;
     register gint off, x;
 
@@ -71,6 +75,15 @@ void RrRender(RrAppearance *a, gint w, gint h)
     case RR_SURFACE_PYRAMID:
         gradient_pyramid(&a->surface, w, h);
         break;
+    case RR_SURFACE_RECTANGLE:
+        gradient_rectangle(&a->surface, w, h);
+        break;
+    case RR_SURFACE_ELLIPTIC:
+        gradient_elliptic(&a->surface, w, h);
+        break;
+    case RR_SURFACE_PIPE_CROSS:
+        gradient_pipe_cross(&a->surface, w, h);
+        break;
     default:
         g_assert_not_reached(); /* unhandled gradient */
         return;
@@ -78,7 +91,7 @@ void RrRender(RrAppearance *a, gint w, gint h)
 
     if (a->surface.interlaced) {
         gint i;
-        RrPixel32 *p;
+        BBPixel32 *p;
 
         r = a->surface.interlace_color->r;
         g = a->surface.interlace_color->g;
@@ -111,15 +124,18 @@ void RrRender(RrAppearance *a, gint w, gint h)
 
     if (a->surface.relief != RR_RELIEF_FLAT) {
         if (a->surface.bevel == RR_BEVEL_1) {
-            for (off = 1, x = 1; x < w - 1; ++x, off++)
-                highlight(&a->surface, data + off,
-                          data + off + (h-1) * w,
-                          a->surface.relief==RR_RELIEF_RAISED);
-            for (off = 0, x = 0; x < h; ++x, off++)
-                highlight(&a->surface, data + off * w,
-                          data + off * w + w - 1,
-                          a->surface.relief==RR_RELIEF_RAISED);
-        }
+           /* T+B edges, including corners */
+            for (off = 0, x = 0; x < w; ++x, off++)
+            highlight(&a->surface, data + off,
+                data + off + (h-1) * w,
+                a->surface.relief==RR_RELIEF_RAISED);
+
+            /* L+R edges, excluding corners */
+            for (off = 1, x = 1; x < h - 1; ++x, off++)
+            highlight(&a->surface, data + off * w,
+                data + off * w + w - 1,
+                a->surface.relief==RR_RELIEF_RAISED);
+}
 
         if (a->surface.bevel == RR_BEVEL_2) {
             for (off = 2, x = 2; x < w - 2; ++x, off++)
@@ -134,11 +150,11 @@ void RrRender(RrAppearance *a, gint w, gint h)
     }
 }
 
-static void highlight(RrSurface *s, RrPixel32 *x, RrPixel32 *y, gboolean raised)
+static void highlight(RrSurface *s, BBPixel32 *x, BBPixel32 *y, gboolean raised)
 {
     register gint r, g, b;
 
-    RrPixel32 *up, *down;
+    BBPixel32 *up, *down;
     if (raised) {
         up = x;
         down = y;
@@ -203,10 +219,10 @@ static void create_bevel_colors(RrAppearance *l)
   @param w The width of the block of memory (including the already-set first
            element
 */
-static inline void repeat_pixel(RrPixel32 *start, gint w)
+static inline void repeat_pixel(BBPixel32 *start, gint w)
 {
     register gint x;
-    RrPixel32 *dest;
+    BBPixel32 *dest;
 
     dest = start + 1;
 
@@ -253,8 +269,8 @@ static inline void repeat_pixel(RrPixel32 *start, gint w)
             2.81      1.77     0.05     1063     0.05     0.05  splitvertical3
         */
         cdest = (gchar*)dest;
-        lenbytes = 4 * sizeof(RrPixel32);
-        for (x = (w - 4) * sizeof(RrPixel32); x > 0;) {
+        lenbytes = 4 * sizeof(BBPixel32);
+        for (x = (w - 4) * sizeof(BBPixel32); x > 0;) {
             memcpy(cdest, start, lenbytes);
             x -= lenbytes;
             cdest += lenbytes;
@@ -267,7 +283,7 @@ static inline void repeat_pixel(RrPixel32 *start, gint w)
 
 static void gradient_parentrelative(RrAppearance *a, gint w, gint h)
 {
-    RrPixel32 *source, *dest;
+    BBPixel32 *source, *dest;
     gint sw, sh, partial_w, partial_h;
     register gint i;
 
@@ -312,7 +328,7 @@ static void gradient_parentrelative(RrAppearance *a, gint w, gint h)
         } else partial_h = h;
 
         for (i = 0; i < partial_h; i++, source += sw, dest += w) {
-            memcpy(dest, source, partial_w * sizeof(RrPixel32));
+            memcpy(dest, source, partial_w * sizeof(BBPixel32));
         }
     }
 }
@@ -320,8 +336,8 @@ static void gradient_parentrelative(RrAppearance *a, gint w, gint h)
 static void gradient_solid(RrAppearance *l, gint w, gint h)
 {
     register gint i;
-    RrPixel32 pix;
-    RrPixel32 *data = l->surface.pixel_data;
+    BBPixel32 pix;
+    BBPixel32 *data = l->surface.pixel_data;
     RrSurface *sp = &l->surface;
     gint left = 0, top = 0, right = w - 1, bottom = h - 1;
 
@@ -495,7 +511,7 @@ static void gradient_splitvertical(RrAppearance *a, gint w, gint h)
 {
     register gint y1, y2, y3;
     RrSurface *sf = &a->surface;
-    RrPixel32 *data;
+    BBPixel32 *data;
     register gint y1sz, y2sz, y3sz;
 
     VARS(y1);
@@ -562,40 +578,36 @@ static void gradient_splitvertical(RrAppearance *a, gint w, gint h)
 
 static void gradient_horizontal(RrSurface *sf, gint w, gint h)
 {
-    register gint x, y, cpbytes;
-    RrPixel32 *data = sf->pixel_data, *datav;
-    gchar *datac;
+    BBPixel32 *data = sf->pixel_data;
+    BBPixel32 *pixel = data;
+    gdouble r = sf->primary->r;
+    gdouble g = sf->primary->g;
+    gdouble b = sf->primary->b;
+    gdouble dr = ((gdouble)sf->secondary->r - r) / w;
+    gdouble dg = ((gdouble)sf->secondary->g - g) / w;
+    gdouble db = ((gdouble)sf->secondary->b - b) / w;
+    gint x, y;
 
-    VARS(x);
-    SETUP(x, sf->primary, sf->secondary, w);
+    /* Generate first row using Blackbox's floating-point progression */
+    for (x = 0; x < w; ++x) {
+        *pixel++ = ((BBPixel32)(guchar)r << RrDefaultRedOffset)
+                 | ((BBPixel32)(guchar)g << RrDefaultGreenOffset)
+                 | ((BBPixel32)(guchar)b << RrDefaultBlueOffset);
 
-    /* set the color values for the first row */
-    datav = data;
-    for (x = w - 1; x > 0; --x) {  /* 0 -> w - 1 */
-        *datav = COLOR(x);
-        ++datav;
-        NEXT(x);
+        r += dr;
+        g += dg;
+        b += db;
     }
-    *datav = COLOR(x);
-    ++datav;
 
-    /* copy the first row to the rest in O(logn) copies */
-    datac = (gchar*)datav;
-    cpbytes = 1 * w * sizeof(RrPixel32);
-    for (y = (h - 1) * w * sizeof(RrPixel32); y > 0;) {
-        memcpy(datac, data, cpbytes);
-        y -= cpbytes;
-        datac += cpbytes;
-        cpbytes <<= 1;
-        if (cpbytes > y)
-            cpbytes = y;
-    }
+    /* Replicate first row across the remainder of image */
+    for (y = 1; y < h; ++y)
+        memcpy(data + y * w, data, w * sizeof(BBPixel32));
 }
 
 static void gradient_mirrorhorizontal(RrSurface *sf, gint w, gint h)
 {
     register gint x, y, half1, half2, cpbytes;
-    RrPixel32 *data = sf->pixel_data, *datav;
+    BBPixel32 *data = sf->pixel_data, *datav;
     gchar *datac;
 
     VARS(x);
@@ -628,8 +640,8 @@ static void gradient_mirrorhorizontal(RrSurface *sf, gint w, gint h)
 
     /* copy the first row to the rest in O(logn) copies */
     datac = (gchar*)datav;
-    cpbytes = 1 * w * sizeof(RrPixel32);
-    for (y = (h - 1) * w * sizeof(RrPixel32); y > 0;) {
+    cpbytes = 1 * w * sizeof(BBPixel32);
+    for (y = (h - 1) * w * sizeof(BBPixel32); y > 0;) {
         memcpy(datac, data, cpbytes);
         y -= cpbytes;
         datac += cpbytes;
@@ -641,34 +653,36 @@ static void gradient_mirrorhorizontal(RrSurface *sf, gint w, gint h)
 
 static void gradient_vertical(RrSurface *sf, gint w, gint h)
 {
-    register gint y;
-    RrPixel32 *data;
+    BBPixel32 *data = sf->pixel_data;
+    gfloat r = sf->primary->r;
+    gfloat g = sf->primary->g;
+    gfloat b = sf->primary->b;
+    gfloat dr = ((gfloat)sf->secondary->r - r) / h;
+    gfloat dg = ((gfloat)sf->secondary->g - g) / h;
+    gfloat db = ((gfloat)sf->secondary->b - b) / h;
+    gint y;
 
-    VARS(y);
-    SETUP(y, sf->primary, sf->secondary, h);
+    /* Generate each row using Blackbox's floating-point progression */
+    for (y = 0; y < h; ++y) {
+        BBPixel32 color =
+              ((BBPixel32)(guchar)r << RrDefaultRedOffset)
+            | ((BBPixel32)(guchar)g << RrDefaultGreenOffset)
+            | ((BBPixel32)(guchar)b << RrDefaultBlueOffset);
 
-    /* find the color for the first pixel of each row first */
-    data = sf->pixel_data;
-
-    for (y = h - 1; y > 0; --y) {  /* 0 -> h-1 */
-        *data = COLOR(y);
-        data += w;
-        NEXT(y);
-    }
-    *data = COLOR(y);
-
-    /* copy the first pixels into the whole rows */
-    data = sf->pixel_data;
-    for (y = h; y > 0; --y) {
+        *data = color;
         repeat_pixel(data, w);
         data += w;
+
+        r += dr;
+        g += dg;
+        b += db;
     }
 }
 
 static void gradient_diagonal(RrSurface *sf, gint w, gint h)
 {
     register gint x, y;
-    RrPixel32 *data = sf->pixel_data;
+    BBPixel32 *data = sf->pixel_data;
     RrColor left, right;
     RrColor extracorner;
 
@@ -715,7 +729,7 @@ static void gradient_diagonal(RrSurface *sf, gint w, gint h)
 static void gradient_crossdiagonal(RrSurface *sf, gint w, gint h)
 {
     register gint x, y;
-    RrPixel32 *data = sf->pixel_data;
+    BBPixel32 *data = sf->pixel_data;
     RrColor left, right;
     RrColor extracorner;
 
@@ -759,10 +773,137 @@ static void gradient_crossdiagonal(RrSurface *sf, gint w, gint h)
     *data = COLOR(x);
 }
 
+static void gradient_rectangle(RrSurface *sf, gint w, gint h)
+{
+    BBPixel32 *data = sf->pixel_data;
+    guint from[3] = { sf->primary->r, sf->primary->g, sf->primary->b };
+    guint to[3] = { sf->secondary->r, sf->secondary->g, sf->secondary->b };
+    gint x, y, c;
+
+    for (y = 0; y < h; ++y) {
+        for (x = 0; x < w; ++x) {
+            guchar result[3];
+
+            for (c = 0; c < 3; ++c) {
+                gint delta = (gint)to[c] - (gint)from[c];
+                gint sign = (delta < 0) ? -2 : 2;
+                gdouble xdev = delta * (0.5 - (gdouble)x / w);
+                gdouble ydev = delta * (0.5 - (gdouble)y / h);
+                guchar xdist, ydist;
+                guint distance;
+
+                if (xdev < 0)
+                    xdev = -xdev;
+                if (ydev < 0)
+                    ydev = -ydev;
+
+                xdist = (guchar)xdev;
+                ydist = (guchar)ydev;
+                distance = MAX((guint)xdist, (guint)ydist);
+
+                result[c] = (guchar)((gint)to[c] - sign * (gint)distance);
+            }
+
+            *data++ = ((BBPixel32)result[0] << RrDefaultRedOffset)
+                    | ((BBPixel32)result[1] << RrDefaultGreenOffset)
+                    | ((BBPixel32)result[2] << RrDefaultBlueOffset);
+        }
+    }
+}
+
+static guint gradient_integer_sqrt(guint value)
+{
+    guint result = 0;
+    guint bit = 1u << 30;
+
+    while (bit > value)
+        bit >>= 2;
+
+    while (bit != 0) {
+        if (value >= result + bit) {
+            value -= result + bit;
+            result = (result >> 1) + bit;
+        }
+        else
+            result >>= 1;
+
+        bit >>= 2;
+    }
+
+    return result;
+}
+
+static void gradient_elliptic(RrSurface *sf, gint w, gint h)
+{
+    BBPixel32 *data = sf->pixel_data;
+    guint from[3] = { sf->primary->r, sf->primary->g, sf->primary->b };
+    guint to[3] = { sf->secondary->r, sf->secondary->g, sf->secondary->b };
+    gint x, y, c;
+
+    for (y = 0; y < h; ++y) {
+        for (x = 0; x < w; ++x) {
+            guchar result[3];
+
+            for (c = 0; c < 3; ++c) {
+                gint delta = (gint)to[c] - (gint)from[c];
+                gint sign = (delta < 0) ? -1 : 1;
+
+                gdouble xdev = delta * (0.5 - (gdouble)x / w);
+                gdouble ydev = delta * (0.5 - (gdouble)y / h);
+
+                /*
+                  Combine squared axis contributions before truncation to
+                    preserve fractional distance and improve contour accuracy
+                */
+                guint distance = gradient_integer_sqrt(
+                (guint)(xdev * xdev + ydev * ydev));
+
+                result[c] = (guchar)((gint)to[c] - sign * (gint)distance);
+            }
+
+            *data++ = ((BBPixel32)result[0] << RrDefaultRedOffset)
+                    | ((BBPixel32)result[1] << RrDefaultGreenOffset)
+                    | ((BBPixel32)result[2] << RrDefaultBlueOffset);
+        }
+    }
+}
+
+static void gradient_pipe_cross(RrSurface *sf, gint w, gint h)
+{
+    BBPixel32 *data = sf->pixel_data;
+    guint from[3] = { sf->primary->r, sf->primary->g, sf->primary->b };
+    guint to[3] = { sf->secondary->r, sf->secondary->g, sf->secondary->b };
+    gint x, y, c;
+
+    for (y = 0; y < h; ++y) {
+        for (x = 0; x < w; ++x) {
+            guchar result[3];
+
+            for (c = 0; c < 3; ++c) {
+                gint delta = (gint)to[c] - (gint)from[c];
+                gint sign = (delta < 0) ? -2 : 2;
+
+                gdouble xdev = delta * (0.5 - (gdouble)x / w);
+                gdouble ydev = delta * (0.5 - (gdouble)y / h);
+
+                guint xdist = (guint)(xdev < 0 ? -xdev : xdev);
+                guint ydist = (guint)(ydev < 0 ? -ydev : ydev);
+                guint distance = MIN(xdist, ydist);
+
+                result[c] = (guchar)((gint)to[c] - sign * (gint)distance);
+            }
+
+            *data++ = ((BBPixel32)result[0] << RrDefaultRedOffset)
+                    | ((BBPixel32)result[1] << RrDefaultGreenOffset)
+                    | ((BBPixel32)result[2] << RrDefaultBlueOffset);
+        }
+    }
+}
+
 static void gradient_pyramid(RrSurface *sf, gint w, gint h)
 {
-    RrPixel32 *ldata, *rdata;
-    RrPixel32 *cp;
+    BBPixel32 *ldata, *rdata;
+    BBPixel32 *cp;
     RrColor left, right;
     RrColor extracorner;
     register gint x, y, halfw, halfh, midx, midy;
@@ -777,29 +918,23 @@ static void gradient_pyramid(RrSurface *sf, gint w, gint h)
 
     halfw = w >> 1;
     halfh = h >> 1;
-    midx = w - halfw - halfw; /* 0 or 1, depending if w is even or odd */
-    midy = h - halfh - halfh;   /* 0 or 1, depending if h is even or odd */
+    midx = w - halfw - halfw;    /* 0 or 1, depending if w is even or odd */
+    midy = h - halfh - halfh;    /* 0 or 1, depending if h is even or odd */
 
     SETUP(lefty, sf->primary, (&extracorner), halfh + midy);
     SETUP(righty, (&extracorner), sf->secondary, halfh + midy);
 
-    /* draw the top half
-
-       it is faster to draw both top quarters together than to draw one and
-       then copy it over to the other side.
-    */
-
     ldata = sf->pixel_data;
     rdata = ldata + w - 1;
-    for (y = halfh + midy; y > 0; --y) {  /* 0 -> (h+1)/2 */
-        RrPixel32 c;
+    for (y = halfh + midy; y > 0; --y) {    /* 0 -> (h+1)/2 */
+        BBPixel32 c;
 
         COLOR_RR(lefty, (&left));
         COLOR_RR(righty, (&right));
 
         SETUP(x, (&left), (&right), halfw + midx);
 
-        for (x = halfw + midx - 1; x > 0; --x) {  /* 0 -> (w+1)/2 */
+        for (x = halfw + midx - 1; x > 0; --x) {    /* 0 -> (w+1)/2 */
             c = COLOR(x);
             *(ldata++) = *(rdata--) = c;
 
@@ -814,24 +949,19 @@ static void gradient_pyramid(RrSurface *sf, gint w, gint h)
         NEXT(righty);
     }
 
-    /* copy the top half into the bottom half, mirroring it, so we can only
-       copy one row at a time
+    /*
+      it is faster, to move the writing pointer forward, and the reading pointer backward
 
-       it is faster, to move the writing pointer forward, and the reading
-       pointer backward
+      this is the current code, moving the write pointer forward and read pointer backward
+      41.78      4.26     1.78      504     3.53     3.53  gradient_pyramid2
 
-       this is the current code, moving the write pointer forward and read
-       pointer backward
-       41.78      4.26     1.78      504     3.53     3.53  gradient_pyramid2
-       this is the opposite, moving the read pointer forward and the write
-       pointer backward
-       42.27      4.40     1.86      504     3.69     3.69  gradient_pyramid2
-       
+      this is the opposite, moving the read pointer forward and the write pointer backward
+      42.27      4.40     1.86      504     3.69     3.69  gradient_pyramid2
     */
     ldata = sf->pixel_data + (halfh - 1) * w;
     cp = ldata + (midy + 1) * w;
     for (y = halfh; y > 0; --y) {
-        memcpy(cp, ldata, w * sizeof(RrPixel32));
+        memcpy(cp, ldata, w * sizeof(BBPixel32));
         ldata -= w;
         cp += w;
     }

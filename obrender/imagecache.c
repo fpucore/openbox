@@ -58,7 +58,7 @@ void RrImageCacheUnref(RrImageCache *self)
     }
 }
 
-#define hashsize(n) ((RrPixel32)1<<(n))
+#define hashsize(n) ((BBPixel32)1<<(n))
 #define hashmask(n) (hashsize(n)-1)
 #define rot(x,k) (((x)<<(k)) | ((x)>>(32-(k))))
 /* mix -- mix 3 32-bit values reversibly. */

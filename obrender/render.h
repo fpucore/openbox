@@ -1,23 +1,26 @@
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
 
-   render.h for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
-   Copyright (c) 2003        Derek Foreman
+/*
+    render.h for Openbox
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+    Copyright (c) 2026      Chris McGimpsey-Jones
+    Copyright (c) 2006      Mikael Magnusson
+    Copyright (c) 2003-2007 Dana Jansens
+    Copyright (c) 2003      Derek Foreman
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
 
-   See the COPYING file for a copy of the GNU General Public License.
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #ifndef __render_h
 #define __render_h
@@ -50,9 +53,10 @@ typedef struct _RrImagePic         RrImagePic;
 typedef struct _RrImageCache       RrImageCache;
 typedef struct _RrButton           RrButton;
 
-typedef guint32 RrPixel32;  /* ARGB format, not premultiplied alpha */
-typedef guint16 RrPixel16;
-typedef guchar  RrPixel8;
+/* typedef guint64 BBPixel64; */
+typedef guint32 BBPixel32;
+typedef guint16 BBPixel16;
+typedef guchar  BBPixel8;
 
 typedef enum {
     RR_RELIEF_FLAT,
@@ -77,6 +81,9 @@ typedef enum {
     RR_SURFACE_DIAGONAL,
     RR_SURFACE_CROSS_DIAGONAL,
     RR_SURFACE_PYRAMID,
+    RR_SURFACE_RECTANGLE,
+    RR_SURFACE_ELLIPTIC,
+    RR_SURFACE_PIPE_CROSS,
     RR_SURFACE_MIRROR_HORIZONTAL,
     RR_SURFACE_NUM_TYPES
 } RrSurfaceColorType;
@@ -138,7 +145,7 @@ struct _RrSurface {
     RrAppearance *parent;
     gint parentx;
     gint parenty;
-    RrPixel32 *pixel_data;
+    BBPixel32 *pixel_data;
     gint bevel_dark_adjust;  /* 0-255, default is 64 */
     gint bevel_light_adjust; /* 0-255, default is 128 */
     RrColor *split_primary;
@@ -178,7 +185,7 @@ struct _RrTextureRGBA {
     gint width;
     gint height;
     gint alpha;
-    RrPixel32 *data;
+    BBPixel32 *data;
     /* size and position to draw at (if these are zero, then it will be
        drawn to fill the entire texture */
     gint tx;
@@ -237,7 +244,7 @@ struct _RrAppearance {
 /*! Holds a RGBA image picture */
 struct _RrImagePic {
     gint width, height;
-    RrPixel32 *data;
+    BBPixel32 *data;
     /* The sum of all the pixels.  This is used to compare pictures if their
        hashes match. */
     gint sum;
@@ -413,7 +420,7 @@ void   RrMargins     (RrAppearance *a, gint *l, gint *t, gint *r, gint *b);
 
 gboolean RrPixmapToRGBA(const RrInstance *inst,
                         Pixmap pmap, Pixmap mask,
-                        gint *w, gint *h, RrPixel32 **data);
+                        gint *w, gint *h, BBPixel32 **data);
 
 /*! Create a new image cache for RrImages.
   @param max_resized_saved The number of resized copies of an image to save
@@ -443,7 +450,7 @@ RrImage* RrImageNewFromName(RrImageCache *cache, const gchar *name);
   @return Returns NULL if unable to load an image by the name and it is not in
     the cache already
 */
-RrImage* RrImageNewFromData(RrImageCache *cache, RrPixel32 *data,
+RrImage* RrImageNewFromData(RrImageCache *cache, BBPixel32 *data,
                             gint w, gint h);
 
 /*! Add a new size of a picture to an image.
@@ -453,7 +460,7 @@ RrImage* RrImageNewFromData(RrImageCache *cache, RrPixel32 *data,
   others in the RrImage - classifying them as being the same logical image at a
   different dimention.
 */
-void RrImageAddFromData(RrImage *image, RrPixel32 *data, gint w, gint h);
+void RrImageAddFromData(RrImage *image, BBPixel32 *data, gint w, gint h);
 
 void RrImageRef(RrImage *im);
 void RrImageUnref(RrImage *im);

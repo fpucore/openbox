@@ -118,7 +118,7 @@ static Window create_window(Window parent, guint bwidth, gulong mask,
 void focus_cycle_popup_startup(gboolean reconfig)
 {
     XSetWindowAttributes attrib;
-    RrPixel32 *p;
+    BBPixel32 *p;
 
     single_popup = icon_popup_new();
 
@@ -168,12 +168,12 @@ void focus_cycle_popup_startup(gboolean reconfig)
     popup.a_icon->texture[1].data.rgba.width = HILITE_SIZE;
     popup.a_icon->texture[1].data.rgba.height = HILITE_SIZE;
     popup.a_icon->texture[1].data.rgba.alpha = 0xff;
-    p = g_new(RrPixel32, HILITE_SIZE * HILITE_SIZE);
+    p = g_new(BBPixel32, HILITE_SIZE * HILITE_SIZE);
     popup.a_icon->texture[1].data.rgba.data = p;
 
     /* create the hilite under the target icon */
     {
-        RrPixel32 color;
+        BBPixel32 color;
         RrColor *tc;
         gint x, y, o;
 

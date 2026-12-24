@@ -122,7 +122,7 @@ void RrColorFree(RrColor *c)
     }
 }
 
-void RrReduceDepth(const RrInstance *inst, RrPixel32 *data, XImage *im)
+void RrReduceDepth(const RrInstance *inst, BBPixel32 *data, XImage *im)
 {
     gint r, g, b;
     gint x,y;
@@ -132,9 +132,9 @@ void RrReduceDepth(const RrInstance *inst, RrPixel32 *data, XImage *im)
     gint rs = RrRedShift(inst);
     gint bs = RrBlueShift(inst);
     gint gs = RrGreenShift(inst);
-    RrPixel32 *p32 = (RrPixel32 *) im->data;
-    RrPixel16 *p16 = (RrPixel16 *) im->data;
-    RrPixel8  *p8  = (RrPixel8 *)  im->data;
+    BBPixel32 *p32 = (BBPixel32 *) im->data;
+    BBPixel16 *p16 = (BBPixel16 *) im->data;
+    BBPixel8  *p8  = (BBPixel8 *)  im->data;
     switch (im->bits_per_pixel) {
     case 32:
         if ((ro != RrDefaultRedOffset) ||
@@ -269,12 +269,12 @@ static void swap_byte_order(XImage *im)
         im->byte_order = LSBFirst;
 }
 
-void RrIncreaseDepth(const RrInstance *inst, RrPixel32 *data, XImage *im)
+void RrIncreaseDepth(const RrInstance *inst, BBPixel32 *data, XImage *im)
 {
     gint r, g, b;
     gint x,y;
-    RrPixel32 *p32 = (RrPixel32 *) im->data;
-    RrPixel16 *p16 = (RrPixel16 *) im->data;
+    BBPixel32 *p32 = (BBPixel32 *) im->data;
+    BBPixel16 *p16 = (BBPixel16 *) im->data;
     guchar *p8 = (guchar *)im->data;
 
     if (im->byte_order != LSBFirst)

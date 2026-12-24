@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #  /------------------------------------------------------------------------------\
-#  | Openbox 3.8.3 "Omni-Patch" & Build Automator                                 |
+#  | Openbox 3.9.0 "Omni-Patch" & Build Automator                                 |
 #  | Patches and Compiles: Branding, Memory Safety, API Modernization,            |
 #  | Logic Fixes, and Rust-based session-init.                                    |
 #  |                                                                              |
@@ -28,9 +28,9 @@ echo "--- GNU Operating System / H-Linux: Starting Omni-Patch Sequence ---"
 # 1. VERSION & BRANDING BUMP
 # Sets the H-Linux standard version and adds your copyright
 echo "[1/8] Applying GNU Operating System / H-Linux Branding..."
-# Catches both the original upstream (3.6.1) and original fork (3.7.2)+3.8.0+3.8.1+3.8.2
-find . -name "version.h.in" -exec sed -i -E 's/3\.(6\.1|7\.2|8\.0|8\.1|8\.2)/3.8.3/g' {} +
-sed -i -E 's/\[3\.(6\.1|7\.2|8\.0|8\.1|8\.2)\]/\[3.8.3\]/g' configure.ac
+# Catches both the original upstream (3.6.1) and original fork (3.7.2)+3.8.0+3.8.1+3.8.2+3.8.3
+find . -name "version.h.in" -exec sed -i -E 's/3\.(6\.1|7\.2|8\.0|8\.1|8\.2|8\.3)/3.9.0/g' {} +
+sed -i -E 's/\[3\.(6\.1|7\.2|8\.0|8\.1|8\.2|8\.3)\]/\[3.9.0\]/g' configure.ac
 
 # Safety net: Only apply copyright patch if it hasn't been applied already
 if ! grep -q "Chris McGimpsey-Jones" openbox/openbox.c; then
@@ -210,7 +210,7 @@ else
 fi
 
 # CONFIRM
-echo "--- Openbox 3.8.3 Compiled and Installed ---"
+echo "--- Openbox 3.9.0 Compiled and Installed ---"
 
 # VERIFY
 /usr/local/bin/openbox --version

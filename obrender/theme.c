@@ -1,21 +1,22 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+    theme.c for Openbox
+    Copyright (c) 2026      Chris McGimpsey-Jones
+    Copyright (c) 2006      Mikael Magnusson
+    Copyright (c) 2003-2007 Dana Jansens
 
-   theme.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
-
-   See the COPYING file for a copy of the GNU General Public License.
+    See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "render.h"
 #include "color.h"
@@ -59,7 +60,7 @@ static gboolean read_appearance(XrmDatabase db, const RrInstance *inst,
                                 const gchar *rname, RrAppearance *value,
                                 gboolean allow_trans);
 static int parse_inline_number(const char *p);
-static RrPixel32* read_c_image(gint width, gint height, const guint8 *data);
+static BBPixel32* read_c_image(gint width, gint height, const guint8 *data);
 static void set_default_appearance(RrAppearance *a);
 static void read_button_styles(XrmDatabase db, const RrInstance *inst, 
                                gchar *path,
@@ -399,7 +400,7 @@ RrTheme* RrThemeNew(const RrInstance *inst, const gchar *name,
     READ_COLOR("menu.bullet.image.color",
                theme->menu_bullet_color,
                RrColorCopy(theme->menu_color));
-   
+
     READ_COLOR("menu.items.disabled.text.color",
                theme->menu_disabled_color,
                RrColorNew(inst, 0, 0, 0));
@@ -415,8 +416,8 @@ RrTheme* RrThemeNew(const RrInstance *inst, const gchar *name,
     READ_COLOR("menu.separator.color",
                theme->menu_sep_color,
                RrColorCopy(theme->menu_color));
-    
-    READ_COLOR("menu.bullet.selected.image.color", 
+
+    READ_COLOR("menu.bullet.selected.image.color",
                theme->menu_bullet_selected_color,
                RrColorCopy(theme->menu_selected_color));
 
@@ -435,7 +436,7 @@ RrTheme* RrThemeNew(const RrInstance *inst, const gchar *name,
     READ_COLOR("osd.button.focused.box.color",
                theme->osd_focused_lineart,
                RrColorCopy(theme->titlebut_focused_hover_color));
- 
+
     /* load window buttons */
 
     /* bases: unpressed, pressed, disabled */
@@ -1271,6 +1272,12 @@ static void parse_appearance(gchar *tex, RrSurfaceColorType *grad,
         if (strstr(tex, "gradient") != NULL) {
             if (strstr(tex, "crossdiagonal") != NULL)
                 *grad = RR_SURFACE_CROSS_DIAGONAL;
+            else if (strstr(tex, "rectangle") != NULL)
+                *grad = RR_SURFACE_RECTANGLE;
+            else if (strstr(tex, "elliptic") != NULL)
+                *grad = RR_SURFACE_ELLIPTIC;
+            else if (strstr(tex, "pipecross") != NULL)
+                *grad = RR_SURFACE_PIPE_CROSS;
             else if (strstr(tex, "pyramid") != NULL)
                 *grad = RR_SURFACE_PYRAMID;
             else if (strstr(tex, "mirrorhorizontal") != NULL)
@@ -1438,12 +1445,12 @@ static void set_default_appearance(RrAppearance *a)
 
 /* Reads the output from gimp's C-Source file format into valid RGBA data for
    an RrTextureRGBA. */
-static RrPixel32* read_c_image(gint width, gint height, const guint8 *data)
+static BBPixel32* read_c_image(gint width, gint height, const guint8 *data)
 {
-    RrPixel32 *im, *p;
+    BBPixel32 *im, *p;
     gint i;
 
-    p = im = g_memdup2(data, width * height * sizeof(RrPixel32));
+    p = im = g_memdup2(data, width * height * sizeof(BBPixel32));
 
     for (i = 0; i < width * height; ++i) {
         guchar a = ((*p >> 24) & 0xff);

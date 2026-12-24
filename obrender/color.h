@@ -45,7 +45,7 @@ struct _RrColor {
 
 void RrColorAllocateGC(RrColor *in);
 XColor *RrPickColor(const RrInstance *inst, gint r, gint g, gint b);
-void RrReduceDepth(const RrInstance *inst, RrPixel32 *data, XImage *im);
-void RrIncreaseDepth(const RrInstance *inst, RrPixel32 *data, XImage *im);
+void RrReduceDepth(const RrInstance *inst, BBPixel32 *data, XImage *im);
+void RrIncreaseDepth(const RrInstance *inst, BBPixel32 *data, XImage *im);
 
 #endif /* __color_h */
