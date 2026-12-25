@@ -1,3 +1,27 @@
+3.9.0
+  * Modernized the rendering engine, preserving and restoring Openbox's 
+  original visual heritage while improving implementation quality.
+  * Restored and integrated additional gradient rendering modes:
+    - Rectangle gradient.
+    - Elliptic gradient.
+    - Pipe-cross gradient.
+  * Refined horizontal+vertical gradient interpolation using floating-point
+  color progression for improved rendering fidelity.
+  * Modernized diagonal, cross-diagonal, and pyramid gradient rendering while
+  retaining optimized native implementations.
+  * Improved gradient edge calculations and pixel handling to preserve
+  consistent rendering across different surface dimensions.
+  * Modernized image scaling arithmetic with 64-bit fixed-point calculations,
+  reducing overflow risks and preserving fractional area contributions.
+  * Corrected image-resizing boundary calculations to prevent cumulative
+  coordinate drift.
+  * Improved image-loader lifecycle management, including loader validation,
+  image-context handling, and pointer cleanup.
+  * Corrected image aspect-ratio fallback behavior and distance calculations.
+  * Refined bevel rendering to restore correct edge and corner ownership.
+  * Introduced the BBPixel32, BBPixel16, and BBPixel8 pixel type identity 
+  convention.
+
 3.8.3
   * Integrated bb-slit and bb-slit-exe into the primary build pipeline
   * Added placement of default slitrc config file
