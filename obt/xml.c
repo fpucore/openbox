@@ -1,20 +1,22 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+  obt/xml.c for Openbox
 
-   obt/xml.c for the Openbox window manager
-   Copyright (c) 2003-2007   Dana Jansens
+  Copyright (c) 2026        Chris McGimpsey-Jones
+  Copyright (c) 2003-2007   Dana Jansens
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-   See the COPYING file for a copy of the GNU General Public License.
+  See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "obt/xml.h"
 #include "obt/paths.h"
@@ -127,6 +129,76 @@ void obt_xml_unregister(ObtXmlInst *i, const gchar *tag)
     g_hash_table_remove(i->callbacks, tag);
 }
 
+static int xml_stream_read(void *context, char *buffer, int len)
+{
+    FILE *stream = context;
+    size_t n = fread(buffer, 1, len, stream);
+
+    if (n == 0 && ferror(stream))
+        return -1;
+
+    return (int)n;
+}
+
+static int xml_stream_close(void *context)
+{
+    /* The caller owns the stream */
+    return 0;
+}
+
+gboolean obt_xml_load_stream(ObtXmlInst *i,
+                             FILE *stream,
+                             const gchar *url,
+                             const gchar *root_node)
+{
+    gboolean r = FALSE;
+
+    g_assert(i->doc == NULL);
+    g_return_val_if_fail(stream != NULL, FALSE);
+
+    xmlResetLastError();
+
+    i->doc = xmlReadIO(xml_stream_read,
+                       xml_stream_close,
+                       stream,
+                       url,
+                       NULL,
+                       XML_PARSE_NOBLANKS | XML_PARSE_RECOVER);
+
+    if (i->doc && url)
+        xmlXIncludeProcessFlags(i->doc,
+                                XML_PARSE_NOBLANKS |
+                                XML_PARSE_RECOVER);
+
+    if (i->doc) {
+        i->root = xmlDocGetRootElement(i->doc);
+
+        if (!i->root) {
+            xmlFreeDoc(i->doc);
+            i->doc = NULL;
+            g_message("XML document is empty");
+        }
+        else if (xmlStrcmp(i->root->name,
+                           (const xmlChar*)root_node)) {
+            xmlFreeDoc(i->doc);
+            i->doc = NULL;
+            i->root = NULL;
+            g_message("XML document has the wrong root node. "
+                      "Expected '%s'", root_node);
+        }
+        else {
+            if (url)
+                i->path = g_strdup(url);
+
+            r = TRUE;
+        }
+    }
+
+    obt_xml_save_last_error(i);
+
+    return r;
+}
+
 static gboolean load_file(ObtXmlInst *i,
                           const gchar *domain,
                           const gchar *filename,
@@ -136,52 +208,26 @@ static gboolean load_file(ObtXmlInst *i,
     GSList *it;
     gboolean r = FALSE;
 
-    g_assert(i->doc == NULL); /* another doc isn't open already? */
-
-    xmlResetLastError();
+    g_assert(i->doc == NULL);
 
     for (it = paths; !r && it; it = g_slist_next(it)) {
         gchar *path;
-        struct stat s;
+        FILE *stream;
 
-        if (!domain && !filename) /* given a full path to the file */
+        if (!domain && !filename)
             path = g_strdup(it->data);
         else
             path = g_build_filename(it->data, domain, filename, NULL);
 
-        if (stat(path, &s) >= 0) {
-            /* XML_PARSE_BLANKS is needed apparently, or the tree can end up
-               with extra nodes in it. */
-            i->doc = xmlReadFile(path, NULL, (XML_PARSE_NOBLANKS |
-                                              XML_PARSE_RECOVER));
-            xmlXIncludeProcessFlags(i->doc, (XML_PARSE_NOBLANKS |
-                                             XML_PARSE_RECOVER));
-            if (i->doc) {
-                i->root = xmlDocGetRootElement(i->doc);
-                if (!i->root) {
-                    xmlFreeDoc(i->doc);
-                    i->doc = NULL;
-                    g_message("%s is an empty XML document", path);
-                }
-                else if (xmlStrcmp(i->root->name,
-                                   (const xmlChar*)root_node)) {
-                    xmlFreeDoc(i->doc);
-                    i->doc = NULL;
-                    i->root = NULL;
-                    g_message("XML document %s is of wrong type. Root "
-                              "node is not '%s'", path, root_node);
-                }
-                else {
-                    i->path = g_strdup(path);
-                    r = TRUE; /* ok! */
-                }
-            }
+        stream = fopen(path, "r");
+
+        if (stream) {
+            r = obt_xml_load_stream(i, stream, path, root_node);
+            fclose(stream);
         }
 
         g_free(path);
     }
-
-    obt_xml_save_last_error(i);
 
     return r;
 }
@@ -270,39 +316,6 @@ gboolean obt_xml_load_theme_file(ObtXmlInst *i,
     return r;
 }
 
-
-gboolean obt_xml_load_mem(ObtXmlInst *i,
-                          gpointer data, guint len, const gchar *root_node)
-{
-    gboolean r = FALSE;
-
-    g_assert(i->doc == NULL); /* another doc isn't open already? */
-
-    xmlResetLastError();
-
-    i->doc = xmlParseMemory(data, len);
-    if (i->doc) {
-        i->root = xmlDocGetRootElement(i->doc);
-        if (!i->root) {
-            xmlFreeDoc(i->doc);
-            i->doc = NULL;
-            g_message("Given memory is an empty document");
-        }
-        else if (xmlStrcmp(i->root->name, (const xmlChar*)root_node)) {
-            xmlFreeDoc(i->doc);
-            i->doc = NULL;
-            i->root = NULL;
-            g_message("XML Document in given memory is of wrong "
-                      "type. Root node is not '%s'\n", root_node);
-        }
-        else
-            r = TRUE; /* ok ! */
-    }
-
-    obt_xml_save_last_error(i);
-
-    return r;
-}
 
 static void obt_xml_save_last_error(ObtXmlInst* inst)
 {

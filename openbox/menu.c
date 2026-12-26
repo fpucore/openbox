@@ -19,6 +19,8 @@
 */
 
 
+#include <errno.h>
+#include <stdio.h>
 #include "debug.h"
 #include "menu.h"
 #include "openbox.h"
@@ -158,33 +160,34 @@ void menu_clear_pipe_caches(void)
 
 void menu_pipe_execute(ObMenu *self)
 {
-    gchar *output;
-    GError *err = NULL;
+    FILE *output;
 
     if (!self->execute)
         return;
-    if (self->entries) /* the entries are already created and cached */
+    if (self->entries) /* entries are already created+cached */
         return;
 
-    if (!g_spawn_command_line_sync(self->execute, &output, NULL, NULL, &err)) {
+    output = popen(self->execute, "r");
+    if (!output) {
         g_message(_("Failed to execute command for pipe-menu \"%s\": %s"),
-                  self->execute, err->message);
-        g_error_free(err);
+                  self->execute, g_strerror(errno));
         return;
     }
 
-    if (obt_xml_load_mem(menu_parse_inst, output, strlen(output),
-                         "openbox_pipe_menu"))
+    if (obt_xml_load_stream(menu_parse_inst, output, NULL,
+                            "openbox_pipe_menu"))
     {
+        (void)pclose(output);
+
         menu_parse_state.pipe_creator = self;
         menu_parse_state.parent = self;
         obt_xml_tree_from_root(menu_parse_inst);
         obt_xml_close(menu_parse_inst);
     } else {
+        (void)pclose(output);
+
         g_message(_("Invalid output from pipe-menu \"%s\""), self->execute);
     }
-
-    g_free(output);
 }
 
 static ObMenu* menu_from_name(gchar *name)
