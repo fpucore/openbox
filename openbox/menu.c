@@ -1,21 +1,23 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+  menu.c for Openbox
 
-   menu.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
+  Copyright (c) 2026        Chris MKcGimpsey-Jones
+  Copyright (c) 2006        Mikael Magnusson
+  Copyright (c) 2003-2007   Dana Jansens
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-   See the COPYING file for a copy of the GNU General Public License.
+  See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "debug.h"
 #include "menu.h"
@@ -51,7 +53,7 @@ static ObMenuParseState menu_parse_state;
 static gboolean menu_can_hide = FALSE;
 static guint menu_timeout_id = 0;
 
-static void menu_destroy_hash_value(ObMenu *self);
+static void menu_destroy(ObMenu *self);
 static void parse_menu_item(xmlNodePtr node, gpointer data);
 static void parse_menu_separator(xmlNodePtr node, gpointer data);
 static void parse_menu(xmlNodePtr node, gpointer data);
@@ -65,7 +67,7 @@ void menu_startup(gboolean reconfig)
     GSList *it;
 
     menu_hash = g_hash_table_new_full(g_str_hash, g_str_equal, NULL,
-                                      (GDestroyNotify)menu_destroy_hash_value);
+                                      (GDestroyNotify)menu_unref);
 
     client_list_menu_startup(reconfig);
     client_list_combined_menu_startup(reconfig);
@@ -300,7 +302,7 @@ static void parse_menu_item(xmlNodePtr node, gpointer data)
                 c = obt_xml_find_node(c->next, "action");
             }
             e = menu_add_normal(state->parent, -1, label, acts, TRUE);
-            
+
             if (config_menu_show_icons &&
                 obt_xml_attr_string(node, "icon", &icon))
             {
@@ -388,6 +390,7 @@ ObMenu* menu_new(const gchar *name, const gchar *title,
     ObMenu *self;
 
     self = g_slice_new0(ObMenu);
+    self->ref = 1;
     self->name = g_strdup(name);
     self->data = data;
 
@@ -417,20 +420,8 @@ ObMenu* menu_new(const gchar *name, const gchar *title,
     return self;
 }
 
-static void menu_destroy_hash_value(ObMenu *self)
+static void menu_destroy(ObMenu *self)
 {
-    /* make sure its not visible */
-    {
-        GList *it;
-        ObMenuFrame *f;
-
-        for (it = menu_frame_visible; it; it = g_list_next(it)) {
-            f = it->data;
-            if (f->menu == self)
-                menu_frame_hide_all();
-        }
-    }
-
     if (self->destroy_func)
         self->destroy_func(self, self->data);
 
@@ -446,8 +437,25 @@ static void menu_destroy_hash_value(ObMenu *self)
 
 void menu_free(ObMenu *menu)
 {
-    if (menu)
+    if (menu) {
+        GList *it;
+
+        menu_ref(menu);
+
+        /* Hide any visible frames involving this menu */
+        for (it = menu_frame_visible; it; it = g_list_next(it)) {
+            ObMenuFrame *f = it->data;
+
+            if (f->menu == menu) {
+                menu_frame_hide_all();
+                break;
+            }
+        }
+
         g_hash_table_remove(menu_hash, menu->name);
+
+        menu_unref(menu);
+    }
 }
 
 static gboolean menu_hide_delay_func(gpointer data)
@@ -547,6 +555,17 @@ static ObMenuEntry* menu_entry_new(ObMenu *menu, ObMenuEntryType type, gint id)
     }
 
     return self;
+}
+
+void menu_ref(ObMenu *self)
+{
+    ++self->ref;
+}
+
+void menu_unref(ObMenu *self)
+{
+    if (self && --self->ref == 0)
+        menu_destroy(self);
 }
 
 void menu_entry_ref(ObMenuEntry *self)

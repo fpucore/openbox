@@ -1,20 +1,22 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+  menu.h for Openbox
 
-   menu.h for the Openbox window manager
-   Copyright (c) 2003-2007   Dana Jansens
+  Copyright (c) 2026        Chris McGimpsey-Jones
+  Copyright (c) 2003-2007   Dana Jansens
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-   See the COPYING file for a copy of the GNU General Public License.
+  See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #ifndef __menu_h
 #define __menu_h
@@ -55,21 +57,28 @@ typedef void (*ObMenuPlaceFunc)(struct _ObMenuFrame *frame, gint *x, gint *y,
 
 struct _ObMenu
 {
-    /* Name of the menu. Used in the showmenu action. */
+    /* Reference counter */
+    guint ref;
+
+    /* Name of the menu */
     gchar *name;
+
     /* Displayed title */
     gchar *title;
     gchar *collate_key;
-    /*! The shortcut key that would be used to activate this menu if it was
-      displayed as a submenu */
+
+    /* Shortcut key that would be used to activate this menu if it was
+         displayed as a submenu */
     gunichar shortcut;
-    /*! The shortcut's position in the string */
+
+    /* Shortcut's position in the string */
     guint shortcut_position;
-    /*! If the shortcut was specified by & and should always be drawn */
+
+    /* If shortcut was specified by & and should always be drawn */
     gboolean shortcut_always_show;
 
-    /*! If the shortcut key should be shown in menu entries even when it
-      is the first character in the string */
+    /* If shortcut key should be shown in menu entries even when it
+         is the first character in the string */
     gboolean show_all_shortcuts;
 
     /* Command to execute to rebuild the menu */
@@ -140,7 +149,7 @@ struct _ObSubmenuMenuEntry {
 
     gchar *name;
     ObMenu *submenu;
-    
+
     guint show_from;
 };
 
@@ -163,6 +172,9 @@ struct _ObMenuEntry
         ObSeparatorMenuEntry separator;
     } data;
 };
+
+void menu_ref(ObMenu *self);
+void menu_unref(ObMenu *self);
 
 void menu_startup(gboolean reconfig);
 void menu_shutdown(gboolean reconfig);

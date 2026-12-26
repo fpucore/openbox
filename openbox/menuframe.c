@@ -1,21 +1,23 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+  menuframe.c for Openbox
 
-   menuframe.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
+  Copyright (c) 2026        Chris McGimpsey-Jones
+  Copyright (c) 2006        Mikael Magnusson
+  Copyright (c) 2003-2007   Dana Jansens
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-   See the COPYING file for a copy of the GNU General Public License.
+  See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "menuframe.h"
 #include "client.h"
@@ -114,6 +116,7 @@ ObMenuFrame* menu_frame_new(ObMenu *menu, guint show_from, ObClient *client)
     self = g_slice_new0(ObMenuFrame);
     self->obwin.type = OB_WINDOW_CLASS_MENUFRAME;
     self->menu = menu;
+    menu_ref(menu);
     self->selected = NULL;
     self->client = client;
     self->direction_right = TRUE;
@@ -142,6 +145,8 @@ ObMenuFrame* menu_frame_new(ObMenu *menu, guint show_from, ObClient *client)
 void menu_frame_free(ObMenuFrame *self)
 {
     if (self) {
+        ObMenu *menu = self->menu;
+
         while (self->entries) {
             menu_entry_frame_free(self->entries->data);
             self->entries = g_list_delete_link(self->entries, self->entries);
@@ -155,6 +160,8 @@ void menu_frame_free(ObMenuFrame *self)
         XDestroyWindow(obt_display, self->window);
 
         g_slice_free(ObMenuFrame, self);
+
+        menu_unref(menu);
     }
 }
 
@@ -1123,10 +1130,13 @@ static void menu_frame_hide(ObMenuFrame *self)
     XUnmapWindow(obt_display, self->window);
     event_end_ignore_all_enters(ignore_start);
 
+    menu_ref(menu);
     menu_frame_free(self);
 
     if (menu->cleanup_func)
         menu->cleanup_func(menu, menu->data);
+
+    menu_unref(menu);
 }
 
 void menu_frame_hide_all(void)

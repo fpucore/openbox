@@ -1,21 +1,23 @@
-/* -*- indent-tabs-mode: nil; tab-width: 4; c-basic-offset: 4; -*-
+/*
+  event.c for Openbox
+  
+  Copyright (c) 2026        Chris McGimpsey-Jones
+  Copyright (c) 2006        Mikael Magnusson
+  Copyright (c) 2003-2007   Dana Jansens
 
-   event.c for the Openbox window manager
-   Copyright (c) 2006        Mikael Magnusson
-   Copyright (c) 2003-2007   Dana Jansens
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2 of the License, or
-   (at your option) any later version.
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
-
-   See the COPYING file for a copy of the GNU General Public License.
+  See the COPYING file for a copy of the GNU General Public License.
 */
+
 
 #include "event.h"
 #include "debug.h"
@@ -1962,7 +1964,8 @@ static gboolean event_handle_menu_input(XEvent *ev)
 
                     if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
                         entrykey = e->entry->data.normal.shortcut;
-                    else if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+                    else if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU &&
+                            e->entry->data.submenu.submenu)    /* Guard unresolved submenu refs */
                         entrykey = e->entry->data.submenu.submenu->shortcut;
 
                     if (unikey == entrykey) {
