@@ -4,7 +4,7 @@ openbox-session \(em Runs an Openbox session without any session manager.
  
 .SH "DESCRIPTION" 
 .PP 
-\fBopenbox-session\fR runs an openbox session without 
+\fBopenbox-session\fR runs an Openbox session without 
 any session manager. Without a session manager, you will not be able 
 to save your state from one log in to the next. 
 .PP 

@@ -36,7 +36,7 @@ manpage.1: manpage.sgml
   <refsect1>
     <title>DESCRIPTION</title>
 
-    <para><command>&dhpackage;</command> runs an openbox session without
+    <para><command>&dhpackage;</command> runs an Openbox session without
       any session manager. Without a session manager, you will not be able
       to save your state from one log in to the next.</para>
 
