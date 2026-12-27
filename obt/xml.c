@@ -107,6 +107,11 @@ xmlNodePtr obt_xml_root(ObtXmlInst *i)
     return i->root;
 }
 
+const gchar* obt_xml_path(ObtXmlInst *i)
+{
+    return i->path;
+}
+
 void obt_xml_register(ObtXmlInst *i, const gchar *tag,
                       ObtXmlCallback func, gpointer data)
 {

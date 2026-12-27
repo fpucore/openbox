@@ -1900,9 +1900,9 @@ static gboolean event_handle_menu_input(XEvent *ev)
                    Enter executes instead if it's not on a submenu. */
 
                 if (frame->selected) {
-                    const ObMenuEntryType t = frame->selected->entry->type;
+                    const BBMenuEntryType t = frame->selected->entry->type;
 
-                    if (t == OB_MENU_ENTRY_TYPE_SUBMENU) {
+                    if (t == BB_MENU_ENTRY_TYPE_SUBMENU) {
                         /* make sure it is visible */
                         menu_frame_select(frame, frame->selected, TRUE);
                         /* move focus to the child menu */
@@ -1962,9 +1962,9 @@ static gboolean event_handle_menu_input(XEvent *ev)
                     ObMenuEntryFrame *e = it->data;
                     gunichar entrykey = 0;
 
-                    if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
+                    if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL)
                         entrykey = e->entry->data.normal.shortcut;
-                    else if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU &&
+                    else if (e->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU &&
                             e->entry->data.submenu.submenu)    /* Guard unresolved submenu refs */
                         entrykey = e->entry->data.submenu.submenu->shortcut;
 
@@ -1982,7 +1982,7 @@ static gboolean event_handle_menu_input(XEvent *ev)
                     menu_frame_select(frame, found, TRUE);
 
                     if (num_found == 1) {
-                        if (found->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU) {
+                        if (found->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU) {
                             /* move focus to the child menu */
                             menu_frame_select_next(frame->child);
                         }

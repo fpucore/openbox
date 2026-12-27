@@ -73,6 +73,8 @@ gboolean obt_xml_save_file(ObtXmlInst *inst,
 xmlDocPtr obt_xml_doc(ObtXmlInst *inst);
 xmlNodePtr obt_xml_root(ObtXmlInst *inst);
 
+const gchar* obt_xml_path(ObtXmlInst *inst);
+
 void obt_xml_close(ObtXmlInst *inst);
 void obt_xml_register(ObtXmlInst *inst, const gchar *tag,
                                 ObtXmlCallback func, gpointer data);

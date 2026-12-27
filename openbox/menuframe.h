@@ -28,8 +28,8 @@
 #include <glib.h>
 
 struct _ObClient;
-struct _ObMenu;
-struct _ObMenuEntry;
+struct _BBMenu;
+struct _BBMenuEntry;
 
 typedef struct _ObMenuFrame ObMenuFrame;
 typedef struct _ObMenuEntryFrame ObMenuEntryFrame;
@@ -42,7 +42,7 @@ struct _ObMenuFrame
     ObWindow obwin;
     Window window;
 
-    struct _ObMenu *menu;
+    struct _BBMenu *menu;
 
     /* The client that the visual instance of the menu is associated with for
        its actions */
@@ -90,7 +90,7 @@ struct _ObMenuFrame
 
 struct _ObMenuEntryFrame
 {
-    struct _ObMenuEntry *entry;
+    struct _BBMenuEntry *entry;
     ObMenuFrame *frame;
 
     guint ignore_enters;
@@ -109,7 +109,7 @@ extern GHashTable *menu_frame_map;
 void menu_frame_startup(gboolean reconfig);
 void menu_frame_shutdown(gboolean reconfig);
 
-ObMenuFrame* menu_frame_new(struct _ObMenu *menu,
+ObMenuFrame* menu_frame_new(struct _BBMenu *menu,
                             guint show_from,
                             struct _ObClient *client);
 void menu_frame_free(ObMenuFrame *self);

@@ -1,26 +1,33 @@
 3.9.0
-  * Modernized the rendering engine, preserving and restoring Openbox's 
-  original visual heritage while improving implementation quality.
+  * Modernized the rendering engine, preserving and restoring Openbox's original visual heritage while improving implementation quality.
   * Restored and integrated additional gradient rendering modes:
     - Rectangle gradient.
     - Elliptic gradient.
     - Pipe-cross gradient.
-  * Refined horizontal+vertical gradient interpolation using floating-point
-  color progression for improved rendering fidelity.
-  * Modernized diagonal, cross-diagonal, and pyramid gradient rendering while
-  retaining optimized native implementations.
-  * Improved gradient edge calculations and pixel handling to preserve
-  consistent rendering across different surface dimensions.
-  * Modernized image scaling arithmetic with 64-bit fixed-point calculations,
-  reducing overflow risks and preserving fractional area contributions.
-  * Corrected image-resizing boundary calculations to prevent cumulative
-  coordinate drift.
-  * Improved image-loader lifecycle management, including loader validation,
-  image-context handling, and pointer cleanup.
+  * Refined horizontal and vertical gradient interpolation while retaining optimized native implementations.
+  * Modernized diagonal, cross-diagonal, and pyramid gradient rendering while retaining optimized native implementations.
+  * Improved gradient edge calculations and pixel handling to preserve consistent rendering across different surface dimensions.
+  * Modernized image scaling arithmetic with 64-bit fixed-point calculations, reducing overflow risks and preserving fractional area contributions.
+  * Corrected image-resizing boundary calculations to prevent cumulative coordinate drift.
+  * Improved image-loader lifecycle management, including loader validation, image-context handling, and pointer cleanup.
   * Corrected image aspect-ratio fallback behavior and distance calculations.
   * Refined bevel rendering to restore correct edge and corner ownership.
-  * Introduced the BBPixel32, BBPixel16, and BBPixel8 pixel type identity 
-  convention.
+  * Introduced the BBPixel32, BBPixel16, and BBPixel8 pixel type identity convention.
+  * Strengthened menu lifecycle and reference-counting management to improve ownership safety and cleanup.
+  * Corrected desktop menu cleanup to prevent redundant list removal and improve resource handling.
+  * Introduced a reusable XML stream-loading interface, allowing XML documents to be parsed from files and generated command output through a unified input mechanism.
+  * Extended the menu parser with native XML include support:
+    - File-based menu fragment inclusion.
+    - Command-generated menu fragment inclusion.
+    - Recursive inclusion of nested menu fragments.
+    - Incremental construction of existing menus from multiple sources.
+  * Added relative include-path resolution against the directory of the including XML document, alongside tilde expansion and absolute path normalization.
+  * Added recursive include-cycle detection to prevent infinite inclusion chains.
+  * Added XML include diagnostics with source-file and line information where available.
+  * Extended the menu XML schema with a dedicated fragment root and reusable menu-content definitions.
+  * Preserved compatibility with the existing Openbox menu structure and XSD 1.0 validation.
+  * Hardened submenu accelerator handling against NULL references.
+  * Introduced the BBMenu* identity convention.
 
 3.8.3
   * Integrated bb-slit and bb-slit-exe into the primary build pipeline

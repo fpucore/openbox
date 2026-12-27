@@ -55,7 +55,7 @@ enum {
     CLIENT_CLOSE
 };
 
-static void set_icon_color(ObMenuEntry *e)
+static void set_icon_color(BBMenuEntry *e)
 {
     e->data.normal.mask_normal_color = ob_rr_theme->menu_color;
     e->data.normal.mask_selected_color = ob_rr_theme->menu_selected_color;
@@ -66,18 +66,18 @@ static void set_icon_color(ObMenuEntry *e)
 
 static gboolean client_menu_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
+    BBMenu *menu = frame->menu;
     GList *it;
 
     if (frame->client == NULL || !client_normal(frame->client))
         return FALSE; /* don't show the menu */
 
     for (it = menu->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
+        BBMenuEntry *e = it->data;
         gboolean *en = &e->data.normal.enabled; /* save some typing */
         ObClient *c = frame->client;
 
-        if (e->type == OB_MENU_ENTRY_TYPE_NORMAL) {
+        if (e->type == BB_MENU_ENTRY_TYPE_NORMAL) {
             switch (e->id) {
             case CLIENT_ICONIFY:
                 *en = c->functions & OB_CLIENT_FUNC_ICONIFY;
@@ -112,7 +112,7 @@ static gboolean client_menu_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* show the menu */
 }
 
-static void client_menu_execute(ObMenuEntry *e, ObMenuFrame *f,
+static void client_menu_execute(BBMenuEntry *e, ObMenuFrame *f,
                                 ObClient *c, guint state, gpointer data)
 {
     gint x, y;
@@ -181,18 +181,18 @@ static void client_menu_execute(ObMenuEntry *e, ObMenuFrame *f,
 
 static gboolean layer_menu_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
+    BBMenu *menu = frame->menu;
     GList *it;
 
     if (frame->client == NULL || !client_normal(frame->client))
         return FALSE; /* don't show the menu */
 
     for (it = menu->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
+        BBMenuEntry *e = it->data;
         gboolean *en = &e->data.normal.enabled; /* save some typing */
         ObClient *c = frame->client;
 
-        if (e->type == OB_MENU_ENTRY_TYPE_NORMAL) {
+        if (e->type == BB_MENU_ENTRY_TYPE_NORMAL) {
             switch (e->id) {
             case LAYER_TOP:
                 *en = !c->above && (c->functions & OB_CLIENT_FUNC_ABOVE);
@@ -211,7 +211,7 @@ static gboolean layer_menu_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* show the menu */
 }
 
-static void layer_menu_execute(ObMenuEntry *e, ObMenuFrame *f,
+static void layer_menu_execute(BBMenuEntry *e, ObMenuFrame *f,
                                ObClient *c, guint state, gpointer data)
 {
     gulong ignore_start;
@@ -235,10 +235,10 @@ static void layer_menu_execute(ObMenuEntry *e, ObMenuFrame *f,
 
 static gboolean send_to_menu_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
+    BBMenu *menu = frame->menu;
     ObClient *c = frame->client;
     guint i;
-    ObMenuEntry *e;
+    BBMenuEntry *e;
     GList *it;
 
     if (c == NULL || !client_normal(c))
@@ -268,7 +268,7 @@ static gboolean send_to_menu_update(ObMenuFrame *frame, gpointer data)
     }
 
     for (it = menu->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
+        BBMenuEntry *e = it->data;
         guint desk = e->id;
 
         e->data.normal.enabled = c->desktop != desk;
@@ -285,7 +285,7 @@ static gboolean send_to_menu_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* show the menu */
 }
 
-static void send_to_menu_execute(ObMenuEntry *e, ObMenuFrame *f,
+static void send_to_menu_execute(BBMenuEntry *e, ObMenuFrame *f,
                                  ObClient *c, guint state, gpointer data)
 {
     g_assert(c);
@@ -365,8 +365,8 @@ static void client_menu_place(ObMenuFrame *frame, gint *x, gint *y,
 
 void client_menu_startup(void)
 {
-    ObMenu *menu;
-    ObMenuEntry *e;
+    BBMenu *menu;
+    BBMenuEntry *e;
 
     menu = menu_new(LAYER_MENU_NAME, _("_Layer"), TRUE, NULL);
     menu_show_all_shortcuts(menu, TRUE);

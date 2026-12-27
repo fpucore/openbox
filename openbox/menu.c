@@ -42,23 +42,109 @@
 #include "obt/paths.h"
 
 typedef struct _ObMenuParseState ObMenuParseState;
+typedef struct _ObMenuParseContext ObMenuParseContext;
 
 struct _ObMenuParseState
 {
-    ObMenu *parent;
-    ObMenu *pipe_creator;
+    BBMenu *parent;
+    BBMenu *pipe_creator;
+    GSList *include_stack;
+};
+
+struct _ObMenuParseContext
+{
+    ObtXmlInst *inst;
+    ObMenuParseState *state;
 };
 
 static GHashTable *menu_hash = NULL;
 static ObtXmlInst *menu_parse_inst;
 static ObMenuParseState menu_parse_state;
+static ObMenuParseContext menu_parse_context;
 static gboolean menu_can_hide = FALSE;
 static guint menu_timeout_id = 0;
 
-static void menu_destroy(ObMenu *self);
+static void menu_destroy(BBMenu *self);
 static void parse_menu_item(xmlNodePtr node, gpointer data);
 static void parse_menu_separator(xmlNodePtr node, gpointer data);
 static void parse_menu(xmlNodePtr node, gpointer data);
+static void parse_menu_include(xmlNodePtr node, gpointer data);
+
+static void menu_parse_register(ObMenuParseContext *context)
+{
+    obt_xml_register(context->inst, "menu",
+                     parse_menu, context);
+    obt_xml_register(context->inst, "item",
+                     parse_menu_item, context);
+    obt_xml_register(context->inst, "separator",
+                     parse_menu_separator, context);
+    obt_xml_register(context->inst, "include",
+                     parse_menu_include, context);
+}
+
+static gchar* menu_include_resolve_path(ObMenuParseContext *context,
+                                        const gchar *filename)
+{
+    const gchar *source;
+    gchar *expanded;
+    gchar *source_path = NULL;
+    gchar *directory = NULL;
+    gchar *resolved;
+
+    expanded = obt_paths_expand_tilde(filename);
+
+    if (g_path_is_absolute(expanded)) {
+        resolved = g_canonicalize_filename(expanded, NULL);
+    } else {
+        source = obt_xml_path(context->inst);
+
+        if (source) {
+            source_path = g_canonicalize_filename(source, NULL);
+            directory = g_path_get_dirname(source_path);
+        }
+
+        resolved = g_canonicalize_filename(
+            expanded, directory ? directory : NULL);
+    }
+
+    g_free(directory);
+    g_free(source_path);
+    g_free(expanded);
+
+    return resolved;
+}
+
+static gboolean menu_include_active(ObMenuParseState *state,
+                                    const gchar *path)
+{
+    return g_slist_find_custom(state->include_stack,
+                               path,
+                               (GCompareFunc)g_strcmp0) != NULL;
+}
+
+static void menu_parse_root(ObtXmlInst *inst)
+{
+    const gchar *source;
+    gchar *path = NULL;
+    GSList *link = NULL;
+
+    source = obt_xml_path(inst);
+
+    if (source) {
+        path = g_canonicalize_filename(source, NULL);
+        link = g_slist_prepend(menu_parse_state.include_stack, path);
+        menu_parse_state.include_stack = link;
+    }
+
+    obt_xml_tree_from_root(inst);
+
+    if (link) {
+        menu_parse_state.include_stack =
+            g_slist_delete_link(menu_parse_state.include_stack, link);
+        g_free(path);
+    }
+}
+
 static gunichar parse_shortcut(const gchar *label, gboolean allow_shortcut,
                                gchar **strippedlabel, guint *position,
                                gboolean *always_show);
@@ -79,11 +165,12 @@ void menu_startup(gboolean reconfig)
 
     menu_parse_state.parent = NULL;
     menu_parse_state.pipe_creator = NULL;
-    obt_xml_register(menu_parse_inst, "menu", parse_menu, &menu_parse_state);
-    obt_xml_register(menu_parse_inst, "item", parse_menu_item,
-                     &menu_parse_state);
-    obt_xml_register(menu_parse_inst, "separator",
-                       parse_menu_separator, &menu_parse_state);
+    menu_parse_state.include_stack = NULL;
+
+    menu_parse_context.inst = menu_parse_inst;
+    menu_parse_context.state = &menu_parse_state;
+
+    menu_parse_register(&menu_parse_context);
 
     for (it = config_menu_files; it; it = g_slist_next(it)) {
         if (obt_xml_load_config_file(menu_parse_inst,
@@ -92,7 +179,7 @@ void menu_startup(gboolean reconfig)
                                      "openbox_menu"))
         {
             loaded = TRUE;
-            obt_xml_tree_from_root(menu_parse_inst);
+            menu_parse_root(menu_parse_inst);
             obt_xml_close(menu_parse_inst);
         }
         else if (obt_xml_load_file(menu_parse_inst,
@@ -100,7 +187,7 @@ void menu_startup(gboolean reconfig)
                                    "openbox_menu"))
         {
             loaded = TRUE;
-            obt_xml_tree_from_root(menu_parse_inst);
+            menu_parse_root(menu_parse_inst);
             obt_xml_close(menu_parse_inst);
         }
         else
@@ -113,7 +200,7 @@ void menu_startup(gboolean reconfig)
                                      "menu.xml",
                                      "openbox_menu"))
         {
-            obt_xml_tree_from_root(menu_parse_inst);
+            menu_parse_root(menu_parse_inst);
             obt_xml_close(menu_parse_inst);
         } else
             g_message(_("Unable to find a valid menu file \"%s\""),
@@ -121,6 +208,8 @@ void menu_startup(gboolean reconfig)
     }
 
     g_assert(menu_parse_state.parent == NULL);
+    g_assert(menu_parse_state.pipe_creator == NULL);
+    g_assert(menu_parse_state.include_stack == NULL);
 }
 
 void menu_shutdown(gboolean reconfig)
@@ -139,13 +228,13 @@ void menu_shutdown(gboolean reconfig)
 
 static gboolean menu_pipe_submenu(gpointer key, gpointer val, gpointer data)
 {
-    ObMenu *menu = val;
+    BBMenu *menu = val;
     return menu->pipe_creator != NULL;
 }
 
 static void clear_cache(gpointer key, gpointer val, gpointer data)
 {
-    ObMenu *menu = val;
+    BBMenu *menu = val;
     if (menu->execute)
         menu_clear_entries(menu);
 }
@@ -158,9 +247,11 @@ void menu_clear_pipe_caches(void)
     g_hash_table_foreach(menu_hash, clear_cache, NULL);
 }
 
-void menu_pipe_execute(ObMenu *self)
+void menu_pipe_execute(BBMenu *self)
 {
     FILE *output;
+    BBMenu *old_parent;
+    BBMenu *old_pipe_creator;
 
     if (!self->execute)
         return;
@@ -174,13 +265,17 @@ void menu_pipe_execute(ObMenu *self)
         return;
     }
 
+    old_parent = menu_parse_state.parent;
+    old_pipe_creator = menu_parse_state.pipe_creator;
+
+    menu_parse_state.parent = self;
+    menu_parse_state.pipe_creator = self;
+
     if (obt_xml_load_stream(menu_parse_inst, output, NULL,
                             "openbox_pipe_menu"))
     {
         (void)pclose(output);
 
-        menu_parse_state.pipe_creator = self;
-        menu_parse_state.parent = self;
         obt_xml_tree_from_root(menu_parse_inst);
         obt_xml_close(menu_parse_inst);
     } else {
@@ -188,11 +283,14 @@ void menu_pipe_execute(ObMenu *self)
 
         g_message(_("Invalid output from pipe-menu \"%s\""), self->execute);
     }
+
+    menu_parse_state.parent = old_parent;
+    menu_parse_state.pipe_creator = old_pipe_creator;
 }
 
-static ObMenu* menu_from_name(gchar *name)
+static BBMenu* menu_from_name(gchar *name)
 {
-    ObMenu *self = NULL;
+    BBMenu *self = NULL;
 
     g_assert(name != NULL);
 
@@ -284,10 +382,11 @@ static gunichar parse_shortcut(const gchar *label, gboolean allow_shortcut,
 
 static void parse_menu_item(xmlNodePtr node, gpointer data)
 {
-    ObMenuParseState *state = data;
+    ObMenuParseContext *context = data;
+    ObMenuParseState *state = context->state;
     gchar *label;
     gchar *icon;
-    ObMenuEntry *e;
+    BBMenuEntry *e;
 
     if (state->parent) {
         /* Don't try to extract "icon" attribute if icons in user-defined
@@ -323,7 +422,8 @@ static void parse_menu_item(xmlNodePtr node, gpointer data)
 
 static void parse_menu_separator(xmlNodePtr node, gpointer data)
 {
-    ObMenuParseState *state = data;
+    ObMenuParseContext *context = data;
+    ObMenuParseState *state = context->state;
 
     if (state->parent) {
         gchar *label;
@@ -338,10 +438,11 @@ static void parse_menu_separator(xmlNodePtr node, gpointer data)
 
 static void parse_menu(xmlNodePtr node, gpointer data)
 {
-    ObMenuParseState *state = data;
+    ObMenuParseContext *context = data;
+    ObMenuParseState *state = context->state;
     gchar *name = NULL, *title = NULL, *script = NULL;
-    ObMenu *menu;
-    ObMenuEntry *e;
+    BBMenu *menu;
+    BBMenuEntry *e;
     gchar *icon;
 
     if (!obt_xml_attr_string(node, "id", &name))
@@ -356,11 +457,11 @@ static void parse_menu(xmlNodePtr node, gpointer data)
             if (obt_xml_attr_string(node, "execute", &script)) {
                 menu->execute = obt_paths_expand_tilde(script);
             } else {
-                ObMenu *old;
+                BBMenu *old;
 
                 old = state->parent;
                 state->parent = menu;
-                obt_xml_tree(menu_parse_inst, node->children);
+                obt_xml_tree(context->inst, node->children);
                 state->parent = old;
             }
         }
@@ -387,12 +488,119 @@ parse_menu_fail:
     g_free(script);
 }
 
-ObMenu* menu_new(const gchar *name, const gchar *title,
+static void parse_menu_include(xmlNodePtr node, gpointer data)
+{
+    ObMenuParseContext *context = data;
+    ObMenuParseState *state = context->state;
+    ObMenuParseContext include_context;
+    ObtXmlInst *include_inst;
+    gchar *filename = NULL;
+    gchar *script = NULL;
+    gchar *path = NULL;
+    FILE *stream = NULL;
+    gboolean has_file;
+    gboolean has_execute;
+    gboolean loaded = FALSE;
+    GSList *link = NULL;
+
+    if (!state->parent)
+        return;
+
+    has_file = obt_xml_attr_string(node, "file", &filename);
+    has_execute = obt_xml_attr_string(node, "execute", &script);
+
+    if (has_file == has_execute) {
+        g_message(_("Menu include must specify exactly one of "
+                    "'file' or 'execute'"));
+        goto parse_include_cleanup;
+    }
+
+    include_inst = obt_xml_instance_new();
+    include_context.inst = include_inst;
+    include_context.state = state;
+
+    menu_parse_register(&include_context);
+
+    if (has_file) {
+        path = menu_include_resolve_path(context, filename);
+
+        if (menu_include_active(state, path)) {
+            g_message(_("Recursive menu include detected: \"%s\""),
+                      path);
+            goto parse_include_instance_cleanup;
+        }
+
+        link = g_slist_prepend(state->include_stack, path);
+        state->include_stack = link;
+
+        loaded = obt_xml_load_file(include_inst, path,
+                                   "openbox_menu_fragment");
+
+        if (loaded)
+            obt_xml_tree_from_root(include_inst);
+
+        state->include_stack =
+            g_slist_delete_link(state->include_stack, link);
+        link = NULL;
+    } else {
+        stream = popen(script, "r");
+
+        if (!stream) {
+            g_message(_("Failed to execute menu include \"%s\": %s"),
+                      script, g_strerror(errno));
+            goto parse_include_instance_cleanup;
+        }
+
+        loaded = obt_xml_load_stream(include_inst, stream, NULL,
+                                     "openbox_menu_fragment");
+
+        (void)pclose(stream);
+        stream = NULL;
+
+        if (loaded)
+            obt_xml_tree_from_root(include_inst);
+    }
+
+    if (!loaded) {
+        if (obt_xml_last_error(include_inst)) {
+            gchar *message =
+                g_strdup(obt_xml_last_error_message(include_inst));
+
+            g_strchomp(message);
+
+            g_message(_("Invalid menu include at %s:%d: %s"),
+                      obt_xml_last_error_file(include_inst),
+                      obt_xml_last_error_line(include_inst),
+                      message);
+
+            g_free(message);
+        }
+        else if (has_file) {
+            g_message(_("Unable to load menu include file \"%s\""),
+                      path);
+        }
+        else {
+            g_message(_("Invalid output from menu include command \"%s\""),
+                      script);
+        }
+    }
+
+parse_include_instance_cleanup:
+    obt_xml_close(include_inst);
+    obt_xml_instance_unref(include_inst);
+
+parse_include_cleanup:
+    g_free(filename);
+    g_free(script);
+    g_free(path);
+}
+
+BBMenu* menu_new(const gchar *name, const gchar *title,
                  gboolean allow_shortcut_selection, gpointer data)
 {
-    ObMenu *self;
+    BBMenu *self;
 
-    self = g_slice_new0(ObMenu);
+    self = g_slice_new0(BBMenu);
     self->ref = 1;
     self->name = g_strdup(name);
     self->data = data;
@@ -413,7 +621,7 @@ ObMenu* menu_new(const gchar *name, const gchar *title,
 
        more_menu->more_menu will always be NULL, since there is only 1 for
        each menu. */
-    self->more_menu = g_slice_new0(ObMenu);
+    self->more_menu = g_slice_new0(BBMenu);
     self->more_menu->name = _("More...");
     self->more_menu->title = _("More...");
     self->more_menu->collate_key = "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff";
@@ -423,7 +631,7 @@ ObMenu* menu_new(const gchar *name, const gchar *title,
     return self;
 }
 
-static void menu_destroy(ObMenu *self)
+static void menu_destroy(BBMenu *self)
 {
     if (self->destroy_func)
         self->destroy_func(self, self->data);
@@ -433,12 +641,12 @@ static void menu_destroy(ObMenu *self)
     g_free(self->title);
     g_free(self->collate_key);
     g_free(self->execute);
-    g_slice_free(ObMenu, self->more_menu);
+    g_slice_free(BBMenu, self->more_menu);
 
-    g_slice_free(ObMenu, self);
+    g_slice_free(BBMenu, self);
 }
 
-void menu_free(ObMenu *menu)
+void menu_free(BBMenu *menu)
 {
     if (menu) {
         GList *it;
@@ -472,7 +680,7 @@ static gboolean menu_hide_delay_func(gpointer data)
 void menu_show(gchar *name, const GravityPoint *pos, gint monitor,
                gboolean mouse, gboolean user_positioned, ObClient *client)
 {
-    ObMenu *self;
+    BBMenu *self;
     ObMenuFrame *frame;
 
     if (!(self = menu_from_name(name)) ||
@@ -501,10 +709,10 @@ void menu_show(gchar *name, const GravityPoint *pos, gint monitor,
             GList *it = frame->entries;
             while (it) {
                 ObMenuEntryFrame *e = it->data;
-                if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL) {
+                if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL) {
                     menu_frame_select(frame, e, FALSE);
                     break;
-                } else if (e->entry->type == OB_MENU_ENTRY_TYPE_SEPARATOR)
+                } else if (e->entry->type == BB_MENU_ENTRY_TYPE_SEPARATOR)
                     it = g_list_next(it);
                 else
                     break;
@@ -536,51 +744,51 @@ void menu_hide_delay_reset(void)
     menu_hide_delay_func(NULL);
 }
 
-static ObMenuEntry* menu_entry_new(ObMenu *menu, ObMenuEntryType type, gint id)
+static BBMenuEntry* menu_entry_new(BBMenu *menu, BBMenuEntryType type, gint id)
 {
-    ObMenuEntry *self;
+    BBMenuEntry *self;
 
     g_assert(menu);
 
-    self = g_slice_new0(ObMenuEntry);
+    self = g_slice_new0(BBMenuEntry);
     self->ref = 1;
     self->type = type;
     self->menu = menu;
     self->id = id;
 
     switch (type) {
-    case OB_MENU_ENTRY_TYPE_NORMAL:
+    case BB_MENU_ENTRY_TYPE_NORMAL:
         self->data.normal.enabled = TRUE;
         break;
-    case OB_MENU_ENTRY_TYPE_SUBMENU:
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SUBMENU:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         break;
     }
 
     return self;
 }
 
-void menu_ref(ObMenu *self)
+void menu_ref(BBMenu *self)
 {
     ++self->ref;
 }
 
-void menu_unref(ObMenu *self)
+void menu_unref(BBMenu *self)
 {
     if (self && --self->ref == 0)
         menu_destroy(self);
 }
 
-void menu_entry_ref(ObMenuEntry *self)
+void menu_entry_ref(BBMenuEntry *self)
 {
     ++self->ref;
 }
 
-void menu_entry_unref(ObMenuEntry *self)
+void menu_entry_unref(BBMenuEntry *self)
 {
     if (self && --self->ref == 0) {
         switch (self->type) {
-        case OB_MENU_ENTRY_TYPE_NORMAL:
+        case BB_MENU_ENTRY_TYPE_NORMAL:
             RrImageUnref(self->data.normal.icon);
             g_free(self->data.normal.label);
             g_free(self->data.normal.collate_key);
@@ -591,20 +799,20 @@ void menu_entry_unref(ObMenuEntry *self)
                                         self->data.normal.actions);
             }
             break;
-        case OB_MENU_ENTRY_TYPE_SUBMENU:
+        case BB_MENU_ENTRY_TYPE_SUBMENU:
             RrImageUnref(self->data.submenu.icon);
             g_free(self->data.submenu.name);
             break;
-        case OB_MENU_ENTRY_TYPE_SEPARATOR:
+        case BB_MENU_ENTRY_TYPE_SEPARATOR:
             g_free(self->data.separator.label);
             break;
         }
 
-        g_slice_free(ObMenuEntry, self);
+        g_slice_free(BBMenuEntry, self);
     }
 }
 
-void menu_clear_entries(ObMenu *self)
+void menu_clear_entries(BBMenu *self)
 {
 #ifdef DEBUG
     /* assert that the menu isn't visible */
@@ -626,18 +834,18 @@ void menu_clear_entries(ObMenu *self)
     self->more_menu->entries = self->entries; /* keep it in sync */
 }
 
-void menu_entry_remove(ObMenuEntry *self)
+void menu_entry_remove(BBMenuEntry *self)
 {
     self->menu->entries = g_list_remove(self->menu->entries, self);
     menu_entry_unref(self);
 }
 
-ObMenuEntry* menu_add_normal(ObMenu *self, gint id, const gchar *label,
+BBMenuEntry* menu_add_normal(BBMenu *self, gint id, const gchar *label,
                              GSList *actions, gboolean allow_shortcut)
 {
-    ObMenuEntry *e;
+    BBMenuEntry *e;
 
-    e = menu_entry_new(self, OB_MENU_ENTRY_TYPE_NORMAL, id);
+    e = menu_entry_new(self, BB_MENU_ENTRY_TYPE_NORMAL, id);
     e->data.normal.actions = actions;
 
     menu_entry_set_label(e, label, allow_shortcut);
@@ -647,10 +855,10 @@ ObMenuEntry* menu_add_normal(ObMenu *self, gint id, const gchar *label,
     return e;
 }
 
-ObMenuEntry* menu_get_more(ObMenu *self, guint show_from)
+BBMenuEntry* menu_get_more(BBMenu *self, guint show_from)
 {
-    ObMenuEntry *e;
-    e = menu_entry_new(self, OB_MENU_ENTRY_TYPE_SUBMENU, -1);
+    BBMenuEntry *e;
+    e = menu_entry_new(self, BB_MENU_ENTRY_TYPE_SUBMENU, -1);
     /* points to itself */
     e->data.submenu.name = g_strdup(self->name);
     e->data.submenu.submenu = self;
@@ -658,11 +866,11 @@ ObMenuEntry* menu_get_more(ObMenu *self, guint show_from)
     return e;
 }
 
-ObMenuEntry* menu_add_submenu(ObMenu *self, gint id, const gchar *submenu)
+BBMenuEntry* menu_add_submenu(BBMenu *self, gint id, const gchar *submenu)
 {
-    ObMenuEntry *e;
+    BBMenuEntry *e;
 
-    e = menu_entry_new(self, OB_MENU_ENTRY_TYPE_SUBMENU, id);
+    e = menu_entry_new(self, BB_MENU_ENTRY_TYPE_SUBMENU, id);
     e->data.submenu.name = g_strdup(submenu);
 
     self->entries = g_list_append(self->entries, e);
@@ -670,11 +878,11 @@ ObMenuEntry* menu_add_submenu(ObMenu *self, gint id, const gchar *submenu)
     return e;
 }
 
-ObMenuEntry* menu_add_separator(ObMenu *self, gint id, const gchar *label)
+BBMenuEntry* menu_add_separator(BBMenu *self, gint id, const gchar *label)
 {
-    ObMenuEntry *e;
+    BBMenuEntry *e;
 
-    e = menu_entry_new(self, OB_MENU_ENTRY_TYPE_SEPARATOR, id);
+    e = menu_entry_new(self, BB_MENU_ENTRY_TYPE_SEPARATOR, id);
 
     menu_entry_set_label(e, label, FALSE);
 
@@ -683,49 +891,49 @@ ObMenuEntry* menu_add_separator(ObMenu *self, gint id, const gchar *label)
     return e;
 }
 
-void menu_set_show_func(ObMenu *self, ObMenuShowFunc func)
+void menu_set_show_func(BBMenu *self, ObMenuShowFunc func)
 {
     self->show_func = func;
 }
 
-void menu_set_hide_func(ObMenu *self, ObMenuHideFunc func)
+void menu_set_hide_func(BBMenu *self, ObMenuHideFunc func)
 {
     self->hide_func = func;
 }
 
-void menu_set_update_func(ObMenu *self, ObMenuUpdateFunc func)
+void menu_set_update_func(BBMenu *self, ObMenuUpdateFunc func)
 {
     self->update_func = func;
 }
 
-void menu_set_execute_func(ObMenu *self, ObMenuExecuteFunc func)
+void menu_set_execute_func(BBMenu *self, ObMenuExecuteFunc func)
 {
     self->execute_func = func;
     self->more_menu->execute_func = func; /* keep it in sync */
 }
 
-void menu_set_cleanup_func(ObMenu *self, ObMenuCleanupFunc func)
+void menu_set_cleanup_func(BBMenu *self, ObMenuCleanupFunc func)
 {
     self->cleanup_func = func;
 }
 
-void menu_set_destroy_func(ObMenu *self, ObMenuDestroyFunc func)
+void menu_set_destroy_func(BBMenu *self, ObMenuDestroyFunc func)
 {
     self->destroy_func = func;
 }
 
-void menu_set_place_func(ObMenu *self, ObMenuPlaceFunc func)
+void menu_set_place_func(BBMenu *self, ObMenuPlaceFunc func)
 {
     self->place_func = func;
 }
 
-ObMenuEntry* menu_find_entry_id(ObMenu *self, gint id)
+BBMenuEntry* menu_find_entry_id(BBMenu *self, gint id)
 {
-    ObMenuEntry *ret = NULL;
+    BBMenuEntry *ret = NULL;
     GList *it;
 
     for (it = self->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
+        BBMenuEntry *e = it->data;
 
         if (e->id == id) {
             ret = e;
@@ -735,27 +943,27 @@ ObMenuEntry* menu_find_entry_id(ObMenu *self, gint id)
     return ret;
 }
 
-void menu_find_submenus(ObMenu *self)
+void menu_find_submenus(BBMenu *self)
 {
     GList *it;
 
     for (it = self->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
+        BBMenuEntry *e = it->data;
 
-        if (e->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+        if (e->type == BB_MENU_ENTRY_TYPE_SUBMENU)
             e->data.submenu.submenu = menu_from_name(e->data.submenu.name);
     }
 }
 
-void menu_entry_set_label(ObMenuEntry *self, const gchar *label,
+void menu_entry_set_label(BBMenuEntry *self, const gchar *label,
                           gboolean allow_shortcut)
 {
     switch (self->type) {
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         g_free(self->data.separator.label);
         self->data.separator.label = g_strdup(label);
         break;
-    case OB_MENU_ENTRY_TYPE_NORMAL:
+    case BB_MENU_ENTRY_TYPE_NORMAL:
         g_free(self->data.normal.label);
         g_free(self->data.normal.collate_key);
         self->data.normal.shortcut =
@@ -770,21 +978,21 @@ void menu_entry_set_label(ObMenuEntry *self, const gchar *label,
     }
 }
 
-void menu_show_all_shortcuts(ObMenu *self, gboolean show)
+void menu_show_all_shortcuts(BBMenu *self, gboolean show)
 {
     self->show_all_shortcuts = show;
 }
 
 static int sort_func(const void *a, const void *b) {
-    const ObMenuEntry *e[2] = {*(ObMenuEntry**)a, *(ObMenuEntry**)b};
+    const BBMenuEntry *e[2] = {*(BBMenuEntry**)a, *(BBMenuEntry**)b};
     const gchar *k[2];
     gint i;
 
     for (i = 0; i < 2; ++i) {
-        if (e[i]->type == OB_MENU_ENTRY_TYPE_NORMAL)
+        if (e[i]->type == BB_MENU_ENTRY_TYPE_NORMAL)
             k[i] = e[i]->data.normal.collate_key;
         else {
-            g_assert(e[i]->type == OB_MENU_ENTRY_TYPE_SUBMENU);
+            g_assert(e[i]->type == BB_MENU_ENTRY_TYPE_SUBMENU);
             if (e[i]->data.submenu.submenu)
                 k[i] = e[i]->data.submenu.submenu->collate_key;
             else
@@ -798,23 +1006,23 @@ static int sort_func(const void *a, const void *b) {
   @param start The first entry in the range to sort.
   @param end The last entry in the range to sort.
 */
-static void sort_range(ObMenu *self, GList *start, GList *end, guint len)
+static void sort_range(BBMenu *self, GList *start, GList *end, guint len)
 {
-    ObMenuEntry **ar;
+    BBMenuEntry **ar;
     GList *it;
     guint i;
     if (!len) return;
 
-    ar = g_slice_alloc(sizeof(ObMenuEntry*) * len);
+    ar = g_slice_alloc(sizeof(BBMenuEntry*) * len);
     for (i = 0, it = start; it != g_list_next(end); ++i, it = g_list_next(it))
         ar[i] = it->data;
-    qsort(ar, len, sizeof(ObMenuEntry*), sort_func);
+    qsort(ar, len, sizeof(BBMenuEntry*), sort_func);
     for (i = 0, it = start; it != g_list_next(end); ++i, it = g_list_next(it))
         it->data = ar[i];
-    g_slice_free1(sizeof(ObMenuEntry*) * len, ar);
+    g_slice_free1(sizeof(BBMenuEntry*) * len, ar);
 }
 
-void menu_sort_entries(ObMenu *self)
+void menu_sort_entries(BBMenu *self)
 {
     GList *it, *start, *end, *last;
     guint len;
@@ -825,8 +1033,8 @@ void menu_sort_entries(ObMenu *self)
     start = self->entries;
     len = 0;
     for (it = self->entries; it; it = g_list_next(it)) {
-        ObMenuEntry *e = it->data;
-        if (e->type == OB_MENU_ENTRY_TYPE_SEPARATOR) {
+        BBMenuEntry *e = it->data;
+        if (e->type == BB_MENU_ENTRY_TYPE_SEPARATOR) {
             end = g_list_previous(it);
             sort_range(self, start, end, len);
 

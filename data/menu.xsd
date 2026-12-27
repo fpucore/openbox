@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- XML Schema for the Openbox window manager menu file -->
-
+<!-- XML schema for Openbox -->
 <!DOCTYPE schema PUBLIC "-//W3C//DTD XMLSCHEMA 200102//EN"
 				"http://www.w3.org/2001/XMLSchema.dtd" [
 <!ATTLIST schema xmlns:ob CDATA #IMPLIED>
@@ -24,19 +23,37 @@
             </xsd:sequence>
         </xsd:complexType>
     </xsd:element>
+
+    <xsd:element name="openbox_menu_fragment">
+        <xsd:complexType>
+            <xsd:group ref="ob:menu-content" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:complexType>
+    </xsd:element>
     <!--
          complex types
       -->
     <!-- menu -->
     <xsd:complexType name="menu">
-        <xsd:choice maxOccurs="unbounded" minOccurs="0">
-            <xsd:element name="menu" type="ob:menu"/>
-            <xsd:element name="item" type="ob:item"/>
-           	<xsd:element name="separator" type="ob:separator"/>
-        </xsd:choice>
+        <xsd:group ref="ob:menu-content" minOccurs="0" maxOccurs="unbounded"/>
         <xsd:attribute name="label" type="xsd:string" use="optional"/>
         <xsd:attribute name="execute" type="xsd:string" use="optional"/>
         <xsd:attribute name="id" type="xsd:string" use="required"/>
+    </xsd:complexType>
+
+    <!-- menu content -->
+    <xsd:group name="menu-content">
+        <xsd:choice>
+            <xsd:element name="menu" type="ob:menu"/>
+            <xsd:element name="item" type="ob:item"/>
+            <xsd:element name="separator" type="ob:separator"/>
+            <xsd:element name="include" type="ob:include"/>
+        </xsd:choice>
+    </xsd:group>
+
+    <!-- include -->
+    <xsd:complexType name="include">
+        <xsd:attribute name="file" type="xsd:string" use="optional"/>
+        <xsd:attribute name="execute" type="xsd:string" use="optional"/>
     </xsd:complexType>
 
     <!-- separator -->
@@ -54,7 +71,7 @@
     <!-- item -->
     <xsd:complexType name="item">
         <xsd:sequence>
-            <xsd:element name="action">
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="action">
                 <xsd:complexType>
                     <xsd:all>
                         <xsd:element minOccurs="0" name="execute" type="xsd:string"/>
@@ -88,6 +105,7 @@
             </xsd:element>
         </xsd:sequence>
         <xsd:attribute name="label" type="xsd:string" use="required"/>
+        <xsd:attribute name="icon" type="xsd:string" use="optional"/>
     </xsd:complexType>
 
     <!-- startupnotify -->

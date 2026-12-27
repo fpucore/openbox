@@ -1,18 +1,34 @@
 ![Openbox 3 logo](assets/ob3-logo.png)
 
-# Openbox 3.8.3
+# Openbox 3.9.0
 
-A modernized, high-performance continuation of Openbox, re-engineered for strict memory safety, modern toolchains, native XLibre optimization, and a novel polyglot session management pipeline.
+A modernized, high-performance continuation of Openbox, re-engineered to restore its Blackbox heritage while 
+advancing rendering, memory management, XML configuration, and native X11 window-management architecture.
 
 ---
 
 ## Overview
 
-Openbox bridges the gap between classic minimalist window management and modern systems architecture.
+Development upstream has historically relied on legacy code dependencies that trigger extensive diagnostics under 
+modern GCC/Clang toolchains and lack safe, flexible session initialization.
 
-Development upstream has historically relied on legacy code dependencies that trigger extensive diagnostics under modern GCC/Clang toolchains and lack safe, flexible session initialization.
+This continuation of Openbox implements a comprehensive modernization pipeline—delivered via an automated compile 
+infrastructure (`omni-patch-build.sh`)—achieving a 100% zero-warning production build, fixing long-standing memory 
+safety bugs, and introducing a first-of-its-kind Rust/Perl polyglot session manager with three-tier graceful 
+degradation (legacy mode).
 
-This continuation of Openbox implements a comprehensive modernization pipeline—delivered via an automated patch infrastructure (`omni-patch-build.sh`)—achieving a 100% zero-warning production build, fixing long-standing memory safety bugs, and introducing a first-of-its-kind Rust/Perl polyglot session manager with three-tier graceful degradation (legacy mode).
+Openbox bridges classic minimalist window management and modern systems architecture.
+
+Its development continues the original Openbox lineage while revisiting the design principles inherited from Blackbox.
+
+This continuation combines implementation modernization with selective restoration of Blackbox architectural and visual 
+heritage.
+
+The objective is not to recreate the original codebase wholesale, but to preserve its useful design concepts while 
+retaining Openbox's established architecture and modernizing its implementation.
+
+Development focuses on rendering fidelity, resource ownership, memory safety, XML configuration, and efficient native 
+X11 operation.
 
 ---
 
@@ -71,6 +87,57 @@ Unified session logging to `~/.cache/openbox/session-init.log`.
 * **XRandR & Strut Ownership:** `bb-slit-exec` embeds `bb-slit` inside a 32-bit ARGB `override_redirect` frame, managing multi-monitor targeting, `_NET_WM_STRUT_PARTIAL` reservations, and edge-sliding autohide independently of the child panel.
 * **Non-Destructive Deployment:** Automatically deploys the default `slitrc` configuration to `~/.config/bb-hwm/slitrc` on fresh installs while preserving existing user configurations untouched.
 
+### 6. Rendering Heritage & Modernization
+
+* **Blackbox Gradient Restoration:** Restored additional gradient rendering modes from the original Blackbox 
+visual architecture:
+  - Rectangle.
+  - Elliptic.
+  - Pipe-cross.
+
+* **Native Rendering Optimization:** Retained optimized Openbox horizontal and vertical gradient implementations 
+while modernizing diagonal, cross-diagonal, and pyramid gradient rendering.
+
+* **Pixel Architecture:** Introduced the BBPixel32, BBPixel16, and BBPixel8 pixel type identity convention.
+
+* **Image Processing:** Modernized image scaling, boundary calculations, pixel handling, and loader lifecycle 
+management.
+
+* **Bevel Rendering:** Restored correct edge and corner ownership to improve rendering consistency.
+
+### 7. XML Menu Architecture & Blackbox Heritage
+
+* **Unified XML Input:** Introduced a reusable XML stream-loading interface, allowing documents to be parsed from 
+files and generated command output through a common mechanism.
+
+* **Recursive Menu Composition:** Introduced native XML menu inclusion, supporting both file-based and 
+command-generated fragments.
+
+* **Incremental Menu Construction:** Included fragments append their contents to the currently active menu, 
+allowing menu structures to be assembled from multiple independent sources.
+
+* **Nested Inclusion:** Menu fragments can recursively include other fragments, with relative paths resolved 
+against the including document.
+
+* **Cycle Protection:** Added active include-chain tracking to detect recursive file inclusion and prevent 
+infinite parsing loops.
+
+* **Resource Ownership:** Improved menu reference counting, frame lifetime management, and cleanup of 
+menu-related resources.
+
+* **Schema Integration:** Extended the Openbox menu XML schema with a dedicated fragment root and reusable 
+menu-content definitions, retaining XSD 1.0 compatibility.
+
+* **Menu Model Identity:** Introduced the `BBMenu*` naming convention for the underlying menu data model, 
+including `BBMenu`, `BBMenuEntry`, `BBNormalMenuEntry`, `BBSubmenuMenuEntry`, `BBSeparatorMenuEntry`, and 
+associated entry-type constants.
+
+Openbox presentation and interaction components retain their `ObMenu*` identity, including `ObMenuFrame` 
+and `ObMenuEntryFrame`.
+
+This distinction separates the restored Blackbox-derived menu model from Openbox's window-management and 
+presentation architecture.
+
 ---
 
 ## Dependencies
@@ -80,7 +147,7 @@ Unified session logging to `~/.cache/openbox/session-init.log`.
 * **C Toolchain:** GCC or Clang with C11 support
 * **GLib 2.70+:** Core runtime library (`g_memdup2`, pattern matching APIs)
 * **libxml2:** XML configuration parsing
-* **X11 (Xorg) / XLibre:** X Display server libraries and headers
+* **XLibre / Xorg (X11):** X Display server libraries and headers
 * **Pango:** Text rendering and font handling
 * **GNU Autotools:** `autoconf`, `automake`, `libtool` (for building from source)
 * **C++17 Toolchain & CMake:** `g++` (C++17) and `cmake` (for building `bb-slit` and `bb-slit-exec`)
@@ -145,6 +212,6 @@ Execute the fully automated build using the `omni-patch-build.sh` script:
 
 This repository combines distinct components under compatible open-source licenses, with all original upstream copyrights explicitly preserved alongside 2026 authorship extensions:
 
-* **Openbox 3.8.3 & `omni-patch-build.sh`:** Distributed under the **GNU General Public License, Version 3 (GPLv3)** (upstream Openbox core licensed under GPLv2+).
+* **Openbox 3.9.0 & `omni-patch-build.sh`:** Distributed under the **GNU General Public License, Version 3 (GPLv3)** (upstream Openbox core licensed under GPLv2+).
 * **`slit` (`bb-slit` v5.0 & `bb-slit-send`):** Derived from `tint2` and distributed under the **GNU General Public License, Version 2 (GPLv2)** (see `slit/LICENSE`).
 * **`slit-exec` (`bb-slit-exec`):** Derived from Blackbox architecture and distributed under the **MIT License** (see `slit-exec/LICENSE`).

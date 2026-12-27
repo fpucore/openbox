@@ -52,7 +52,6 @@ struct _ObWindow {
 #define WINDOW_IS_PROMPT(win) \
     (((ObWindow*)win)->type == OB_WINDOW_CLASS_PROMPT)
 
-struct _ObMenu;
 struct _ObDock;
 struct _ObDockApp;
 struct _ObClient;

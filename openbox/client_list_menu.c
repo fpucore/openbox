@@ -46,7 +46,7 @@ typedef struct
 
 static gboolean desk_menu_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
+    BBMenu *menu = frame->menu;
     DesktopData *d = data;
     GList *it;
     gboolean empty = TRUE;
@@ -58,7 +58,7 @@ static gboolean desk_menu_update(ObMenuFrame *frame, gpointer data)
         ObClient *c = it->data;
         if (focus_valid_target(c, d->desktop,
                                TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE)) {
-            ObMenuEntry *e;
+            BBMenuEntry *e;
 
             empty = FALSE;
 
@@ -82,7 +82,7 @@ static gboolean desk_menu_update(ObMenuFrame *frame, gpointer data)
     }
 
     if (empty || onlyiconic) {
-        ObMenuEntry *e;
+        BBMenuEntry *e;
 
         /* no entries or only iconified windows, so add a
          * way to go to this desktop without uniconifying a window */
@@ -97,7 +97,7 @@ static gboolean desk_menu_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* always show */
 }
 
-static void desk_menu_execute(ObMenuEntry *self, ObMenuFrame *f,
+static void desk_menu_execute(BBMenuEntry *self, ObMenuFrame *f,
                               ObClient *c, guint state, gpointer data)
 {
     ObClient *t = self->data.normal.data;
@@ -114,7 +114,7 @@ static void desk_menu_execute(ObMenuEntry *self, ObMenuFrame *f,
         screen_set_desktop(self->id, TRUE);
 }
 
-static void desk_menu_destroy(ObMenu *menu, gpointer data)
+static void desk_menu_destroy(BBMenu *menu, gpointer data)
 {
     DesktopData *d = data;
 
@@ -123,7 +123,7 @@ static void desk_menu_destroy(ObMenu *menu, gpointer data)
     desktop_menus = g_slist_remove(desktop_menus, menu);
 }
 
-static void self_cleanup(ObMenu *menu, gpointer data)
+static void self_cleanup(BBMenu *menu, gpointer data)
 {
     menu_clear_entries(menu);
 
@@ -134,7 +134,7 @@ static void self_cleanup(ObMenu *menu, gpointer data)
 
 static gboolean self_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
+    BBMenu *menu = frame->menu;
     guint i;
 
     menu_clear_entries(menu);
@@ -144,7 +144,7 @@ static gboolean self_update(ObMenuFrame *frame, gpointer data)
     }
 
     for (i = 0; i < screen_num_desktops; ++i) {
-        ObMenu *submenu;
+        BBMenu *submenu;
         gchar *name = g_strdup_printf("%s-%u", MENU_NAME, i);
         DesktopData *ddata = g_slice_new(DesktopData);
 
@@ -171,7 +171,7 @@ static gboolean self_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* always show */
 }
 
-static void self_execute(ObMenuEntry *self, ObMenuFrame *f,
+static void self_execute(BBMenuEntry *self, ObMenuFrame *f,
                          ObClient *c, guint state, gpointer data)
 {
     if (self->id == ADD_DESKTOP) {
@@ -191,11 +191,11 @@ static void client_dest(ObClient *client, gpointer data)
      * in client.c */
     GSList *it;
     for (it = desktop_menus; it; it = g_slist_next(it)) {
-        ObMenu *mit = it->data;
+        BBMenu *mit = it->data;
         GList *eit;
         for (eit = mit->entries; eit; eit = g_list_next(eit)) {
-            ObMenuEntry *meit = eit->data;
-            if (meit->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+            BBMenuEntry *meit = eit->data;
+            if (meit->type == BB_MENU_ENTRY_TYPE_NORMAL &&
                 meit->data.normal.data == client)
             {
                     meit->data.normal.data = NULL;
@@ -206,7 +206,7 @@ static void client_dest(ObClient *client, gpointer data)
 
 void client_list_menu_startup(gboolean reconfig)
 {
-    ObMenu *menu;
+    BBMenu *menu;
 
     if (!reconfig)
         client_add_destroy_notify(client_dest, NULL);

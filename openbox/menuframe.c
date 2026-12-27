@@ -50,7 +50,7 @@ static RrAppearance *a_sep;
 static guint submenu_show_timer = 0;
 static guint submenu_hide_timer = 0;
 
-static ObMenuEntryFrame* menu_entry_frame_new(ObMenuEntry *entry,
+static ObMenuEntryFrame* menu_entry_frame_new(BBMenuEntry *entry,
                                               ObMenuFrame *frame);
 static void menu_entry_frame_free(ObMenuEntryFrame *self);
 static void menu_frame_update(ObMenuFrame *self);
@@ -108,7 +108,7 @@ void menu_frame_shutdown(gboolean reconfig)
     g_hash_table_destroy(menu_frame_map);
 }
 
-ObMenuFrame* menu_frame_new(ObMenu *menu, guint show_from, ObClient *client)
+ObMenuFrame* menu_frame_new(BBMenu *menu, guint show_from, ObClient *client)
 {
     ObMenuFrame *self;
     XSetWindowAttributes attr;
@@ -145,7 +145,7 @@ ObMenuFrame* menu_frame_new(ObMenu *menu, guint show_from, ObClient *client)
 void menu_frame_free(ObMenuFrame *self)
 {
     if (self) {
-        ObMenu *menu = self->menu;
+        BBMenu *menu = self->menu;
 
         while (self->entries) {
             menu_entry_frame_free(self->entries->data);
@@ -172,7 +172,7 @@ ObtIC* menu_frame_ic(ObMenuFrame *self)
     return grab_input_context();
 }
 
-static ObMenuEntryFrame* menu_entry_frame_new(ObMenuEntry *entry,
+static ObMenuEntryFrame* menu_entry_frame_new(BBMenuEntry *entry,
                                               ObMenuFrame *frame)
 {
     ObMenuEntryFrame *self;
@@ -189,12 +189,12 @@ static ObMenuEntryFrame* menu_entry_frame_new(ObMenuEntry *entry,
     self->text = createWindow(self->window, 0, NULL);
     g_hash_table_insert(menu_frame_map, &self->window, self);
     g_hash_table_insert(menu_frame_map, &self->text, self);
-    if ((entry->type == OB_MENU_ENTRY_TYPE_NORMAL) ||
-        (entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)) {
+    if ((entry->type == BB_MENU_ENTRY_TYPE_NORMAL) ||
+        (entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)) {
         self->icon = createWindow(self->window, 0, NULL);
         g_hash_table_insert(menu_frame_map, &self->icon, self);
     }
-    if (entry->type == OB_MENU_ENTRY_TYPE_SUBMENU) {
+    if (entry->type == BB_MENU_ENTRY_TYPE_SUBMENU) {
         self->bullet = createWindow(self->window, 0, NULL);
         g_hash_table_insert(menu_frame_map, &self->bullet, self);
     }
@@ -216,12 +216,12 @@ static void menu_entry_frame_free(ObMenuEntryFrame *self)
         XDestroyWindow(obt_display, self->window);
         g_hash_table_remove(menu_frame_map, &self->text);
         g_hash_table_remove(menu_frame_map, &self->window);
-        if ((self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL) ||
-            (self->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)) {
+        if ((self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL) ||
+            (self->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)) {
             XDestroyWindow(obt_display, self->icon);
             g_hash_table_remove(menu_frame_map, &self->icon);
         }
-        if (self->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU) {
+        if (self->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU) {
             XDestroyWindow(obt_display, self->bullet);
             g_hash_table_remove(menu_frame_map, &self->bullet);
         }
@@ -377,13 +377,13 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
 {
     RrAppearance *item_a, *text_a;
     gint th; /* temp */
-    ObMenu *sub;
+    BBMenu *sub;
     ObMenuFrame *frame = self->frame;
 
     switch (self->entry->type) {
-    case OB_MENU_ENTRY_TYPE_NORMAL:
-    case OB_MENU_ENTRY_TYPE_SUBMENU:
-        item_a = (self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+    case BB_MENU_ENTRY_TYPE_NORMAL:
+    case BB_MENU_ENTRY_TYPE_SUBMENU:
+        item_a = (self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
                   !self->entry->data.normal.enabled ?
                   /* disabled */
                   (self == self->frame->selected ?
@@ -395,7 +395,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
                    ob_rr_theme->a_menu_normal));
         th = ITEM_HEIGHT;
         break;
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         if (self->entry->data.separator.label) {
             item_a = ob_rr_theme->a_menu_title;
             th = ob_rr_theme->menu_title_height;
@@ -418,8 +418,8 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
     RrPaint(item_a, self->window, self->area.width, self->area.height);
 
     switch (self->entry->type) {
-    case OB_MENU_ENTRY_TYPE_NORMAL:
-        text_a = (self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+    case BB_MENU_ENTRY_TYPE_NORMAL:
+        text_a = (self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
                   !self->entry->data.normal.enabled ?
                   /* disabled */
                   (self == self->frame->selected ?
@@ -441,7 +441,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         } else
             text_a->texture[0].data.text.shortcut = FALSE;
         break;
-    case OB_MENU_ENTRY_TYPE_SUBMENU:
+    case BB_MENU_ENTRY_TYPE_SUBMENU:
         text_a = (self == self->frame->selected ?
                   ob_rr_theme->a_menu_text_selected :
                   ob_rr_theme->a_menu_text_normal);
@@ -456,7 +456,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         } else
             text_a->texture[0].data.text.shortcut = FALSE;
         break;
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         if (self->entry->data.separator.label != NULL) {
             text_a = ob_rr_theme->a_menu_text_title;
             text_a->texture[0].data.text.string =
@@ -470,7 +470,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
     }
 
     switch (self->entry->type) {
-    case OB_MENU_ENTRY_TYPE_NORMAL:
+    case BB_MENU_ENTRY_TYPE_NORMAL:
         XMoveResizeWindow(obt_display, self->text,
                           self->frame->text_x, PADDING,
                           self->frame->text_w,
@@ -481,7 +481,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         RrPaint(text_a, self->text, self->frame->text_w,
                 ITEM_HEIGHT - 2*PADDING);
         break;
-    case OB_MENU_ENTRY_TYPE_SUBMENU:
+    case BB_MENU_ENTRY_TYPE_SUBMENU:
         XMoveResizeWindow(obt_display, self->text,
                           self->frame->text_x, PADDING,
                           self->frame->text_w - ITEM_HEIGHT,
@@ -492,7 +492,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         RrPaint(text_a, self->text, self->frame->text_w - ITEM_HEIGHT,
                 ITEM_HEIGHT - 2*PADDING);
         break;
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         if (self->entry->data.separator.label != NULL) {
             /* labeled separator */
             XMoveResizeWindow(obt_display, self->text,
@@ -539,8 +539,8 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         g_assert_not_reached();
     }
 
-    if (((self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL) ||
-         (self->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)) &&
+    if (((self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL) ||
+         (self->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)) &&
         self->entry->data.normal.icon)
     {
         RrAppearance *clear;
@@ -568,7 +568,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
                 ITEM_HEIGHT - frame->item_margin.top
                 - frame->item_margin.bottom);
         XMapWindow(obt_display, self->icon);
-    } else if (self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+    } else if (self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
                self->entry->data.normal.mask)
     {
         RrColor *c;
@@ -587,7 +587,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
         clear->texture[0].data.mask.mask =
             self->entry->data.normal.mask;
 
-        c = (self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+        c = (self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
              !self->entry->data.normal.enabled ?
              /* disabled */
              (self == self->frame->selected ?
@@ -611,7 +611,7 @@ static void menu_entry_frame_render(ObMenuEntryFrame *self)
     } else
         XUnmapWindow(obt_display, self->icon);
 
-    if (self->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU) {
+    if (self->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU) {
         RrAppearance *bullet_a;
         XMoveResizeWindow(obt_display, self->bullet,
                           self->frame->text_x + self->frame->text_w -
@@ -641,7 +641,7 @@ static gint menu_entry_frame_get_height(ObMenuEntryFrame *self,
                                         gboolean first_entry,
                                         gboolean last_entry)
 {
-    ObMenuEntryType t;
+    BBMenuEntryType t;
     gint h = 0;
 
     h += 2*PADDING;
@@ -650,14 +650,14 @@ static gint menu_entry_frame_get_height(ObMenuEntryFrame *self,
         t = self->entry->type;
     else
         /* this is the More... entry, it's NORMAL type */
-        t = OB_MENU_ENTRY_TYPE_NORMAL;
+        t = BB_MENU_ENTRY_TYPE_NORMAL;
 
     switch (t) {
-    case OB_MENU_ENTRY_TYPE_NORMAL:
-    case OB_MENU_ENTRY_TYPE_SUBMENU:
+    case BB_MENU_ENTRY_TYPE_NORMAL:
+    case BB_MENU_ENTRY_TYPE_SUBMENU:
         h += ob_rr_theme->menu_font_height;
         break;
-    case OB_MENU_ENTRY_TYPE_SEPARATOR:
+    case BB_MENU_ENTRY_TYPE_SEPARATOR:
         if (self->entry->data.separator.label != NULL) {
             h += ob_rr_theme->menu_title_height +
                 (ob_rr_theme->mbwidth - PADDING) * 2;
@@ -686,7 +686,7 @@ void menu_frame_render(ObMenuFrame *self)
     gint tw, th; /* temps */
     GList *it;
     gboolean has_icon = FALSE;
-    ObMenu *sub;
+    BBMenu *sub;
     ObMenuEntryFrame *e;
 
     /* find text dimensions */
@@ -738,13 +738,13 @@ void menu_frame_render(ObMenuFrame *self)
         /* if the first entry is a labeled separator, then make its border
            overlap with the menu's outside border */
         if (it == self->entries &&
-            e->entry->type == OB_MENU_ENTRY_TYPE_SEPARATOR &&
+            e->entry->type == BB_MENU_ENTRY_TYPE_SEPARATOR &&
             e->entry->data.separator.label)
         {
             h -= ob_rr_theme->mbwidth;
         }
 
-        if (e->entry->type == OB_MENU_ENTRY_TYPE_SEPARATOR &&
+        if (e->entry->type == BB_MENU_ENTRY_TYPE_SEPARATOR &&
             e->entry->data.separator.label)
         {
             e->border = ob_rr_theme->mbwidth;
@@ -757,7 +757,7 @@ void menu_frame_render(ObMenuFrame *self)
         XSetWindowBorder(obt_display, e->window,
                          RrColorPixel(ob_rr_theme->menu_border_color));
 
-        text_a = (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+        text_a = (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
                   !e->entry->data.normal.enabled ?
                   /* disabled */
                   (e == self->selected ?
@@ -768,7 +768,7 @@ void menu_frame_render(ObMenuFrame *self)
                    ob_rr_theme->a_menu_text_selected : 
                    ob_rr_theme->a_menu_text_normal));
         switch (e->entry->type) {
-        case OB_MENU_ENTRY_TYPE_NORMAL:
+        case BB_MENU_ENTRY_TYPE_NORMAL:
             text_a->texture[0].data.text.string = e->entry->data.normal.label;
             tw = RrMinWidth(text_a);
             tw = MIN(tw, MAX_MENU_WIDTH);
@@ -778,7 +778,7 @@ void menu_frame_render(ObMenuFrame *self)
                 e->entry->data.normal.mask)
                 has_icon = TRUE;
             break;
-        case OB_MENU_ENTRY_TYPE_SUBMENU:
+        case BB_MENU_ENTRY_TYPE_SUBMENU:
             sub = e->entry->data.submenu.submenu;
             text_a->texture[0].data.text.string = sub ? sub->title : "";
             tw = RrMinWidth(text_a);
@@ -791,7 +791,7 @@ void menu_frame_render(ObMenuFrame *self)
 
             tw += ITEM_HEIGHT - PADDING;
             break;
-        case OB_MENU_ENTRY_TYPE_SEPARATOR:
+        case BB_MENU_ENTRY_TYPE_SEPARATOR:
             if (e->entry->data.separator.label != NULL) {
                 ob_rr_theme->a_menu_text_title->texture[0].data.text.string =
                     e->entry->data.separator.label;
@@ -819,7 +819,7 @@ void menu_frame_render(ObMenuFrame *self)
        overlap with the menu's outside border */
     it = g_list_last(self->entries);
     e = it ? it->data : NULL;
-    if (e && e->entry->type == OB_MENU_ENTRY_TYPE_SEPARATOR &&
+    if (e && e->entry->type == BB_MENU_ENTRY_TYPE_SEPARATOR &&
         e->entry->data.separator.label)
     {
         h -= ob_rr_theme->mbwidth;
@@ -934,7 +934,7 @@ static void menu_frame_update(ObMenuFrame *self)
         };
 
         {
-            ObMenuEntry *more_entry;
+            BBMenuEntry *more_entry;
             ObMenuEntryFrame *more_frame;
             /* make the More... menu entry frame which will display in this
                frame.
@@ -1096,7 +1096,7 @@ gboolean menu_frame_show_submenu(ObMenuFrame *self, ObMenuFrame *parent,
 
 static void menu_frame_hide(ObMenuFrame *self)
 {
-    ObMenu *const menu = self->menu;
+    BBMenu *const menu = self->menu;
     GList *it = g_list_find(menu_frame_visible, self);
     gulong ignore_start;
 
@@ -1221,11 +1221,11 @@ void menu_frame_select(ObMenuFrame *self, ObMenuEntryFrame *entry,
 
     /* if the user selected a separator, ignore it and reselect what we had
        selected before */
-    if (entry && entry->entry->type == OB_MENU_ENTRY_TYPE_SEPARATOR)
+    if (entry && entry->entry->type == BB_MENU_ENTRY_TYPE_SEPARATOR)
         entry = old;
 
     if (old == entry &&
-        (!old || old->entry->type != OB_MENU_ENTRY_TYPE_SUBMENU))
+        (!old || old->entry->type != BB_MENU_ENTRY_TYPE_SUBMENU))
         return;
 
     /* if the user left this menu but we have a submenu open, move the
@@ -1267,7 +1267,7 @@ void menu_frame_select(ObMenuFrame *self, ObMenuEntryFrame *entry,
     if (self->selected) {
         menu_entry_frame_render(self->selected);
 
-        if (self->selected->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU) {
+        if (self->selected->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU) {
             /* only show if the submenu isn't already showing */
             if (oldchild_entry != self->selected) {
                 if (immediate || config_submenu_show_delay == 0)
@@ -1310,12 +1310,12 @@ void menu_entry_frame_show_submenu(ObMenuEntryFrame *self)
 
 void menu_entry_frame_execute(ObMenuEntryFrame *self, guint state)
 {
-    if (self->entry->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+    if (self->entry->type == BB_MENU_ENTRY_TYPE_NORMAL &&
         self->entry->data.normal.enabled)
     {
         /* grab all this shizzle, cuz when the menu gets hidden, 'self'
            gets freed */
-        ObMenuEntry *entry = self->entry;
+        BBMenuEntry *entry = self->entry;
         ObMenuExecuteFunc func = self->frame->menu->execute_func;
         gpointer data = self->frame->menu->data;
         GSList *acts = self->entry->data.normal.actions;
@@ -1352,9 +1352,9 @@ void menu_frame_select_previous(ObMenuFrame *self)
 
             if (it) {
                 e = it->data;
-                if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+                if (e->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)
                     break;
-                if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
+                if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL)
                     break;
             }
         }
@@ -1377,9 +1377,9 @@ void menu_frame_select_next(ObMenuFrame *self)
 
             if (it) {
                 e = it->data;
-                if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+                if (e->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)
                     break;
-                if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
+                if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL)
                     break;
             }
         }
@@ -1394,9 +1394,9 @@ void menu_frame_select_first(ObMenuFrame *self)
     if (self->entries) {
         for (it = self->entries; it; it = g_list_next(it)) {
             ObMenuEntryFrame *e = it->data;
-            if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+            if (e->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)
                 break;
-            if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
+            if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL)
                 break;
         }
     }
@@ -1410,9 +1410,9 @@ void menu_frame_select_last(ObMenuFrame *self)
     if (self->entries) {
         for (it = g_list_last(self->entries); it; it = g_list_previous(it)) {
             ObMenuEntryFrame *e = it->data;
-            if (e->entry->type == OB_MENU_ENTRY_TYPE_SUBMENU)
+            if (e->entry->type == BB_MENU_ENTRY_TYPE_SUBMENU)
                 break;
-            if (e->entry->type == OB_MENU_ENTRY_TYPE_NORMAL)
+            if (e->entry->type == BB_MENU_ENTRY_TYPE_NORMAL)
                 break;
         }
     }

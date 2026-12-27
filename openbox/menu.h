@@ -31,31 +31,31 @@ struct _ObClient;
 struct _ObMenuFrame;
 struct _ObMenuEntryFrame;
 
-typedef struct _ObMenu ObMenu;
-typedef struct _ObMenuEntry ObMenuEntry;
-typedef struct _ObNormalMenuEntry ObNormalMenuEntry;
-typedef struct _ObSubmenuMenuEntry ObSubmenuMenuEntry;
-typedef struct _ObSeparatorMenuEntry ObSeparatorMenuEntry;
+typedef struct _BBMenu BBMenu;
+typedef struct _BBMenuEntry BBMenuEntry;
+typedef struct _BBNormalMenuEntry BBNormalMenuEntry;
+typedef struct _BBSubmenuMenuEntry BBSubmenuMenuEntry;
+typedef struct _BBSeparatorMenuEntry BBSeparatorMenuEntry;
 
 typedef void (*ObMenuShowFunc)(struct _ObMenuFrame *frame, gpointer data);
 typedef void (*ObMenuHideFunc)(struct _ObMenuFrame *frame, gpointer data);
 typedef gboolean (*ObMenuUpdateFunc)(struct _ObMenuFrame *frame,
                                      gpointer data);
-typedef void (*ObMenuExecuteFunc)(struct _ObMenuEntry *entry,
-                                  struct _ObMenuFrame *frame,
-                                  struct _ObClient *client,
-                                  guint state, gpointer data);
-typedef void (*ObMenuCleanupFunc)(struct _ObMenu *menu, gpointer data);
-typedef void (*ObMenuDestroyFunc)(struct _ObMenu *menu, gpointer data);
-/*! @param x is the mouse x coordinate. on return it should be the x coordinate
-             for the menu
-    @param y is the mouse y coordinate. on return it should be the y coordinate
-             for the menu
-*/
+typedef void (*ObMenuExecuteFunc)(struct _BBMenuEntry *entry,
+                                 struct _ObMenuFrame *frame,
+                                 struct _ObClient *client,
+                                 guint state, gpointer data);
+
+typedef void (*ObMenuCleanupFunc)(struct _BBMenu *menu, gpointer data);
+typedef void (*ObMenuDestroyFunc)(struct _BBMenu *menu, gpointer data);
+/*
+ param x is the mouse x coordinate. on return it should be the x coordinate for the menu.
+ param y is the mouse y coordinate. on return it should be the y coordinate for the menu
+ */
 typedef void (*ObMenuPlaceFunc)(struct _ObMenuFrame *frame, gint *x, gint *y,
                                 gboolean mouse, gpointer data);
 
-struct _ObMenu
+struct _BBMenu
 {
     /* Reference counter */
     guint ref;
@@ -84,7 +84,7 @@ struct _ObMenu
     /* Command to execute to rebuild the menu */
     gchar *execute;
 
-    /* ObMenuEntry list */
+    /* BBMenuEntry list */
     GList *entries;
 
     /* plugin data */
@@ -99,20 +99,20 @@ struct _ObMenu
     ObMenuPlaceFunc place_func;
 
     /* Pipe-menu parent, we get destroyed when it is destroyed */
-    ObMenu *pipe_creator;
+    BBMenu *pipe_creator;
 
     /* The menu used as the destination for the "More..." entry for this menu*/
-    ObMenu *more_menu;
+    BBMenu *more_menu;
 };
 
 typedef enum
 {
-    OB_MENU_ENTRY_TYPE_NORMAL,
-    OB_MENU_ENTRY_TYPE_SUBMENU,
-    OB_MENU_ENTRY_TYPE_SEPARATOR
-} ObMenuEntryType;
+    BB_MENU_ENTRY_TYPE_NORMAL,
+    BB_MENU_ENTRY_TYPE_SUBMENU,
+    BB_MENU_ENTRY_TYPE_SEPARATOR
+} BBMenuEntryType;
 
-struct _ObNormalMenuEntry {
+struct _BBNormalMenuEntry {
     /* Icon stuff.  If you set this, make sure you RrImageRef() it too. */
     RrImage *icon;
     gint     icon_alpha;
@@ -142,56 +142,56 @@ struct _ObNormalMenuEntry {
     gpointer data;
 };
 
-struct _ObSubmenuMenuEntry {
+struct _BBSubmenuMenuEntry {
     /* Icon stuff.  If you set this, make sure you RrImageRef() it too. */
     RrImage *icon;
     gint     icon_alpha;
 
     gchar *name;
-    ObMenu *submenu;
+    BBMenu *submenu;
 
     guint show_from;
 };
 
-struct _ObSeparatorMenuEntry {
+struct _BBSeparatorMenuEntry {
     gchar *label;
 };
 
-struct _ObMenuEntry
+struct _BBMenuEntry
 {
     guint ref;
 
-    ObMenuEntryType type;
-    ObMenu *menu;
+    BBMenuEntryType type;
+    BBMenu *menu;
 
     gint id;
 
     union u {
-        ObNormalMenuEntry normal;
-        ObSubmenuMenuEntry submenu;
-        ObSeparatorMenuEntry separator;
+        BBNormalMenuEntry normal;
+        BBSubmenuMenuEntry submenu;
+        BBSeparatorMenuEntry separator;
     } data;
 };
 
-void menu_ref(ObMenu *self);
-void menu_unref(ObMenu *self);
+void menu_ref(BBMenu *self);
+void menu_unref(BBMenu *self);
 
 void menu_startup(gboolean reconfig);
 void menu_shutdown(gboolean reconfig);
 
-void menu_entry_ref(ObMenuEntry *self);
-void menu_entry_unref(ObMenuEntry *self);
+void menu_entry_ref(BBMenuEntry *self);
+void menu_entry_unref(BBMenuEntry *self);
 
-ObMenu* menu_new(const gchar *name, const gchar *title,
+BBMenu* menu_new(const gchar *name, const gchar *title,
                  gboolean allow_shortcut_selection, gpointer data);
-void menu_free(ObMenu *menu);
+void menu_free(BBMenu *menu);
 
 /*! Repopulate a pipe-menu by running its command */
-void menu_pipe_execute(ObMenu *self);
+void menu_pipe_execute(BBMenu *self);
 /*! Clear a pipe-menu's entries */
 void menu_clear_pipe_caches(void);
 
-void menu_show_all_shortcuts(ObMenu *self, gboolean show);
+void menu_show_all_shortcuts(BBMenu *self, gboolean show);
 
 void menu_show(gchar *name, const GravityPoint *pos, gint monitor,
                gboolean mouse, gboolean user_positioned,
@@ -200,47 +200,47 @@ gboolean menu_hide_delay_reached(void);
 void menu_hide_delay_reset(void);
 
 /*! The show function is called right after a menu is shown */
-void menu_set_show_func(ObMenu *menu, ObMenuShowFunc func);
+void menu_set_show_func(BBMenu *menu, ObMenuShowFunc func);
 /*! The hide function is called right before a menu is hidden */
-void menu_set_hide_func(ObMenu *menu, ObMenuHideFunc func);
+void menu_set_hide_func(BBMenu *menu, ObMenuHideFunc func);
 /*! The update function is called when the menu should refresh its
   contents, generally right before it is shown */
-void menu_set_update_func(ObMenu *menu, ObMenuUpdateFunc func);
+void menu_set_update_func(BBMenu *menu, ObMenuUpdateFunc func);
 /*! The execute function is called when a user chooses to execute an
   entry in the menu */
-void menu_set_execute_func(ObMenu *menu, ObMenuExecuteFunc func);
+void menu_set_execute_func(BBMenu *menu, ObMenuExecuteFunc func);
 /*! The cleanup function is called after a menu is hidden, allowing it
   to be cleaned up between uses */
-void menu_set_cleanup_func(ObMenu *menu, ObMenuCleanupFunc func);
+void menu_set_cleanup_func(BBMenu *menu, ObMenuCleanupFunc func);
 /*! The destroy function is called when the menu is being destroyed
   permanently */
-void menu_set_destroy_func(ObMenu *menu, ObMenuDestroyFunc func);
+void menu_set_destroy_func(BBMenu *menu, ObMenuDestroyFunc func);
 /*! The place function is called when the menu is being shown and allows
   the menu to choose its initial position */
-void menu_set_place_func(ObMenu *menu, ObMenuPlaceFunc func);
+void menu_set_place_func(BBMenu *menu, ObMenuPlaceFunc func);
 
 /* functions for building menus */
 /*! @param allow_shortcut this should be false when the label is coming from
            outside data like window or desktop titles */
-ObMenuEntry* menu_add_normal(ObMenu *menu, gint id, const gchar *label,
+BBMenuEntry* menu_add_normal(BBMenu *menu, gint id, const gchar *label,
                              GSList *actions, gboolean allow_shortcut);
-ObMenuEntry* menu_add_submenu(ObMenu *menu, gint id, const gchar *submenu);
-ObMenuEntry* menu_add_separator(ObMenu *menu, gint id, const gchar *label);
+BBMenuEntry* menu_add_submenu(BBMenu *menu, gint id, const gchar *submenu);
+BBMenuEntry* menu_add_separator(BBMenu *menu, gint id, const gchar *label);
 
 /*! This sorts groups of menu entries between consecutive separators */
-void menu_sort_entries(ObMenu *self);
+void menu_sort_entries(BBMenu *self);
 
-void menu_clear_entries(ObMenu *self);
-void menu_entry_remove(ObMenuEntry *self);
+void menu_clear_entries(BBMenu *self);
+void menu_entry_remove(BBMenuEntry *self);
 
-void menu_entry_set_label(ObMenuEntry *self, const gchar *label,
+void menu_entry_set_label(BBMenuEntry *self, const gchar *label,
                           gboolean allow_shortcut);
 
-ObMenuEntry* menu_find_entry_id(ObMenu *self, gint id);
+BBMenuEntry* menu_find_entry_id(BBMenu *self, gint id);
 
 /* fills in the submenus, for use when a menu is being shown */
-void menu_find_submenus(ObMenu *self);
+void menu_find_submenus(BBMenu *self);
 
-ObMenuEntry* menu_get_more(ObMenu *menu, guint show_from);
+BBMenuEntry* menu_get_more(BBMenu *menu, guint show_from);
 
 #endif

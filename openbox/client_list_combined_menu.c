@@ -31,21 +31,21 @@
 
 #define MENU_NAME "client-list-combined-menu"
 
-static ObMenu *combined_menu;
+static BBMenu *combined_menu;
 
 #define SEPARATOR -1
 #define ADD_DESKTOP -2
 #define REMOVE_DESKTOP -3
 
-static void self_cleanup(ObMenu *menu, gpointer data)
+static void self_cleanup(BBMenu *menu, gpointer data)
 {
     menu_clear_entries(menu);
 }
 
 static gboolean self_update(ObMenuFrame *frame, gpointer data)
 {
-    ObMenu *menu = frame->menu;
-    ObMenuEntry *e;
+    BBMenu *menu = frame->menu;
+    BBMenuEntry *e;
     GList *it;
     guint desktop;
 
@@ -106,7 +106,7 @@ static gboolean self_update(ObMenuFrame *frame, gpointer data)
     return TRUE; /* always show the menu */
 }
 
-static void menu_execute(ObMenuEntry *self, ObMenuFrame *f,
+static void menu_execute(BBMenuEntry *self, ObMenuFrame *f,
                          ObClient *c, guint state, gpointer data)
 {
     if (self->id == ADD_DESKTOP) {
@@ -140,8 +140,8 @@ static void client_dest(ObClient *client, gpointer data)
      * in client.c */
     GList *eit;
     for (eit = combined_menu->entries; eit; eit = g_list_next(eit)) {
-        ObMenuEntry *meit = eit->data;
-        if (meit->type == OB_MENU_ENTRY_TYPE_NORMAL &&
+        BBMenuEntry *meit = eit->data;
+        if (meit->type == BB_MENU_ENTRY_TYPE_NORMAL &&
             meit->data.normal.data == client)
         {
             meit->data.normal.data = NULL;
