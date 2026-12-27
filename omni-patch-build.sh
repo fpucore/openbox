@@ -5,7 +5,7 @@
 #  | Patches and Compiles: Branding, Memory Safety, API Modernization,            |
 #  | Logic Fixes, and Rust-based session-init.                                    |
 #  |                                                                              |
-#  | Copyright (C) 2026  Chris-McGimpsey-Jones                                    |
+#  | Copyright (C) 2026  Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>     |
 #  |                                                                              |
 #  | This program is free software: you can redistribute it and/or modify         |
 #  | it under the terms of the GNU General Public License as published by         |
