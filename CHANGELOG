@@ -28,6 +28,7 @@
   * Preserved compatibility with the existing Openbox menu structure and XSD 1.0 validation.
   * Hardened submenu accelerator handling against NULL references.
   * Introduced the BBMenu* identity convention.
+  * Updated man pages and documentation.
 
 3.8.3
   * Integrated bb-slit and bb-slit-exe into the primary build pipeline
