@@ -30,8 +30,8 @@ manpage.1: manpage.sgml
   <refnamediv>
     <refname>&dhpackage;</refname>
 
-    <refpurpose>A minimalistic, highly configurable, next generation window
-      manager with extensive standards support.</refpurpose>
+    <refpurpose>A modernized, high-performance continuation of Openbox, 
+    re-engineered.</refpurpose>
   </refnamediv>
   <refsynopsisdiv>
     <cmdsynopsis>
@@ -51,8 +51,8 @@ manpage.1: manpage.sgml
   <refsect1>
     <title>DESCRIPTION</title>
 
-    <para>Openbox is minimalistic, highly configurable, next generation window
-      manager with extensive standards support.</para>
+    <para>A modernized, high-performance continuation of Openbox, 
+    re-engineered.</para>
 
     <para>You can start Openbox in three ways:</para>
 
@@ -201,10 +201,10 @@ manpage.1: manpage.sgml
     <para>obconf (1), openbox-session(1), openbox-gnome-session(1),
       openbox-kde-session(1).</para>
 
-    <para>The program's full documentation is available on the website:
-      <literal>http://openbox.org/</literal></para>
+    <para>Website:
+      <literal>https://www.freedompublishersunion.net/h-linux.html</literal></para>
 
-    <para>Please report bugs to: <literal>http://bugzilla.icculus.org/
+    <para>Source code: <literal>https://www.github.com/fpucore/openbox
       </literal></para>
   </refsect1>
 </refentry>
@@ -225,5 +225,3 @@ sgml-local-catalogs:nil
 sgml-local-ecat-files:nil
 End:
 -->
-
-

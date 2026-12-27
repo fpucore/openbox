@@ -1,14 +1,12 @@
 .TH "OPENBOX" "1" 
 .SH "NAME" 
-openbox \(em A minimalistic, highly configurable, next generation window 
-manager with extensive standards support. 
+openbox \(em A modernized, high-performance continuation of Openbox, re-engineered.  
 .SH "SYNOPSIS" 
 .PP 
 \fBopenbox\fR [\fB\-\-help\fP]  [\fB\-\-version\fP]  [\fB\-\-replace\fP]  [\fB\-\-reconfigure\fP]  [\fB\-\-restart\fP]  [\fB\-\-sm-disable\fP]  [\fB\-\-sync\fP]  [\fB\-\-debug\fP]  [\fB\-\-debug-focus\fP]  [\fB\-\-debug-xinerama\fP]  
 .SH "DESCRIPTION" 
 .PP 
-Openbox is minimalistic, highly configurable, next generation window 
-manager with extensive standards support. 
+A modernized, high-performance continuation of Openbox, re-engineered.  
 .PP 
 You can start Openbox in three ways: 
 .PP 
@@ -96,9 +94,9 @@ xinerama support.
 obconf (1), openbox-session(1), openbox-gnome-session(1), 
 openbox-kde-session(1). 
 .PP 
-The program's full documentation is available on the website: 
-\fBhttp://openbox.org/\fP 
+Website: 
+\fBhttps://www.freedompublishersunion.net/h-linux.html/\fP 
 .PP 
-Please report bugs to: \fBhttp://bugzilla.icculus.org/ 
+Source code: \fBhttps://www.github.com/fpucore/openbox  
 \fP 
-.\" created by instant / docbook-to-man, Sun 30 Sep 2012, 17:58 
+.\" Updated by Chris McGimpsey-Jones, Sun 27 Dec 2026, 13:28 
