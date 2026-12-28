@@ -1,6 +1,10 @@
 [bb-slit]
 
-# Blackbox-hwm Slit [bb-slit] Configuration, Version 5.0 (Copyright (c) 2026 Chris-McGimpsey-Jones — MIT License)
+# bb-slit Configuration, Version 6.0
+
+# Copyright (c) 2026 Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>
+# MIT License
+
 
 #-------------------------------------
 # Backgrounds

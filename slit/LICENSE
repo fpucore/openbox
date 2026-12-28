@@ -1,9 +1,10 @@
 GNU GENERAL PUBLIC LICENSE
 Version 2, June 1991
 
-bb-slit — Blackbox-hwm
-Copyright (C) 2026 Chris-McGimpsey-Jones
-Derived from tint2 (Copyright (C) 2007-2021 tint2 contributors)
+bb-slit
+
+Copyright (C) 2026 Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>
+Copyright (C) 2007-2021 tint2 contributors
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

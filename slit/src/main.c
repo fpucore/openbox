@@ -1,22 +1,26 @@
-/**************************************************************************
-*
-* bb-slit panel
-*
-* Copyright (C) 2007 Pål Staurland (staura@gmail.com)
-* Modified (C) 2008 thierry lorthiois (lorthiois@bbsoft.fr) from Omega distribution
-*
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License version 2
-* as published by the Free Software Foundation.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
-**************************************************************************/
+/*
+ * main.c
+ *
+ * bb-slit
+ *
+ * Copyright (C) 2026 Chris McGimpsey-Jones <chrisjones.unixmen@gmail.com>
+ * Copyright (C) 2008 thierry lorthiois <lorthiois@bbsoft.fr> from Omega distribution
+ * Copyright (C) 2007 Pål Staurland <staura@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 
 #include <errno.h>
 #include <sys/stat.h>
@@ -63,7 +67,6 @@
 #include "xsettings-client.h"
 
 // Global process state variables
-
 XSettingsClient *xsettings_client = NULL;
 
 gboolean debug_fps = FALSE;
@@ -76,6 +79,9 @@ static double ts_render_finished;
 static double ts_flush_finished;
 
 static gboolean first_render;
+
+/* Function declarations */
+void handle_cli_arguments(int argc, char **argv);
 
 void handle_event_property_notify(XEvent *e)
 {
@@ -807,23 +813,25 @@ void bb_slit(int argc, char **argv, gboolean *restart)
 
 int main(int argc, char **argv)
 {
-#ifdef USE_REAL_MALLOC
-    if (!getenv("G_SLICE") && setenv("G_SLICE", "always-malloc", 1) == 0) {
-        fprintf(stderr,
-                YELLOW "bb_slit: reexecuting bb_slit without glib slice allocator..." RESET "\n");
-        execvp(argv[0], argv);
-        fprintf(stderr, RED "bb_slit: %s %d: execvp failed! carrying on..." RESET "\n",
-                __FILE__, __LINE__);
-    }
-#else
-    fprintf(stderr, "bb_slit: Using glib slice allocator (default). "
-                    "Run bb_slit with environment variable G_SLICE=always-malloc "
-                    "in case of strange behavior or crashes\n");
-#endif
     gboolean restart;
+
+    const char *internal = getenv("BB_SLIT_INTERNAL");
+
+    if (!internal || strcmp(internal, "1") != 0) {
+        handle_cli_arguments(argc, argv);
+
+        if (argc == 1) {
+            execlp("bb-slit-exec", "bb-slit-exec", (char *)NULL);
+
+            perror("bb-slit: unable to launch bb-slit-exec");
+            return EXIT_FAILURE;
+        }
+    }
+
     do {
         restart = FALSE;
         bb_slit(argc, argv, &restart);
-    } while(restart);
+    } while (restart);
+
     return 0;
 }

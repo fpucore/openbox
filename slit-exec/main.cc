@@ -1,10 +1,10 @@
 /*
- * bb-slit-exec — Blackbox-hwm
- * Copyright (c) 2026 Chris-McGimpsey-Jones
+ * bb-slit
  *
- * Derived from Blackbox.
+ * Copyright (c) 2026 Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>
  * Licensed under the MIT License. See LICENSE file in the project root.
  */
+
 
 #include "bb_slit.h"
 #include <X11/Xlib.h>
@@ -32,7 +32,7 @@ std::string expandTilde(const std::string& path) {
 }
 
 int main(int argc, char** argv) {
-    std::string configPath = (argc > 1) ? argv[1] : "~/.config/bb-hwm/slitrc";
+    std::string configPath = (argc > 1) ? argv[1] : "~/.config/openbox/bb_slitrc";
     configPath = expandTilde(configPath);
 
     Display* dpy = XOpenDisplay(nullptr);
@@ -63,7 +63,7 @@ XSelectInput(
         int status;
         // Only exit if the child process actually died
         pid_t result = waitpid(slit.getPID(), &status, WNOHANG);
-        if (result > 0) break; 
+        if (result > 0) break;
 
         while (XPending(dpy)) {
             XEvent ev;
@@ -74,7 +74,7 @@ XSelectInput(
                 slit.leaveNotify();
         }
         slit.checkTimer();
-        usleep(20000); 
+        usleep(20000);
     }
 
     XCloseDisplay(dpy);

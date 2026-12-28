@@ -183,6 +183,7 @@ cd ../../slit-exec
 
 g++ -O2 -Wall -Wextra -std=c++17 bb_slit_config.cc bb_slit.cc main.cc -o bb-slit-exec -lX11 -lXrandr
 mkdir -p ~/.hwm
+mkdir -p ~/.config/openbox
 cp -f bb-slit-exec ~/.hwm/bb-slit-exec
 
 elevate ln -sf ~/.hwm/bb-slit-exec /usr/bin/bb-slit-exec
@@ -193,20 +194,20 @@ TARGET_USER="${SUDO_USER:-$USER}"
 TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
 TARGET_HOME="${TARGET_HOME:-$HOME}"
 
-SLIT_CFG_DIR="$TARGET_HOME/.config/bb-hwm"
-SLIT_CFG_FILE="$SLIT_CFG_DIR/slitrc"
+SLIT_CFG_DIR="$TARGET_HOME/.config/openbox"
+SLIT_CFG_FILE="$SLIT_CFG_DIR/bb_slitrc"
 
 mkdir -p "$SLIT_CFG_DIR"
 
 if [ -e "$SLIT_CFG_FILE" ]; then
     echo " -> Existing $SLIT_CFG_FILE found; skipping default config placement."
-elif [ -f "assets/slitrc" ]; then
-    cp -n "assets/slitrc" "$SLIT_CFG_FILE"
+elif [ -f "assets/bb_slitrc" ]; then
+    cp -n "assets/bb_slitrc" "$SLIT_CFG_FILE"
     # Ensure regular user ownership if script was invoked w/ root privs
     [ -n "$SUDO_USER" ] && chown -R "$SUDO_USER:$SUDO_USER" "$SLIT_CFG_DIR"
-    echo " -> Installed default slitrc to $SLIT_CFG_FILE"
+    echo " -> Installed default bb_slitrc to $SLIT_CFG_FILE"
 else
-    echo " -> Warning: slitrc not found; skipping default config placement."
+    echo " -> Warning: bb_slitrc not found; skipping default config placement."
 fi
 
 # CONFIRM

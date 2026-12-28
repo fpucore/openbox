@@ -1,10 +1,11 @@
 /*
- * bb-slit-exec — Blackbox-hwm
- * Copyright (c) 2026 Chris-McGimpsey-Jones
+ * bb-slit
  *
- * Derived from Blackbox.
+ * Copyright (c) 2026 Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>
+ *
  * Licensed under the MIT License. See LICENSE file in the project root.
  */
+
 
 #include "bb_slit.h"
 #include <X11/Xutil.h>
@@ -335,17 +336,23 @@ void BBSlit::createFrameWindow() {
 
     frame.window = XCreateWindow(display, root, 0, 0, frame.rect.width(), frame.rect.height(), 0,
                                  vinfo.depth, InputOutput, vinfo.visual,
-                                 CWColormap | CWEventMask | CWOverrideRedirect | CWBackPixel | CWBorderPixel, 
+                                 CWColormap | CWEventMask | CWOverrideRedirect | CWBackPixel | CWBorderPixel,
                                  &attrib);
 }
 
 void BBSlit::launchBBSlit() {
     pid_t pid = fork();
+
     if (pid == 0) {
-        execlp("bb-slit", "bb-slit", "-c", generated_config_path_.c_str(), nullptr);
+        setenv("BB_SLIT_INTERNAL", "1", 1);
+
+        execlp("bb-slit", "bb-slit", "-c",
+               generated_config_path_.c_str(), nullptr);
+
         perror("bb-slit wrapper: execlp failed");
         _exit(1);
-    } else if (pid > 0) {
+    }
+    else if (pid > 0) {
         bbslit_pid_ = pid;
     }
 }
@@ -364,7 +371,7 @@ bool BBSlit::findBBSlitWindow(Window win, int depth) {
 
         if (hint.res_name) XFree(hint.res_name);
         if (hint.res_class) XFree(hint.res_class);
-        
+
         if (match) { bbslit_window_ = win; return true; }
     }
 

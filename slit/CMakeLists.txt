@@ -1,5 +1,5 @@
 cmake_minimum_required( VERSION 3.10...4.0 )
-project( bb-slit VERSION 5.0 LANGUAGES C )
+project( bb-slit VERSION 6.0 LANGUAGES C )
 
 add_compile_options(
     -Wall
@@ -267,7 +267,7 @@ else()
   SET(TRACING_L_FLAGS "")
 endif()
 
-set(BB_SLIT_VERSION "5.0")
+set(BB_SLIT_VERSION "6.0")
 
 #execute_process(
 #    COMMAND git describe --tags --dirty

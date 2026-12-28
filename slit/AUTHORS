@@ -9,7 +9,7 @@ bb-slit is developed by :
 - Sebastian Reichel <sre@ring0.de> : battery, various fixes, debian package maintainer
 - Chris Lee <chrlee at protonmail> : bug fixes, maintainer starting with v16.3
 
-bb-slit is based on tint2, and the ttm source code (http://code.google.com/p/ttm/)
+bb-slit is partially based on tint2, and the ttm source code (http://code.google.com/p/ttm/)
 - 2007-2008 Pål Staurland <staura@gmail.com>
 
 Contributors:

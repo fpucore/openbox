@@ -1,3 +1,25 @@
+/*
+ * init.c
+ *
+ * bb-slit
+ *
+ * Copyright (C) 2026 Chris McGimpsey-Jones <chrisjones.unixmen@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+
 #include "init.h"
 
 #include <locale.h>
@@ -24,76 +46,59 @@
 #include "uevent.h"
 #include "version.h"
 
-void print_usage()
+void print_usage(void)
 {
     fprintf(stdout,
-            "Usage: bb_slit [OPTION...]\n"
+            "Usage: bb-slit\n"
             "\n"
             "Options:\n"
-            "  -c path_to_config_file   Loads the configuration file from a\n"
-            "                           custom location.\n"
-            "  -v, --version            Prints version information and exits.\n"
-            "  -h, --help               Display this help and exits.\n"
-            "\n"
-            "For more information, run `man bb_slit` or visit the project page\n"
-            "<https://gitlab.com/o9000/bb_slit>.\n");
+            "  -h, --help       Display this help message\n"
+            "  -v, --version    Display version information\n");
 }
 
 void handle_cli_arguments(int argc, char **argv)
 {
-    // Read command line arguments
-    for (int i = 1; i < argc; ++i) {
-        gboolean error = FALSE;
-        if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
-            print_usage();
-            exit(0);
-        } else if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
-            fprintf(stdout, "bb_slit version %s\n", BB_SLIT_VERSION);
-            exit(0);
-        } else if (strcmp(argv[i], "--test") == 0) {
-            run_all_tests(false);
-            exit(0);
-        } else if (strcmp(argv[i], "--test-verbose") == 0) {
-            run_all_tests(true);
-            exit(0);
-        } else if (strcmp(argv[i], "--dump-image-data") == 0) {
-            dump_image_data(argv[i+1], argv[i+2]);
-            exit(0);
-        } else if (strcmp(argv[i], "-c") == 0) {
-            if (i + 1 < argc) {
-                i++;
-                config_path = strdup(argv[i]);
-            } else {
-                error = TRUE;
-            }
-        } else if (strcmp(argv[i], "-s") == 0) {
-            if (i + 1 < argc) {
-                i++;
-                snapshot_path = strdup(argv[i]);
-            } else {
-                error = TRUE;
-            }
-        } else if (i + 1 == argc) {
-            config_path = strdup(argv[i]);
-        }
-#ifdef ENABLE_BATTERY
-        else if (strcmp(argv[i], "--battery-sys-prefix") == 0) {
-            if (i + 1 < argc) {
-                i++;
-                battery_sys_prefix = strdup(argv[i]);
-            } else {
-                error = TRUE;
-            }
-        }
-#endif
-        else {
-            error = TRUE;
-        }
-        if (error) {
-            print_usage();
+    const char *internal = getenv("BB_SLIT_INTERNAL");
+
+    if (internal && strcmp(internal, "1") == 0) {
+        if (argc != 3 || strcmp(argv[1], "-c") != 0) {
+            fprintf(stderr, "bb-slit: invalid internal invocation\n");
             exit(EXIT_FAILURE);
         }
+
+        config_path = strdup(argv[2]);
+        if (!config_path) {
+            fprintf(stderr, "bb-slit: unable to allocate config path\n");
+            exit(EXIT_FAILURE);
+        }
+
+        return;
     }
+
+    if (argc == 1)
+        return;
+
+    if (argc != 2) {
+        fprintf(stderr, "bb-slit: unexpected arguments\n");
+        print_usage();
+        exit(EXIT_FAILURE);
+    }
+
+    if (strcmp(argv[1], "-h") == 0 ||
+        strcmp(argv[1], "--help") == 0) {
+        print_usage();
+        exit(EXIT_SUCCESS);
+    }
+
+    if (strcmp(argv[1], "-v") == 0 ||
+        strcmp(argv[1], "--version") == 0) {
+        fprintf(stdout, "bb-slit version %s\n", BB_SLIT_VERSION);
+        exit(EXIT_SUCCESS);
+    }
+
+    fprintf(stderr, "bb-slit: unknown option: %s\n", argv[1]);
+    print_usage();
+    exit(EXIT_FAILURE);
 }
 
 void handle_env_vars()

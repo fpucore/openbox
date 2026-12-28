@@ -28,6 +28,13 @@
   * Preserved compatibility with the existing Openbox menu structure and XSD 1.0 validation.
   * Hardened submenu accelerator handling against NULL references.
   * Introduced the BBMenu* identity convention.
+  * Updated bb-slit configuration file and directory paths for Openbox integration.
+  * Reworked bb-slit application entry point:
+    - Established bb-slit as a unified public command.
+    - Added -h / --help and -v / --version command-line arguments.
+    - Added clean version reporting for bb-slit 6.0.
+    - Routed normal application launches through a dedicated bb-slit-exec X11 controller.
+  * Removed some redundant and orphaned code from bb-slit.
   * Updated man pages and documentation.
 
 3.8.3

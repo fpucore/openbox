@@ -1,10 +1,10 @@
 /*
- * bb-slit-exec — Blackbox-hwm
- * Copyright (c) 2026 Chris-McGimpsey-Jones
+ * bb-slit
  *
- * Derived from Blackbox.
+ * Copyright (c) 2026 Chris-McGimpsey-Jones <chrisjones.unixmen@gmail.com>
  * Licensed under the MIT License. See LICENSE file in the project root.
  */
+
 
 #ifndef BB_SLIT_CONFIG_H
 #define BB_SLIT_CONFIG_H

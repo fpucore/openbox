@@ -1,5 +1,5 @@
 #!/bin/bash
-VERSION="5.0"
+VERSION="6.0"
 
 cat > "${PROJECT_SOURCE_DIR:-.}/version.h" <<EOF
 #ifndef VERSION_H
